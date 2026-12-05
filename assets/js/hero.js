@@ -51,8 +51,8 @@
     // start: big and centred, turned to the left
     var h0 = 2 * v.h * (wide ? 0.74 : 0.58);
     // end: right side on desktop, top half on phones
-    var h1 = 2 * v.h * (wide ? 0.66 : 0.42);
-    var x1 = wide ? v.w * 0.40 : 0, y1 = wide ? 0 : v.h * 0.42;
+    var h1 = wide ? Math.min(2 * v.h * 0.66, v.w * 0.92 / 1.12) : 2 * v.h * (H < 700 ? 0.34 : 0.42);
+    var x1 = wide ? v.w * 0.48 : 0, y1 = wide ? 0 : v.h * (H < 700 ? 0.5 : 0.42);
 
     var k = seg(p, 0.0, 0.85);
     var hh = lerp(h0, h1, k), s = hh / w.POUCH_H;
