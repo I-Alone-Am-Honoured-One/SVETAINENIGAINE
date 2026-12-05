@@ -17,14 +17,26 @@
   document.querySelectorAll(".pack input").forEach(function (r) {
     r.addEventListener("change", function () { price.textContent = r.dataset.price; note.textContent = r.dataset.note; });
   });
-  // launch list form: posts to data-endpoint once one is set (e.g. Formspree or Mailchimp)
-  var form = document.querySelector(".join-form"), msg = document.querySelector(".form-msg");
-  if (form) form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var url = form.dataset.endpoint;
-    if (!url) { msg.textContent = "Sign-up opens soon."; return; }
-    fetch(url, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
-      .then(function (r) { msg.textContent = r.ok ? "Thanks! You're on the list." : "Something went wrong. Please try again."; if (r.ok) form.reset(); })
-      .catch(function () { msg.textContent = "Something went wrong. Please try again."; });
+  // launch list forms: post to data-endpoint once one is set (e.g. Formspree or Mailchimp)
+  document.querySelectorAll(".join-form").forEach(function (form) {
+    var msg = form.nextElementSibling && form.nextElementSibling.classList.contains("form-msg") ? form.nextElementSibling : null;
+    if (!msg) { msg = document.createElement("p"); msg.className = "form-msg"; msg.setAttribute("role", "status"); form.appendChild(msg); }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var url = form.dataset.endpoint;
+      if (!url) { msg.textContent = "Sign-up opens soon."; return; }
+      fetch(url, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then(function (r) { msg.textContent = r.ok ? "Thanks! You're on the list." : "Something went wrong. Please try again."; if (r.ok) form.reset(); })
+        .catch(function () { msg.textContent = "Something went wrong. Please try again."; });
+    });
   });
+  // mobile bar: shows after the hero, hides at the sign-up section
+  var bar = document.querySelector(".sticky-cta"), hero = document.querySelector(".hero"), join = document.getElementById("join");
+  if (bar && hero && join) {
+    var tick = function () {
+      var h = hero.getBoundingClientRect().bottom, j = join.getBoundingClientRect().top;
+      bar.classList.toggle("on", h < 0 && j > window.innerHeight);
+    };
+    window.addEventListener("scroll", tick, { passive: true }); tick();
+  }
 })();
