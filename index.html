@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#720019">
 <link rel="icon" href="assets/img/mascot.png">
 <link rel="preload" href="assets/fonts/BarlowCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=11">
+<link rel="stylesheet" href="assets/css/style.css?v=12">
 </head>
 <body>
 
@@ -123,50 +123,57 @@
     </div>
   </section>
 
-  <!-- SCIENCE -->
-  <section class="sec sci" id="science">
-    <div class="wrap sci-grid">
-      <div class="sci-head">
-        <h2 class="h2" data-i18n="sci.title">What the science says</h2>
-        <p class="sub" data-i18n="sci.sub">Three facts, with sources.</p>
+  <!-- WHERE THEY FIT -->
+  <section class="sec fit">
+    <div class="wrap">
+      <h2 class="h2 center" data-i18n="fit.title">Where they fit</h2>
+      <div class="fit-grid">
+        <figure class="fit-a"><img src="assets/img/photo-gym.webp" alt="" width="640" height="640" loading="lazy"><figcaption><b data-i18n="fit.a.t">After training</b><span data-i18n-html="fit.a.p">25.0g protein in your gym bag.</span></figcaption></figure>
+        <figure class="fit-b"><img src="assets/img/model-color-sq.webp" alt="" width="720" height="720" loading="lazy"><figcaption><b data-i18n="fit.b.t">Between meals</b><span data-i18n-html="fit.b.p">Sweet, with less than 1g sugar.</span></figcaption></figure>
+        <figure class="fit-c"><img src="assets/img/p-squares.webp" alt="" width="600" height="600" loading="lazy"><figcaption><b data-i18n="fit.c.t">On the go</b><span data-i18n-html="fit.c.p">About 20 squares. The pouch reseals.</span></figcaption></figure>
       </div>
-      <ol class="facts">
-        <li>
-          <b class="fact-n nc">58g</b>
-          <div><h3 data-i18n="sci.f1.t">Protein a 70 kg adult needs per day</h3><p data-i18n="sci.f1.p">EFSA sets it at 0.83 g per kg of body weight. One pouch gives you 25.0g.</p><a class="src" href="#src-1">[1]</a></div>
-        </li>
-        <li>
-          <b class="fact-n fact-w" data-i18n="sci.f2.n">Muscle</b>
-          <div><h3 data-i18n="sci.f2.t">An approved EU health claim</h3><p data-i18n="sci.f2.p">Protein contributes to a growth in muscle mass, to the maintenance of muscle mass and to the maintenance of normal bones.</p><a class="src" href="#src-2">[2]</a></div>
-        </li>
-        <li>
-          <b class="fact-n nc">&lt;5g</b>
-          <div><h3 data-i18n="sci.f3.t">The EU limit for "low sugar"</h3><p data-i18n="sci.f3.p">Per 100 g of food. One pouch has less than 1g.</p><a class="src" href="#src-3">[3]</a></div>
-        </li>
+    </div>
+  </section>
+
+  <!-- SCIENCE -->
+  <section class="sec dark sci2" id="science">
+    <div class="wrap">
+      <h2 class="h2 center" data-i18n="sci.title">What the science says</h2>
+      <p class="sub center" data-i18n="sci.sub">Straight from EU food law.</p>
+      <div class="sci-nums">
+        <div><b class="nc">50%</b><p><span data-i18n="sci.n1">of the daily protein reference intake, in one pouch.</span> <a class="src" href="#src-1">[1]</a></p></div>
+        <div><b class="nc">&lt;1g</b><p><span data-i18n="sci.n2">sugar per pouch. In the EU, "low sugar" means 5g or less per 100g.</span> <a class="src" href="#src-2">[2]</a></p></div>
+      </div>
+      <blockquote class="claim">
+        <p data-i18n="sci.claim">“Protein contributes to a growth in muscle mass, to the maintenance of muscle mass and to the maintenance of normal bones.”</p>
+        <footer><span data-i18n="sci.claim.by">Approved EU health claim for protein.</span> <a class="src" href="#src-3">[3]</a></footer>
+      </blockquote>
+      <ol class="sources">
+        <li id="src-1"><a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj" target="_blank" rel="noopener">Regulation (EU) No 1169/2011, Annex XIII</a></li>
+        <li id="src-2"><a href="https://eur-lex.europa.eu/eli/reg/2006/1924/oj" target="_blank" rel="noopener">Regulation (EC) No 1924/2006, Annex</a></li>
+        <li id="src-3"><a href="https://eur-lex.europa.eu/eli/reg/2012/432/oj" target="_blank" rel="noopener">Commission Regulation (EU) No 432/2012</a></li>
       </ol>
-      <ul class="sources">
-        <li id="src-1">[1] <a href="https://www.efsa.europa.eu/en/press/news/120209" target="_blank" rel="noopener">EFSA, Dietary reference values for protein (2012)</a></li>
-        <li id="src-2">[2] <a href="https://eur-lex.europa.eu/eli/reg/2012/432/oj" target="_blank" rel="noopener">Commission Regulation (EU) No 432/2012</a></li>
-        <li id="src-3">[3] <a href="https://eur-lex.europa.eu/eli/reg/2006/1924/oj" target="_blank" rel="noopener">Regulation (EC) No 1924/2006, Annex</a></li>
-      </ul>
     </div>
   </section>
 
   <!-- COMPARE -->
-  <section class="sec dark">
-    <div class="wrap">
-      <h2 class="h2" data-i18n="cmp.title">Compared with other sweets</h2>
-      <div class="table-scroll">
-        <table class="table">
-          <thead>
-            <tr><th scope="col"><span class="sr" data-i18n="cmp.feature">Feature</span></th><th scope="col" class="us"><img src="assets/img/p-pouch.webp" alt="" width="900" height="900">Bites &amp; Gains</th><th scope="col" data-i18n="cmp.candy">Candy gummies</th><th scope="col" data-i18n="cmp.bar">Protein bar</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row" data-i18n="cmp.protein">Protein</th><td class="us nc">25.0g</td><td data-i18n="cmp.little">Little or none</td><td data-i18n="cmp.varies">Varies</td></tr>
-            <tr><th scope="row" data-i18n="cmp.sugar">Sugar</th><td class="us nc">&lt;1g</td><td data-i18n="cmp.mostly">Mostly sugar</td><td data-i18n="cmp.varies">Varies</td></tr>
-            <tr><th scope="row" data-i18n="cmp.texture">Texture</th><td class="us" data-i18n="cmp.soft">Soft</td><td data-i18n="cmp.soft">Soft</td><td data-i18n="cmp.dense">Often dense</td></tr>
-          </tbody>
-        </table>
+  <section class="sec cmp2">
+    <div class="wrap vs-grid">
+      <img class="vs-img" src="assets/img/p-pouch.webp" alt="" width="900" height="900" loading="lazy">
+      <div>
+        <h2 class="h2" data-i18n="cmp.title">Next to other snacks</h2>
+        <div class="table-scroll">
+          <table class="table vs-table">
+            <thead>
+              <tr><th scope="col"><span class="sr" data-i18n="cmp.feature">Feature</span></th><th scope="col" class="us">Bites &amp; Gains</th><th scope="col" data-i18n="cmp.candy">Candy gummies</th><th scope="col" data-i18n="cmp.bar">Protein bar</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="cmp.protein">Protein</th><td class="us"><b class="nc">25.0g</b></td><td data-i18n="cmp.little">Little or none</td><td data-i18n="cmp.varies">Varies</td></tr>
+              <tr><th scope="row" data-i18n="cmp.sugar">Sugar</th><td class="us"><b class="nc">&lt;1g</b></td><td data-i18n="cmp.mostly">Mostly sugar</td><td data-i18n="cmp.varies">Varies</td></tr>
+              <tr><th scope="row" data-i18n="cmp.texture">Texture</th><td class="us"><b data-i18n="cmp.soft">Soft</b></td><td data-i18n="cmp.soft">Soft</td><td data-i18n="cmp.dense">Often dense</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -174,12 +181,16 @@
   <!-- FAQ -->
   <section class="sec faq-sec" id="faq">
     <div class="wrap faq-grid">
-      <h2 class="h2" data-i18n="faq.title">FAQ</h2>
+      <div class="faq-side">
+        <h2 class="h2" data-i18n="faq.title">Questions</h2>
+        <img class="faq-mascot" src="assets/img/mascot.png" alt="" width="398" height="244" loading="lazy">
+      </div>
       <div class="faq">
         <details class="acc"><summary data-i18n="faq.q1">How much protein is in a pouch?</summary><p data-i18n="faq.a1">25.0g.</p></details>
         <details class="acc"><summary data-i18n="faq.q2">How much sugar?</summary><p data-i18n="faq.a2">Less than 1g per pouch.</p></details>
         <details class="acc"><summary data-i18n="faq.q3">How many gummies are in a pouch?</summary><p data-i18n="faq.a3">About 20.</p></details>
         <details class="acc"><summary data-i18n="faq.q4">Do they contain milk?</summary><p data-i18n="faq.a4">Yes. The protein is whey, which comes from milk.</p></details>
+        <details class="acc"><summary data-i18n="faq.q6">Which flavours are there?</summary><p data-i18n="faq.a6">Raspberry milkshake. Mango and blueberry are coming later.</p></details>
         <details class="acc"><summary data-i18n="faq.q5">When can I buy them?</summary><p data-i18n="faq.a5">Soon. Join the list and we will email you.</p></details>
       </div>
     </div>
@@ -213,8 +224,8 @@
 
 <a class="sticky-cta btn" href="#join" data-i18n="nav.join">Join the list</a>
 
-<script src="assets/js/hero.js?v=11" defer></script>
-<script src="assets/js/i18n.js?v=11" defer></script>
-<script src="assets/js/site.js?v=11" defer></script>
+<script src="assets/js/hero.js?v=12" defer></script>
+<script src="assets/js/i18n.js?v=12" defer></script>
+<script src="assets/js/site.js?v=12" defer></script>
 </body>
 </html>

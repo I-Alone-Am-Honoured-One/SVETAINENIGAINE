@@ -411,3 +411,61 @@ html:not([data-flavor="raspberry"]) .gallery-main img:not([src*="model"]) { opac
 @media (max-width: 960px) { .cta { grid-template-columns: minmax(0,1fr); } }
 .cta-text { min-width: 0; } .cta-text .h2 { overflow-wrap: anywhere; hyphens: auto; }
 .cta-text { grid-template-columns: minmax(0,1fr); }
+
+/* v12 lower page */
+.fit-grid { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px; height: min(780px, 62vw); margin-top: 48px; }
+.fit-grid figure { position: relative; margin: 0; overflow: hidden; border-radius: 18px; background: var(--f-soft); }
+.fit-a { grid-row: span 2; }
+.fit-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fit-a img { object-position: 40% 50%; }
+.fit-grid figcaption { position: absolute; left: 16px; bottom: 16px; max-width: calc(100% - 32px); background: var(--f-deep); color: var(--cream); padding: 14px 18px 15px; border-radius: 12px; }
+.fit-grid figcaption b { display: block; font: 400 22px/1.05 "BG Display", sans-serif; text-transform: uppercase; }
+.fit-grid figcaption span { display: block; margin-top: 6px; font-size: 15px; }
+
+.sci2 .h2 { margin-bottom: 0; }
+.sci2 .sub { color: color-mix(in srgb, var(--cream) 75%, transparent); }
+.sci-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 56px; text-align: center; }
+.sci-nums b { display: block; font: 400 clamp(84px, 11vw, 170px)/.9 "BG Display", sans-serif; color: var(--f-main); }
+.sci-nums p { max-width: 22em; margin: 18px auto 0; font-size: 18px; }
+.sci2 .src { color: var(--f-main); font-size: 13px; text-decoration: none; font-weight: 600; }
+.claim { max-width: 980px; margin: 72px auto 0; padding-top: 56px; border-top: 1px solid color-mix(in srgb, var(--cream) 22%, transparent); text-align: center; }
+.claim p { font: 400 clamp(24px, 2.6vw, 38px)/1.15 "BG Display", sans-serif; color: var(--cream); }
+.claim footer { margin-top: 18px; font-size: 15px; color: color-mix(in srgb, var(--cream) 75%, transparent); }
+.sci2 .sources { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 64px 0 0; padding: 0; list-style: none; counter-reset: s; font-size: 13px; }
+.sci2 .sources li { counter-increment: s; color: color-mix(in srgb, var(--cream) 70%, transparent); }
+.sci2 .sources li::before { content: "[" counter(s) "] "; }
+.sci2 .sources a { color: inherit; }
+
+.cmp2 { background: #fff; }
+.vs-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center; }
+.vs-img { width: 100%; max-width: 500px; justify-self: center; }
+.cmp2 .h2 { margin-bottom: 32px; }
+.vs-table { border-collapse: separate; border-spacing: 0; font-size: 16px; }
+.vs-table thead th { font: 400 18px/1.1 "BG Display", sans-serif; letter-spacing: 0; color: var(--f-deep); }
+.vs-table .us { background: var(--f-main); color: var(--f-deep); border-bottom-color: color-mix(in srgb, var(--f-deep) 15%, transparent); }
+.vs-table thead .us { border-radius: 14px 14px 0 0; padding-top: 22px; }
+.vs-table tbody tr:last-child .us { border-radius: 0 0 14px 14px; border-bottom: 0; }
+.vs-table td.us b { font: 400 28px/1 "BG Display", sans-serif; }
+
+.faq-side { position: sticky; top: 110px; align-self: start; }
+.faq-side .faq-mascot { width: 200px; margin-top: 36px; transform: none; }
+.faq-sec .faq { margin-top: 0; }
+
+@media (max-width: 760px) {
+  .fit-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; height: auto; gap: 12px; margin-top: 32px; }
+  .fit-a { grid-row: auto; grid-column: span 2; aspect-ratio: 4 / 5; }
+  .fit-b, .fit-c { aspect-ratio: 3 / 4; }
+  .fit-grid figcaption { left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 10px 12px; }
+  .fit-grid figcaption b { font-size: 16px; }
+  .fit-grid figcaption span { font-size: 13px; }
+  .sci-nums { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
+  .claim { margin-top: 48px; padding-top: 40px; }
+  .vs-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .vs-img { max-width: 240px; }
+  .vs-table { font-size: 14px; }
+  .vs-table td.us b { font-size: 22px; }
+  .faq-side { position: static; display: flex; align-items: center; justify-content: space-between; }
+  .faq-side .faq-mascot { display: block; width: 110px; margin-top: 0; transform: none; }
+}
+.fit-b img { object-position: 50% 18%; }
+.fit-c img { transform: scale(1.06); }
