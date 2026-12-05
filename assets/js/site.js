@@ -49,4 +49,10 @@
     };
     window.addEventListener("scroll", tick, { passive: true }); tick();
   }
+  // fade sections in as they scroll into view
+  var rev = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.15 });
+    rev.forEach(function (el, i) { el.style.transitionDelay = (el.matches(".moment, .vs-card") ? (i % 4) * 0.08 : 0) + "s"; io.observe(el); });
+  } else rev.forEach(function (el) { el.classList.add("in"); });
 })();
