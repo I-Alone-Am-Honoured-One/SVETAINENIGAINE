@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-flavor="raspberry">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,11 +7,11 @@
 <meta name="description" content="Soft raspberry milkshake protein gummies. 25.0g protein and under 1g sugar per 80g pouch.">
 <meta property="og:title" content="Bites &amp; Gains | Protein Gummies">
 <meta property="og:description" content="Small squares. Big protein. 25.0g protein per 80g pouch.">
-<meta property="og:image" content="assets/img/r-pouch.webp">
+<meta property="og:image" content="assets/img/p-pouch.webp">
 <meta name="theme-color" content="#720019">
 <link rel="icon" href="assets/img/mascot.png">
 <link rel="preload" href="assets/fonts/BitesGainsDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body>
 
@@ -35,9 +35,8 @@
   <section class="hero" aria-label="Bites &amp; Gains protein gummies">
     <div class="hero-stage">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-word" aria-hidden="true">BITES&amp;GAINS</div>
       <canvas id="hero-gl" aria-hidden="true"></canvas>
-      <img class="hero-static" src="assets/img/r-pouch.webp" alt="Bites &amp; Gains Raspberry Milkshake protein gummies pouch" width="1135" height="1184">
+      <img class="hero-static" src="assets/img/p-pouch.webp" alt="Bites &amp; Gains Raspberry Milkshake protein gummies pouch" width="900" height="900">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1 class="h-display">Small squares.<br>Big protein.</h1>
@@ -80,12 +79,12 @@
 
       <div class="product">
         <div class="gallery">
-          <div class="gallery-main"><img id="gal-main" src="assets/img/r-pouch.webp" alt="Bites &amp; Gains pouch with gummies" width="1135" height="1184"></div>
+          <div class="gallery-main"><p class="soon-badge">Coming soon</p><img id="gal-main" src="assets/img/p-pouch.webp" alt="Bites &amp; Gains pouch" width="900" height="900"></div>
           <div class="thumbs" role="list">
-            <button class="thumb is-on" data-src="assets/img/r-pouch.webp" data-alt="Bites &amp; Gains pouch with gummies" aria-label="Pouch with gummies"><img src="assets/img/r-pouch.webp" alt=""></button>
-            <button class="thumb" data-src="assets/img/r-front.webp" data-alt="Front of the Bites &amp; Gains pouch" aria-label="Front of the pouch"><img src="assets/img/r-front.webp" alt=""></button>
-            <button class="thumb" data-src="assets/img/r-pile.webp" data-alt="Bites &amp; Gains gummy squares" aria-label="Gummy squares"><img src="assets/img/r-pile.webp" alt=""></button>
-            <button class="thumb" data-src="assets/img/r-spill.webp" data-alt="Gummies spilling from the pouch" aria-label="Gummies spilling from the pouch"><img src="assets/img/r-spill.webp" alt=""></button>
+            <button class="thumb is-on" data-src="assets/img/p-pouch.webp" data-alt="Bites &amp; Gains pouch" aria-label="Pouch"><img src="assets/img/p-pouch.webp" alt=""></button>
+            <button class="thumb" data-src="assets/img/p-front.webp" data-alt="Front of the Bites &amp; Gains pouch" aria-label="Front of the pouch"><img src="assets/img/p-front.webp" alt=""></button>
+            <button class="thumb" data-src="assets/img/photo-gym.webp" data-alt="Eating a gummy after training" aria-label="After training"><img src="assets/img/photo-gym.webp" alt=""></button>
+            <button class="thumb" data-src="assets/img/p-squares.webp" data-alt="Bites &amp; Gains gummy squares" aria-label="Gummy squares"><img src="assets/img/p-squares.webp" alt=""></button>
           </div>
         </div>
 
@@ -98,13 +97,20 @@
             <li>Less than 1g sugar</li>
             <li>20 soft squares in a resealable pouch</li>
           </ul>
-          <p class="price"><b>€3.99</b> <span>per 80g pouch</span></p>
+          <p class="price"><b id="price">€3.99</b> <span id="price-note">per 80g pouch</span></p>
+
+          <p class="label">Flavour</p>
+          <div class="flavors" role="radiogroup" aria-label="Flavour">
+            <label class="flavor"><input type="radio" name="flavor" value="raspberry" checked><span><i style="background:#F874A5"></i>Raspberry Milkshake</span></label>
+            <label class="flavor"><input type="radio" name="flavor" value="mango"><span><i style="background:#FFB547"></i>Mango <em>Soon</em></span></label>
+            <label class="flavor"><input type="radio" name="flavor" value="blueberry"><span><i style="background:#8C9BFF"></i>Blueberry <em>Soon</em></span></label>
+          </div>
 
           <p class="label">Choose your pack</p>
           <div class="packs" role="radiogroup" aria-label="Pack size">
-            <label class="pack"><input type="radio" name="pack" value="1" checked><span><b>1 pouch</b><em>€3.99</em></span></label>
-            <label class="pack"><input type="radio" name="pack" value="3"><span><b>3 pouches</b><em>€11.97</em></span></label>
-            <label class="pack"><input type="radio" name="pack" value="6"><span><b>6 pouches</b><em>€23.94</em></span></label>
+            <label class="pack"><input type="radio" name="pack" value="1" data-price="€3.99" data-note="per 80g pouch" checked><span><b>1 pouch</b><em>€3.99</em></span></label>
+            <label class="pack"><input type="radio" name="pack" value="3" data-price="€11.97" data-note="for 3 pouches"><span><b>3 pouches</b><em>€11.97</em></span></label>
+            <label class="pack"><input type="radio" name="pack" value="6" data-price="€23.94" data-note="for 6 pouches"><span><b>6 pouches</b><em>€23.94</em></span></label>
           </div>
 
           <a class="btn btn-block" href="#join">Not in shops yet. Join the list</a>
@@ -186,7 +192,7 @@
           <thead>
             <tr>
               <th scope="col"><span class="sr">Feature</span></th>
-              <th scope="col" class="us"><img src="assets/img/r-front.webp" alt="" width="527" height="768"><span>Bites &amp; Gains</span></th>
+              <th scope="col" class="us"><img src="assets/img/p-front.webp" alt="" width="700" height="958"><span>Bites &amp; Gains</span></th>
               <th scope="col"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 18l-6-4v20l6-4M36 18l6-4v20l-6-4"/><rect x="12" y="14" width="24" height="20" rx="6"/></svg><span>Candy gummies</span></th>
               <th scope="col"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="16" width="36" height="16" rx="4"/><path d="M16 16v16M32 16v16"/></svg><span>Protein bar</span></th>
             </tr>
@@ -208,10 +214,10 @@
       <h2 class="h-display center">Made for snacking</h2>
       <p class="sub center">Raspberry milkshake flavour. Soft squares. Big protein.</p>
       <div class="bento">
-        <div class="tile tile-big"><img src="assets/img/r-spill.webp" alt="Bites &amp; Gains pouch with gummies spilling out" width="930" height="820"></div>
+        <div class="tile tile-big"><img src="assets/img/photo-gym.webp" alt="Eating a Bites &amp; Gains gummy after training" width="640" height="640" class="cover"></div>
         <div class="tile tile-pink"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="28" height="28" rx="8"/><path d="M18 24h12M24 18v12"/></svg><b><span class="nc">25.0g</span> protein</b></div>
-        <div class="tile tile-cream"><div><b>Raspberry milkshake</b><p>Our first flavour.</p></div><img src="assets/img/r-one.webp" alt="" width="740" height="785"></div>
-        <div class="tile tile-cream"><div><b>Soft squares</b><p>About 20 in every pouch.</p></div><img src="assets/img/r-pile.webp" alt="" width="914" height="439"></div>
+        <div class="tile tile-cream"><div><b>Raspberry milkshake</b><p>Our first flavour.</p></div><img src="assets/img/p-pouch.webp" alt="" width="900" height="900"></div>
+        <div class="tile tile-cream"><div><b>Soft squares</b><p>About 20 in every pouch.</p></div><img src="assets/img/p-squares.webp" alt="" width="600" height="600"></div>
         <div class="tile tile-pink"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M14 34L34 14"/></svg><b><span class="nc">&lt;1g</span> sugar</b></div>
       </div>
     </div>
@@ -223,10 +229,10 @@
       <h2 class="h-display center">Built for busy days</h2>
       <p class="sub center">Training, studying, working or travelling, there's a pouch for it.</p>
       <div class="cards">
-        <article class="card"><div class="card-img bg-cream"><img src="assets/img/model.webp" alt="Woman eating a Bites &amp; Gains gummy" width="1200" height="1600" class="cover"></div><h3>The active</h3><p>Gym-goers, runners and anyone who trains.</p></article>
-        <article class="card"><div class="card-img bg-pink"><img src="assets/img/r-pouch.webp" alt="" width="1135" height="1184"></div><h3>Students</h3><p>A sweet snack for long study days.</p></article>
-        <article class="card"><div class="card-img bg-burgundy"><img src="assets/img/r-one.webp" alt="" width="740" height="785"></div><h3>Workers</h3><p>Something to keep at your desk.</p></article>
-        <article class="card"><div class="card-img bg-cream"><img src="assets/img/r-pile.webp" alt="" width="914" height="439"></div><h3>Travellers</h3><p>Light, small and resealable.</p></article>
+        <article class="card"><div class="card-img bg-cream"><img src="assets/img/photo-gym.webp" alt="Woman eating a Bites &amp; Gains gummy at the gym" width="640" height="640" class="cover"></div><h3>The active</h3><p>Gym-goers, runners and anyone who trains.</p></article>
+        <article class="card"><div class="card-img bg-pink"><img src="assets/img/p-pouch.webp" alt="" width="900" height="900" class="cover"></div><h3>Students</h3><p>A sweet snack for long study days.</p></article>
+        <article class="card"><div class="card-img bg-burgundy"><img src="assets/img/p-front.webp" alt="" width="700" height="958" class="cover"></div><h3>Workers</h3><p>Something to keep at your desk.</p></article>
+        <article class="card"><div class="card-img bg-cream"><img src="assets/img/p-squares.webp" alt="" width="600" height="600" class="cover"></div><h3>Travellers</h3><p>Light, small and resealable.</p></article>
       </div>
       <p class="center"><a class="btn" href="#shop">Shop Bites &amp; Gains</a></p>
     </div>
@@ -259,7 +265,7 @@
         </form>
         <p class="form-msg" role="status" aria-live="polite"></p>
       </div>
-      <div class="join-img"><img src="assets/img/r-pouch.webp" alt="" width="1135" height="1184"></div>
+      <div class="join-img"><img src="assets/img/model.webp" alt="Woman eating a Bites &amp; Gains gummy" width="1200" height="1600"></div>
     </div>
   </section>
 
@@ -286,8 +292,8 @@
 </footer>
 
 <script src="assets/js/three.min.js" defer></script>
-<script src="assets/js/pouch3d.js?v=2" defer></script>
-<script src="assets/js/hero.js?v=2" defer></script>
-<script src="assets/js/site.js?v=2" defer></script>
+<script src="assets/js/pouch3d.js?v=6" defer></script>
+<script src="assets/js/hero.js?v=6" defer></script>
+<script src="assets/js/site.js?v=6" defer></script>
 </body>
 </html>
