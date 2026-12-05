@@ -10,7 +10,17 @@
   });
   // flavour switch: swaps the flavour colours (other flavours are placeholders for now)
   document.querySelectorAll(".flavor input").forEach(function (r) {
-    r.addEventListener("change", function () { document.documentElement.dataset.flavor = r.value; });
+    r.addEventListener("change", function () {
+      var f = r.value, suf = f === "raspberry" ? "" : "-" + f;
+      document.documentElement.dataset.flavor = f;
+      // the gummy in the photo takes the flavour's colour
+      document.querySelectorAll('img[src*="model-color"], [data-src*="model-color"]').forEach(function (el) {
+        ["src", "data-src"].forEach(function (a) {
+          var v = el.getAttribute(a);
+          if (v && v.indexOf("model-color") > -1) el.setAttribute(a, v.replace(/(model-color(?:-45|-sq)?)(?:-mango|-blueberry)?\.webp/, "$1" + suf + ".webp"));
+        });
+      });
+    });
   });
   // pack size updates the price
   var price = document.getElementById("price"), note = document.getElementById("price-note");
