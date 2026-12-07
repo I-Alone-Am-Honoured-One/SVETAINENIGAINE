@@ -1,18 +1,28 @@
 (function () {
   "use strict";
   function tr(k, d) { return (window.BG_T && window.BG_T[k]) || d; }
+  // crossfade in-page changes (photo, numbers) where the browser can; instant elsewhere
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function swap(fn) {
+    if (still || !document.startViewTransition) return fn();
+    var h = document.documentElement; h.classList.add("vt-local");
+    document.startViewTransition(fn).finished.finally(function () { h.classList.remove("vt-local"); });
+  }
   // product gallery
   var main = document.getElementById("gal-main");
   document.querySelectorAll(".thumb").forEach(function (t) {
     t.addEventListener("click", function () {
-      main.src = t.dataset.src; main.alt = t.dataset.alt;
-      document.querySelectorAll(".thumb").forEach(function (o) { o.classList.toggle("is-on", o === t); });
+      swap(function () {
+        main.src = t.dataset.src; main.alt = t.dataset.alt;
+        document.querySelectorAll(".thumb").forEach(function (o) { o.classList.toggle("is-on", o === t); });
+      });
     });
   });
   // flavour switch: swaps the flavour colours (other flavours are placeholders for now)
   document.querySelectorAll(".flavor input").forEach(function (r) {
     r.addEventListener("change", function () {
       var f = r.value, suf = f === "raspberry" ? "" : "-" + f;
+      swap(function () {
       document.documentElement.dataset.flavor = f;
       // the gummy in the photo takes the flavour's colour
       document.querySelectorAll('img[src*="model-color"], [data-src*="model-color"]').forEach(function (el) {
@@ -21,12 +31,13 @@
           if (v && v.indexOf("model-color") > -1) el.setAttribute(a, v.replace(/(model-color(?:-45|-sq)?)(?:-mango|-blueberry)?\.webp/, "$1" + suf + ".webp"));
         });
       });
+      });
     });
   });
   // pack size updates the price
   var price = document.getElementById("price"), note = document.getElementById("price-note");
   document.querySelectorAll(".pack input").forEach(function (r) {
-    r.addEventListener("change", function () { price.textContent = r.dataset.price; note.textContent = r.dataset.note; });
+    r.addEventListener("change", function () { swap(function () { price.textContent = r.dataset.price; note.textContent = r.dataset.note; }); });
   });
   // launch list forms: post to data-endpoint once one is set (e.g. Formspree or Mailchimp)
   document.querySelectorAll(".join-form").forEach(function (form) {
@@ -44,8 +55,10 @@
   // spec sheet: per pouch / per square
   document.querySelectorAll(".unit button").forEach(function (b) {
     b.addEventListener("click", function () {
-      document.querySelectorAll(".unit button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
-      document.querySelectorAll("[data-pouch]").forEach(function (d) { d.textContent = d.dataset[b.dataset.u]; });
+      swap(function () {
+        document.querySelectorAll(".unit button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        document.querySelectorAll("[data-pouch]").forEach(function (d) { d.textContent = d.dataset[b.dataset.u]; });
+      });
     });
   });
   // header turns solid once you leave the hero photo
