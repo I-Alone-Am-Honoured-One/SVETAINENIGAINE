@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#FFF8F2">
 <link rel="icon" href="assets/img/mascot.png">
 <link rel="preload" href="assets/fonts/BitesGainsDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=31">
+<link rel="stylesheet" href="assets/css/style.css?v=32">
 </head>
 <body>
 
@@ -46,12 +46,15 @@
     <img class="hero-img" src="assets/img/model-color.webp" alt="Woman eating a Bites &amp; Gains gummy" data-i18n-attr="alt:img.model" width="960" height="1440" fetchpriority="high">
   </section>
 
-  <!-- stat tiles -->
-  <dl class="tiles">
-    <div class="card tile"><dt class="mono" data-i18n="num.protein">Protein</dt><dd class="dot-num">25.0g</dd></div>
-    <div class="card tile"><dt class="mono" data-i18n="num.sugar">Sugar</dt><dd class="dot-num">&lt;1g</dd></div>
-    <div class="card tile"><dt class="mono" data-i18n="num.squares">Soft squares</dt><dd class="dot-num">20</dd></div>
-  </dl>
+  <!-- WHY SQUARES -->
+  <section class="block" aria-labelledby="sq-title">
+    <div class="block-head"><h2 class="h2" id="sq-title" data-i18n="sq.title">Why squares</h2></div>
+    <div class="sq">
+      <div class="card"><p class="mono" data-i18n="sq.1k">Instead of a protein bar</p><p class="sq-num"><b class="dot-num">20</b> <span data-i18n="sq.1n">squares per pouch</span></p><p data-i18n="sq.1p">No big block to finish. Eat a few now, keep the rest for later.</p></div>
+      <div class="card"><p class="mono" data-i18n="sq.2k">Instead of a shake</p><p class="sq-num"><b class="dot-num">0</b> <span data-i18n="sq.2n">shakers needed</span></p><p data-i18n="sq.2p">No shaker, no water, no mess. Just open the pouch.</p></div>
+      <div class="card"><p class="mono" data-i18n="sq.3k">Instead of candy</p><p class="sq-num"><b class="dot-num">&lt;1g</b> <span data-i18n="sq.3n">sugar per pouch</span></p><p data-i18n="sq.3p">The same chewy treat, with less than 1g sugar in the whole pouch.</p></div>
+    </div>
+  </section>
 
   <!-- PRODUCT -->
   <section class="block" id="shop">
@@ -105,30 +108,15 @@
 
   <!-- SCIENCE bento -->
   <section class="block" id="science">
-    <div class="block-head"><h2 class="h2" data-i18n="sci.title">What the science says</h2><span class="mono" data-i18n="sci.sub">Straight from EU food law.</span></div>
+    <div class="block-head"><h2 class="h2" data-i18n="sci.title">The numbers</h2><span class="mono" data-i18n="sci.sub">Checked against EU food law.</span></div>
     <div class="bento">
       <div class="card b-dark b-wide"><b class="dot-num huge">50%</b><p><span data-i18n="sci.n1">of the daily protein reference intake, in one pouch.</span> <a class="src" href="#src-1">[1]</a></p></div>
-      <div class="card b-pink"><b class="dot-num huge">&lt;1g</b><p><span data-i18n="sci.n2">sugar per pouch. In the EU, "low sugar" means 5g or less per 100g.</span> <a class="src" href="#src-2">[2]</a></p></div>
+      <div class="card b-pink"><b class="dot-num huge">5g</b><p><span data-i18n="sci.n2">is the most sugar per 100g a &quot;low sugar&quot; food can have in the EU. We have under 1.25g.</span> <a class="src" href="#src-2">[2]</a></p></div>
       <figure class="card b-photo"><img src="assets/img/model-color-sq.webp" alt="" width="720" height="720" loading="lazy"><figcaption class="mono" data-i18n="fit.b.t">Between meals</figcaption></figure>
-      <blockquote class="card claim">
+      <blockquote class="card claim b-full">
         <p data-i18n="sci.claim">“Protein contributes to a growth in muscle mass, to the maintenance of muscle mass and to the maintenance of normal bones.”</p>
         <footer><span data-i18n="sci.claim.by">Approved EU health claim for protein.</span> <a class="src" href="#src-3">[3]</a></footer>
       </blockquote>
-      <div class="card b-table b-wide">
-        <h3 class="mono" data-i18n="cmp.title">Next to other snacks</h3>
-      <div class="table-scroll">
-          <table class="table vs-table">
-            <thead>
-              <tr><th scope="col"><span class="sr" data-i18n="cmp.feature">Feature</span></th><th scope="col" class="us">Bites &amp; Gains</th><th scope="col" data-i18n="cmp.candy">Candy gummies</th><th scope="col" data-i18n="cmp.bar">Protein bar</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row" data-i18n="cmp.protein">Protein</th><td class="us"><b class="nc">25.0g</b></td><td data-i18n="cmp.little">Little or none</td><td data-i18n="cmp.varies">Varies</td></tr>
-              <tr><th scope="row" data-i18n="cmp.sugar">Sugar</th><td class="us"><b class="nc">&lt;1g</b></td><td data-i18n="cmp.mostly">Mostly sugar</td><td data-i18n="cmp.varies">Varies</td></tr>
-              <tr><th scope="row" data-i18n="cmp.texture">Texture</th><td class="us"><b data-i18n="cmp.soft">Soft</b></td><td data-i18n="cmp.soft">Soft</td><td data-i18n="cmp.dense">Often dense</td></tr>
-            </tbody>
-          </table>
-      </div>
-    </div>
     </div>
     <ol class="sources">
         <li id="src-1"><a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj" target="_blank" rel="noopener">Regulation (EU) No 1169/2011, Annex XIII</a></li>
@@ -195,7 +183,7 @@
   <a class="btn btn-sm" href="#join" data-i18n="nav.join">Join the list</a>
 </div>
 
-<script src="assets/js/i18n.js?v=30" defer></script>
+<script src="assets/js/i18n.js?v=32" defer></script>
 <script src="assets/js/site.js?v=30" defer></script>
 </body>
 </html>
