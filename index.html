@@ -10,8 +10,8 @@
 <meta property="og:image" content="assets/img/p-pouch.webp">
 <meta name="theme-color" content="#720019">
 <link rel="icon" href="assets/img/mascot.png">
-<link rel="preload" href="assets/fonts/BarlowCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=12">
+<link rel="preload" href="assets/fonts/BitesGainsDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=13">
 </head>
 <body>
 
@@ -32,29 +32,19 @@
 
 <main id="top">
 
+  <!-- campaign hero: photo speaks, headline burned in -->
   <section class="hero" aria-label="Bites &amp; Gains protein gummies">
-    <div class="hero-stage">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1 class="h1" data-i18n-html="hero.h1">Small squares.<br>Big protein.</h1>
-          <p class="lead" data-i18n="hero.lead">Raspberry milkshake gummies with 25.0g protein in every pouch. Less than 1g sugar.</p>
-          <a class="btn" href="#shop" data-i18n="hero.cta">Get started now</a>
-          <p class="proof"><span class="tick" aria-hidden="true"></span><span data-i18n-html="hero.proof"><i class="nc">25.0g</i> protein · <i class="nc">&lt;1g</i> sugar</span></p>
-        </div>
-      </div>
-      <img class="hero-pouch" src="assets/img/p-pouch.webp" alt="Bites &amp; Gains Raspberry Milkshake protein gummies pouch" width="900" height="900">
+    <img class="hero-img" src="assets/img/model-color.webp" alt="Woman eating a Bites &amp; Gains gummy" data-i18n-attr="alt:img.model" width="960" height="1440" fetchpriority="high">
+    <div class="hero-copy">
+      <h1 class="h1" data-i18n-html="hero.h1">Small squares.<br>Big protein.</h1>
+      <p class="lead" data-i18n="hero.lead">Raspberry milkshake gummies with 25.0g protein in every pouch. Less than 1g sugar.</p>
+      <div class="row"><a class="btn btn-light" href="#shop" data-i18n="hero.cta">Get started now</a><a class="btn btn-ghost" href="#join" data-i18n="nav.join">Join the list</a></div>
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker-in">
-    <span data-i18n-html="tk.1"><i class="nc">25.0g</i> protein</span><span data-i18n-html="tk.2"><i class="nc">&lt;1g</i> sugar</span><span data-i18n-html="tk.3">Raspberry milkshake</span><span data-i18n-html="tk.4">Soft &amp; chewy</span><span data-i18n-html="tk.5"><i class="nc">80g</i> resealable pouch</span>
-    <span data-i18n-html="tk.1"><i class="nc">25.0g</i> protein</span><span data-i18n-html="tk.2"><i class="nc">&lt;1g</i> sugar</span><span data-i18n-html="tk.3">Raspberry milkshake</span><span data-i18n-html="tk.4">Soft &amp; chewy</span><span data-i18n-html="tk.5"><i class="nc">80g</i> resealable pouch</span>
-  </div></div>
-
-  <section class="sec accent" id="nutrition">
+  <section class="sec" id="nutrition">
     <div class="wrap">
-      <h2 class="h2 center" data-i18n="num.title">What's in one pouch</h2>
-      <p class="sub center" data-i18n="num.sub">Per 80g pouch.</p>
+      <h2 class="h2" data-i18n="num.title">What's in one pouch</h2>
       <div class="nums">
         <div><b>25.0g</b><span data-i18n="num.protein">Protein</span></div>
         <div><b>&lt;1g</b><span data-i18n="num.sugar">Sugar</span></div>
@@ -65,60 +55,50 @@
   </section>
 
   <section class="sec" id="shop">
-    <div class="wrap">
-      <h2 class="h2 center" data-i18n="shop.title">Get started with small squares</h2>
-      <p class="sub center" data-i18n="shop.sub">Soft raspberry milkshake protein gummies.</p>
+    <div class="wrap product">
+      <div class="gallery">
+        <div class="thumbs">
+          <button class="thumb is-on" data-src="assets/img/p-pouch.webp" data-alt="Bites &amp; Gains pouch" aria-label="Pouch"><img src="assets/img/p-pouch.webp" alt=""></button>
+          <button class="thumb" data-src="assets/img/g-why.webp" data-alt="Why Bites &amp; Gains" aria-label="Why Bites &amp; Gains"><img src="assets/img/g-why.webp" data-i18n-img="assets/img/g-why" alt=""></button>
+          <button class="thumb" data-src="assets/img/g-how.webp" data-alt="How to eat" aria-label="How to eat"><img src="assets/img/g-how.webp" data-i18n-img="assets/img/g-how" alt=""></button>
+          <button class="thumb" data-src="assets/img/g-num.webp" data-alt="In one pouch" aria-label="In one pouch"><img src="assets/img/g-num.webp" data-i18n-img="assets/img/g-num" alt=""></button>
+          <button class="thumb" data-src="assets/img/p-front.webp" data-alt="Front of the pouch" aria-label="Front of the pouch"><img src="assets/img/p-front.webp" alt=""></button>
+          <button class="thumb" data-src="assets/img/model-color-45.webp" data-alt="Eating a Bites &amp; Gains gummy" aria-label="Eating a gummy"><img src="assets/img/model-color-45.webp" alt=""></button>
+        </div>
+        <div class="gallery-main"><p class="soon" data-i18n="shop.soon">Coming soon</p><img id="gal-main" src="assets/img/p-pouch.webp" alt="Bites &amp; Gains pouch" width="900" height="900"></div>
+      </div>
 
-      <div class="product">
-        <div class="gallery">
-          <div class="gallery-main"><p class="soon" data-i18n="shop.soon">Coming soon</p><img id="gal-main" src="assets/img/p-pouch.webp" alt="Bites &amp; Gains pouch" width="900" height="900"></div>
-          <div class="thumbs">
-            <button class="thumb is-on" data-src="assets/img/p-pouch.webp" data-alt="Bites &amp; Gains pouch" aria-label="Pouch"><img src="assets/img/p-pouch.webp" alt=""></button>
-            <button class="thumb" data-src="assets/img/g-why.webp" data-alt="Why Bites &amp; Gains" aria-label="Why Bites &amp; Gains"><img src="assets/img/g-why.webp" data-i18n-img="assets/img/g-why" alt=""></button>
-            <button class="thumb" data-src="assets/img/g-how.webp" data-alt="How to eat" aria-label="How to eat"><img src="assets/img/g-how.webp" data-i18n-img="assets/img/g-how" alt=""></button>
-            <button class="thumb" data-src="assets/img/g-num.webp" data-alt="In one pouch" aria-label="In one pouch"><img src="assets/img/g-num.webp" data-i18n-img="assets/img/g-num" alt=""></button>
-            <button class="thumb" data-src="assets/img/p-front.webp" data-alt="Front of the pouch" aria-label="Front of the pouch"><img src="assets/img/p-front.webp" alt=""></button>
-            <button class="thumb" data-src="assets/img/model-color-45.webp" data-alt="Eating a Bites &amp; Gains gummy" aria-label="Eating a gummy"><img src="assets/img/model-color-45.webp" alt=""></button>
-          </div>
+      <div class="buy">
+        <h2 class="buy-title">Bites &amp; Gains</h2>
+        <p class="buy-sub" data-i18n="shop.buysub">Protein gummies. 80g pouch.</p>
+        <p class="price"><b id="price">€3.99</b> <span id="price-note" data-i18n="pack.n1">per pouch</span></p>
+
+        <p class="label" data-i18n="shop.flavour">Flavour</p>
+        <div class="opts flavors" role="radiogroup" aria-label="Flavour">
+          <label class="opt flavor"><input type="radio" name="flavor" value="raspberry" checked><span data-i18n="fl.rasp">Raspberry Milkshake</span></label>
+          <label class="opt flavor"><input type="radio" name="flavor" value="mango"><span data-i18n-html="fl.mango">Mango <em>Soon</em></span></label>
+          <label class="opt flavor"><input type="radio" name="flavor" value="blueberry"><span data-i18n-html="fl.blue">Blueberry <em>Soon</em></span></label>
         </div>
 
-        <div class="buy">
-          <h3 class="buy-title">Bites &amp; Gains</h3>
-          <p class="buy-sub" data-i18n="shop.buysub">Protein gummies. 80g pouch.</p>
-          <ul class="checks">
-            <li data-i18n="shop.c1">25.0g protein per pouch</li>
-            <li data-i18n="shop.c2">Less than 1g sugar</li>
-            <li data-i18n="shop.c3">About 20 soft squares, resealable</li>
-          </ul>
-          <p class="price"><b id="price">€3.99</b> <span id="price-note" data-i18n="pack.n1">per pouch</span></p>
-
-          <p class="label" data-i18n="shop.flavour">Flavour</p>
-          <div class="opts flavors" role="radiogroup" aria-label="Flavour">
-            <label class="opt flavor"><input type="radio" name="flavor" value="raspberry" checked><span data-i18n="fl.rasp">Raspberry Milkshake</span></label>
-            <label class="opt flavor"><input type="radio" name="flavor" value="mango"><span data-i18n-html="fl.mango">Mango <em>Soon</em></span></label>
-            <label class="opt flavor"><input type="radio" name="flavor" value="blueberry"><span data-i18n-html="fl.blue">Blueberry <em>Soon</em></span></label>
-          </div>
-
-          <p class="label" data-i18n="shop.pack">Pack</p>
-          <div class="opts packs" role="radiogroup" aria-label="Pack size">
-            <label class="opt pack"><input type="radio" name="pack" data-price="€3.99" data-note="per pouch" data-i18n-attr="data-note:pack.n1" checked><span data-i18n="pack.1">1 pouch</span></label>
-            <label class="opt pack"><input type="radio" name="pack" data-price="€11.97" data-note="for 3 pouches" data-i18n-attr="data-note:pack.n3"><span data-i18n="pack.3">3 pouches</span></label>
-            <label class="opt pack"><input type="radio" name="pack" data-price="€23.94" data-note="for 6 pouches" data-i18n-attr="data-note:pack.n6"><span data-i18n="pack.6">6 pouches</span></label>
-          </div>
-
-          <a class="btn btn-block" href="#join" data-i18n="nav.join">Join the list</a>
-          <p class="note" data-i18n="shop.note">Not in shops yet.</p>
-          <div class="info"><b data-i18n="shop.fromlt">From Lithuania</b><p data-i18n="shop.fromltp">Bites &amp; Gains is a new snack brand from Lithuania. Raspberry milkshake is our first flavour.</p></div>
-
-          <details class="acc">
-            <summary data-i18n="shop.d1">Pouch details</summary>
-            <p data-i18n="shop.d1p">80g resealable foil pouch. About 20 squares, around 4g each.</p>
-          </details>
-          <details class="acc">
-            <summary data-i18n="shop.d2">Nutrition</summary>
-            <p data-i18n="shop.d2p">Per 80g pouch: 25.0g protein, less than 1g sugar. Full table on the pouch at launch.</p>
-          </details>
+        <p class="label" data-i18n="shop.pack">Pack</p>
+        <div class="opts packs" role="radiogroup" aria-label="Pack size">
+          <label class="opt pack"><input type="radio" name="pack" data-price="€3.99" data-note="per pouch" data-i18n-attr="data-note:pack.n1" checked><span data-i18n="pack.1">1 pouch</span></label>
+          <label class="opt pack"><input type="radio" name="pack" data-price="€11.97" data-note="for 3 pouches" data-i18n-attr="data-note:pack.n3"><span data-i18n="pack.3">3 pouches</span></label>
+          <label class="opt pack"><input type="radio" name="pack" data-price="€23.94" data-note="for 6 pouches" data-i18n-attr="data-note:pack.n6"><span data-i18n="pack.6">6 pouches</span></label>
         </div>
+
+        <a class="btn btn-block" href="#join" data-i18n="nav.join">Join the list</a>
+        <p class="note" data-i18n="shop.note">Not in shops yet.</p>
+        <p class="about" data-i18n="shop.fromltp">Bites &amp; Gains is a new snack brand from Lithuania. Raspberry milkshake is our first flavour.</p>
+
+        <details class="acc">
+          <summary data-i18n="shop.d1">Pouch details</summary>
+          <p data-i18n="shop.d1p">80g resealable foil pouch. About 20 squares, around 4g each.</p>
+        </details>
+        <details class="acc">
+          <summary data-i18n="shop.d2">Nutrition</summary>
+          <p data-i18n="shop.d2p">Per 80g pouch: 25.0g protein, less than 1g sugar. Full table on the pouch at launch.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -126,7 +106,7 @@
   <!-- WHERE THEY FIT -->
   <section class="sec fit">
     <div class="wrap">
-      <h2 class="h2 center" data-i18n="fit.title">Where they fit</h2>
+      <h2 class="h2" data-i18n="fit.title">Where they fit</h2>
       <div class="fit-grid">
         <figure class="fit-a"><img src="assets/img/photo-gym.webp" alt="" width="640" height="640" loading="lazy"><figcaption><b data-i18n="fit.a.t">After training</b><span data-i18n-html="fit.a.p">25.0g protein in your gym bag.</span></figcaption></figure>
         <figure class="fit-b"><img src="assets/img/model-color-sq.webp" alt="" width="720" height="720" loading="lazy"><figcaption><b data-i18n="fit.b.t">Between meals</b><span data-i18n-html="fit.b.p">Sweet, with less than 1g sugar.</span></figcaption></figure>
@@ -138,8 +118,8 @@
   <!-- SCIENCE -->
   <section class="sec dark sci2" id="science">
     <div class="wrap">
-      <h2 class="h2 center" data-i18n="sci.title">What the science says</h2>
-      <p class="sub center" data-i18n="sci.sub">Straight from EU food law.</p>
+      <h2 class="h2" data-i18n="sci.title">What the science says</h2>
+      <p class="sub" data-i18n="sci.sub">Straight from EU food law.</p>
       <div class="sci-nums">
         <div><b class="nc">50%</b><p><span data-i18n="sci.n1">of the daily protein reference intake, in one pouch.</span> <a class="src" href="#src-1">[1]</a></p></div>
         <div><b class="nc">&lt;1g</b><p><span data-i18n="sci.n2">sugar per pouch. In the EU, "low sugar" means 5g or less per 100g.</span> <a class="src" href="#src-2">[2]</a></p></div>
@@ -215,7 +195,7 @@
 
 <footer class="footer">
   <div class="wrap footer-in">
-    <img class="footer-logo" src="assets/img/logo-cream.png" alt="Bites &amp; Gains" width="760" height="188">
+    <img class="footer-logo" src="assets/img/logo.png" alt="Bites &amp; Gains" width="760" height="188">
     <nav aria-label="Footer"><a href="#shop" data-i18n="nav.shop">Shop</a><a href="#science" data-i18n="nav.science">Science</a><a href="#faq" data-i18n="nav.faq">FAQ</a><a href="#join" data-i18n="nav.join">Join the list</a></nav>
     <div class="lang lang-foot" role="group" aria-label="Language"></div>
   </div>
@@ -224,8 +204,7 @@
 
 <a class="sticky-cta btn" href="#join" data-i18n="nav.join">Join the list</a>
 
-<script src="assets/js/hero.js?v=12" defer></script>
-<script src="assets/js/i18n.js?v=12" defer></script>
-<script src="assets/js/site.js?v=12" defer></script>
+<script src="assets/js/i18n.js?v=13" defer></script>
+<script src="assets/js/site.js?v=13" defer></script>
 </body>
 </html>
