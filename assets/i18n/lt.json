@@ -135,18 +135,6 @@
  "nav.close": "Uždaryti",
  "sci.more": "Mokslas ir šaltiniai →",
  "sp.title": "Mokslas",
- "sp.sub": "Kiekvienas skaičius ant mūsų pakuotės, patikrintas pagal ES maisto teisę ir EFSA.",
  "sp.src": "Šaltiniai",
- "sp.1t": "Baltymų kiekvienoje 80 g pakuotėje",
- "sp.1s": "Pusė paros referencinės normos",
- "sp.1b": "<p>ES maistingumo etiketėse naudojama viena baltymų referencinė norma: 50 g per parą vidutiniam suaugusiajam. Vienoje pakuotėje yra 25,0 g, tai yra 50 % šios normos. <a href=\"#s1\">[1]</a></p><p>Baltymų kiekis ES etiketėse visiems produktams skaičiuojamas vienodai: bendras azoto kiekis, padaugintas iš 6,25. <a href=\"#s1\">[1]</a></p>",
- "sp.2t": "Baltymų vienam kūno svorio kilogramui per parą",
- "sp.2s": "Kiek reikia suaugusiesiems pagal EFSA",
- "sp.2b": "<p>Europos maisto saugos tarnyba (EFSA) nustatė suaugusiųjų referencinę normą: 0,83 g baltymų vienam kūno svorio kilogramui per parą. Jos pakanka beveik visiems sveikiems suaugusiesiems. <a href=\"#s2\">[2]</a></p><div class=\"calc\"><div><b>60 kg</b><span>apie 50 g per parą</span></div><div><b>70 kg</b><span>apie 58 g per parą</span></div><div><b>85 kg</b><span>apie 71 g per parą</span></div></div>",
- "sp.3t": "Cukraus visoje pakuotėje",
- "sp.3s": "Gerokai mažiau nei ES riba „mažai cukraus“",
- "sp.3b": "<p>ES maisto produktą galima vadinti „mažai cukraus“ tik tada, kai 100 g jame yra ne daugiau kaip 5 g cukrų. <a href=\"#s3\">[3]</a></p><p>Mūsų 80 g pakuotėje yra mažiau nei 1 g. Tai mažiau nei 1,25 g 100 g.</p>",
- "sp.4t": "Patvirtintas sveikatingumo teiginys",
- "sp.4s": "Įvertintas EFSA, leistas Europos Komisijos",
- "sp.4b": "<blockquote>„Baltymai padeda didinti raumenų masę, palaikyti raumenų masę ir palaikyti normalią kaulų būklę.“</blockquote><p>Tai tiksli ES leidžiama formuluotė. Ją galima naudoti tik ant produktų, kurie yra bent „baltymų šaltinis“. <a href=\"#s4\">[4]</a></p>"
+ "sp.body": "<p class=\"lede\">Kiekvienas skaičius ant mūsų pakuotės paremtas ES maisto teise arba Europos maisto saugos tarnybos (EFSA) duomenimis. Štai ką kiekvienas jų reiškia, paprastais žodžiais.</p><p><b>25,0 g baltymų kiekvienoje pakuotėje.</b> ES etiketėse naudojama viena baltymų referencinė norma: 50 g per parą vidutiniam suaugusiajam. Viena 80 g pakuotė padengia pusę jos. Visose ES etiketėse baltymai matuojami vienodai, pagal bendrą azoto kiekį produkte, todėl galite sąžiningai palyginti su bet kuo kitu lentynoje. <a href=\"#s1\">[1]</a></p><p><b>Kiek jums iš tikrųjų reikia.</b> EFSA nurodo, kad suaugusiajam per parą reikia 0,83 g baltymų vienam kūno svorio kilogramui. Sveriančiam 70 kg tai apie 58 g per parą. <a href=\"#s2\">[2]</a></p><p><b>Mažiau nei 1 g cukraus.</b> ES produktą galima vadinti „mažai cukraus“ tik tada, kai 100 g jame yra ne daugiau kaip 5 g cukrų. Visoje mūsų 80 g pakuotėje jo yra mažiau nei 1 g. <a href=\"#s3\">[3]</a></p><p><b>Ką daro baltymai.</b> ES leidžia tik vieną formuluotę. EFSA įvertino įrodymus, o Europos Komisija ją patvirtino:</p><blockquote>„Baltymai padeda didinti raumenų masę, palaikyti raumenų masę ir palaikyti normalią kaulų būklę.“ <a href=\"#s4\">[4]</a></blockquote><p>Tokia ir yra visa idėja. Daug baltymų ir labai mažai cukraus užkandyje, kuris telpa kišenėje.</p>"
 }

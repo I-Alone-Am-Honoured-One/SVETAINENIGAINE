@@ -97,7 +97,7 @@ def page(title, desc, main, depth, extra_head="", current="blog"):
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#FFF8F2">
 <link rel="icon" href="{up}assets/img/mascot.png">
-<link rel="stylesheet" href="{up}assets/css/style.css?v=35">
+<link rel="stylesheet" href="{up}assets/css/style.css?v=36">
 {extra_head}</head>
 <body>
 <header class="header">
@@ -137,7 +137,7 @@ def page(title, desc, main, depth, extra_head="", current="blog"):
   </div>
   <div class="wrap footer-base">© 2026 Bites &amp; Gains · <span data-i18n="foot.country">Lithuania</span></div>
 </footer>
-<script src="{up}assets/js/i18n.js?v=35" defer></script>
+<script src="{up}assets/js/i18n.js?v=36" defer></script>
 <script src="{up}assets/js/menu.js?v=1" defer></script>
 </body>
 </html>
@@ -147,10 +147,11 @@ def date_txt(d):
     y, m, dd = d.split("-")
     return f"{int(dd)} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(m)-1]} {y}"
 
-def card(p, href):
-    return f"""<a class="card post-card" href="{href}">
-  <div class="post-cover tone-{p['tone']}"><b class="dot-num">{p['num']}</b><span>{p['cap']}</span></div>
-  <div class="post-meta"><span class="mono">{date_txt(p['date'])} · {p['read']}</span><h2>{html.escape(p['title'])}</h2><p>{html.escape(p['desc'])}</p></div>
+def row(p, href):
+    return f"""<a class="post-row" href="{href}">
+  <span class="mono">{date_txt(p['date'])} · {p['read']}</span>
+  <h2>{html.escape(p['title'])}</h2>
+  <p>{html.escape(p['desc'])}</p>
 </a>"""
 
 def join_card(up="../"):
@@ -159,71 +160,57 @@ def join_card(up="../"):
   <div class="join-copy"><a class="btn btn-light" href="{up}index.html#join" data-i18n="nav.join">Join the list</a></div>
 </section>"""
 
-# index
-cards = "\n".join(card(p, f"{p['slug']}.html") for p in POSTS)
-main = f"""<section class="block blog-head">
+# index: a plain reading list
+rows = "\n".join(row(p, f"{p['slug']}.html") for p in POSTS)
+main = f"""<article class="card read">
   <h1 class="h1" data-i18n="blog.title">Notes on protein, sugar and labels</h1>
-  <p class="lead" data-i18n="blog.sub">Short, sourced reads. No hype.</p>
-</section>
-<div class="posts">
-{cards}
-</div>
+  <p class="lede" data-i18n="blog.sub">Short, sourced reads. No hype.</p>
+  <div class="post-list">
+{rows}
+  </div>
+</article>
 {join_card()}"""
 open(os.path.join(ROOT, "blog/index.html"), "w").write(page("Blog", "Short, sourced reads on protein, sugar and EU food labels from Bites & Gains.", main, 1))
 
-# posts
-for i, p in enumerate(POSTS):
+# posts: one reading column
+for p in POSTS:
     srcs = "\n".join(f'<li><a href="{u}" target="_blank" rel="noopener">{html.escape(t)}</a></li>' for t, u in p["sources"])
-    others = "\n".join(card(o, f"{o['slug']}.html") for o in POSTS if o is not p)
+    others = "\n".join(row(o, f"{o['slug']}.html") for o in POSTS if o is not p)
     ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "description": p["desc"],
                      "datePublished": p["date"], "author": {"@type": "Organization", "name": "Bites & Gains"},
                      "publisher": {"@type": "Organization", "name": "Bites & Gains"}}, ensure_ascii=False)
-    main = f"""<article>
-  <header class="card post-hero tone-{p['tone']}">
-    <a class="mono back" href="index.html">← <span data-i18n="nav.blog">Blog</span></a>
-    <h1 class="h1">{html.escape(p['title'])}</h1>
-    <p class="mono">{date_txt(p['date'])} · {p['read']}</p>
-    <div class="post-hero-num"><b class="dot-num">{p['num']}</b><span>{p['cap']}</span></div>
-  </header>
-  <div class="card post-body">
+    main = f"""<article class="card read">
+  <a class="mono back" href="index.html">← <span data-i18n="nav.blog">Blog</span></a>
+  <h1 class="h1">{html.escape(p['title'])}</h1>
+  <p class="mono meta">{date_txt(p['date'])} · {p['read']}</p>
 {p['body'].strip()}
-    <h2>Sources</h2>
-    <ol class="post-sources">
+  <h2>Sources</h2>
+  <ol class="post-sources">
 {srcs}
-    </ol>
+  </ol>
+  <h2>Keep reading</h2>
+  <div class="post-list">
+{others}
   </div>
 </article>
-<section class="block"><div class="block-head"><h2 class="h2">Keep reading</h2></div><div class="posts posts-2">
-{others}
-</div></section>
 {join_card()}"""
     open(os.path.join(ROOT, f"blog/{p['slug']}.html"), "w").write(page(p["title"], p["desc"], main, 1, f'<script type="application/ld+json">{ld}</script>\n'))
 
+# science page: short paragraphs you actually read (Brite-style), sources at the end
 EN = json.load(open(os.path.join(ROOT, "assets/i18n/en.json")))
-# science page (Brite-style: one page, numbered sources, each fact expands)
-SCI = [("25.0g","sp.1"),("0.83g","sp.2"),("&lt;1g","sp.3"),("EU","sp.4")]
-items = "\n".join(f"""  <details class="sci-item"{' open' if i == 0 else ''}>
-    <summary><b class="dot-num">{n}</b><span><strong data-i18n="{k}t">{EN[k+"t"]}</strong><em data-i18n="{k}s">{EN[k+"s"]}</em></span><i aria-hidden="true"></i></summary>
-    <div class="sci-body" data-i18n-html="{k}b">{EN[k+"b"]}</div>
-  </details>""" for i, (n, k) in enumerate(SCI))
 srcs = [("Regulation (EU) No 1169/2011, Annex I and Annex XIII","https://eur-lex.europa.eu/eli/reg/2011/1169/oj"),
         ("EFSA (2012). Scientific Opinion on Dietary Reference Values for protein. EFSA Journal 10(2):2557","https://www.efsa.europa.eu/en/efsajournal/pub/2557"),
         ("Regulation (EC) No 1924/2006, Annex","https://eur-lex.europa.eu/eli/reg/2006/1924/oj"),
         ("Commission Regulation (EU) No 432/2012","https://eur-lex.europa.eu/eli/reg/2012/432/oj")]
 src_li = "\n".join(f'    <li id="s{i}"><a href="{u}" target="_blank" rel="noopener">{html.escape(t)}</a></li>' for i, (t, u) in enumerate(srcs, 1))
-main = f"""<section class="block blog-head">
+main = f"""<article class="card read">
   <h1 class="h1" data-i18n="sp.title">Science</h1>
-  <p class="lead" data-i18n="sp.sub">Every number on our pouch, checked against EU food law and EFSA.</p>
-</section>
-<div class="card sci-list">
-{items}
-</div>
-<section class="card sci-src">
+  <div data-i18n-html="sp.body">{EN["sp.body"]}</div>
+  <p><a class="btn" href="index.html#join" data-i18n="nav.join">Join the list</a></p>
   <h2 data-i18n="sp.src">Sources</h2>
   <ol class="post-sources">
 {src_li}
   </ol>
-</section>
-{join_card("")}"""
+</article>"""
 open(os.path.join(ROOT, "science.html"), "w").write(page("Science", "The numbers behind Bites & Gains protein gummies, checked against EU food law and EFSA.", main, 0, current="science"))
 print("built", len(POSTS), "posts + science.html")

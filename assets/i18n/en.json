@@ -135,18 +135,6 @@
  "nav.close": "Close",
  "sci.more": "See the science →",
  "sp.title": "Science",
- "sp.sub": "Every number on our pouch, checked against EU food law and EFSA.",
  "sp.src": "Sources",
- "sp.1t": "Protein in every 80g pouch",
- "sp.1s": "Half the daily reference intake",
- "sp.1b": "<p>EU nutrition labels use one reference intake for protein: 50g a day for an average adult. One pouch has 25.0g, so it covers 50% of it. <a href=\"#s1\">[1]</a></p><p>Protein on an EU label is worked out the same way for every food: total nitrogen multiplied by 6.25. <a href=\"#s1\">[1]</a></p>",
- "sp.2t": "Protein per kg of body weight a day",
- "sp.2s": "What adults need, according to EFSA",
- "sp.2b": "<p>The European Food Safety Authority set the reference intake for adults at 0.83g of protein per kg of body weight per day. It covers the needs of almost all healthy adults. <a href=\"#s2\">[2]</a></p><div class=\"calc\"><div><b>60 kg</b><span>about 50g a day</span></div><div><b>70 kg</b><span>about 58g a day</span></div><div><b>85 kg</b><span>about 71g a day</span></div></div>",
- "sp.3t": "Sugar in the whole pouch",
- "sp.3s": "Well under the EU low sugar limit",
- "sp.3b": "<p>In the EU a food can only be called “low sugar” if it has no more than 5g of sugars per 100g. <a href=\"#s3\">[3]</a></p><p>Our pouch has less than 1g in 80g. That is under 1.25g per 100g.</p>",
- "sp.4t": "Approved health claim",
- "sp.4s": "Reviewed by EFSA, authorised by the European Commission",
- "sp.4b": "<blockquote>“Protein contributes to a growth in muscle mass, to the maintenance of muscle mass and to the maintenance of normal bones.”</blockquote><p>This is the exact wording allowed in the EU. It can only be used on foods that are at least a “source of protein”. <a href=\"#s4\">[4]</a></p>"
+ "sp.body": "<p class=\"lede\">Every number on our pouch comes from EU food law or from the European Food Safety Authority (EFSA). Here is what each one means, in plain words.</p><p><b>25.0g of protein in every pouch.</b> EU labels use one reference intake for protein: 50g a day for an average adult. One 80g pouch covers half of it. Every EU label measures protein the same way, from the total nitrogen in the food, so you can compare it fairly with anything else on the shelf. <a href=\"#s1\">[1]</a></p><p><b>How much you actually need.</b> EFSA puts the daily intake for adults at 0.83g of protein per kilogram of body weight. For someone who weighs 70kg, that is about 58g a day. <a href=\"#s2\">[2]</a></p><p><b>Less than 1g of sugar.</b> In the EU a food can only be called low sugar if it has 5g of sugars or less per 100g. Our whole 80g pouch has less than 1g. <a href=\"#s3\">[3]</a></p><p><b>What protein does.</b> The EU allows one wording for this. EFSA checked the evidence and the European Commission approved it:</p><blockquote>“Protein contributes to a growth in muscle mass, to the maintenance of muscle mass and to the maintenance of normal bones.” <a href=\"#s4\">[4]</a></blockquote><p>That is the whole idea. A lot of protein and very little sugar, in a snack that fits in your pocket.</p>"
 }
