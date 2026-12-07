@@ -1,12 +1,18 @@
 (function () {
   "use strict";
   function tr(k, d) { return (window.BG_T && window.BG_T[k]) || d; }
-  // crossfade in-page changes (photo, numbers) where the browser can; instant elsewhere
+  // fade only the element that changes, swap it, fade back in once any new image is decoded
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function swap(fn) {
-    if (still || !document.startViewTransition) return fn();
-    var h = document.documentElement; h.classList.add("vt-local");
-    document.startViewTransition(fn).finished.finally(function () { h.classList.remove("vt-local"); });
+  function swap(fn, els) {
+    els = (els || []).filter(Boolean);
+    if (still || !els.length) return fn();
+    els.forEach(function (e) { e.classList.add("is-fading"); });
+    setTimeout(function () {
+      fn();
+      var ready = Promise.all(els.map(function (e) { return e.decode ? e.decode().catch(function () {}) : 0; }));
+      Promise.race([ready, new Promise(function (r) { setTimeout(r, 700); })])
+        .then(function () { els.forEach(function (e) { e.classList.remove("is-fading"); }); });
+    }, 180);
   }
   // product gallery
   var main = document.getElementById("gal-main");
@@ -14,16 +20,16 @@
     t.addEventListener("click", function () {
       swap(function () {
         main.src = t.dataset.src; main.alt = t.dataset.alt;
-        document.querySelectorAll(".thumb").forEach(function (o) { o.classList.toggle("is-on", o === t); });
-      });
+      }, [main]);
+      document.querySelectorAll(".thumb").forEach(function (o) { o.classList.toggle("is-on", o === t); });
     });
   });
   // flavour switch: swaps the flavour colours (other flavours are placeholders for now)
   document.querySelectorAll(".flavor input").forEach(function (r) {
     r.addEventListener("change", function () {
       var f = r.value, suf = f === "raspberry" ? "" : "-" + f;
-      swap(function () {
       document.documentElement.dataset.flavor = f;
+      swap(function () {
       // the gummy in the photo takes the flavour's colour
       document.querySelectorAll('img[src*="model-color"], [data-src*="model-color"]').forEach(function (el) {
         ["src", "data-src"].forEach(function (a) {
@@ -31,13 +37,13 @@
           if (v && v.indexOf("model-color") > -1) el.setAttribute(a, v.replace(/(model-color(?:-45|-sq)?)(?:-mango|-blueberry)?\.webp/, "$1" + suf + ".webp"));
         });
       });
-      });
+      }, [].slice.call(document.querySelectorAll('img[src*="model-color"]')));
     });
   });
   // pack size updates the price
   var price = document.getElementById("price"), note = document.getElementById("price-note");
   document.querySelectorAll(".pack input").forEach(function (r) {
-    r.addEventListener("change", function () { swap(function () { price.textContent = r.dataset.price; note.textContent = r.dataset.note; }); });
+    r.addEventListener("change", function () { swap(function () { price.textContent = r.dataset.price; note.textContent = r.dataset.note; }, [price, note]); });
   });
   // launch list forms: post to data-endpoint once one is set (e.g. Formspree or Mailchimp)
   document.querySelectorAll(".join-form").forEach(function (form) {
@@ -55,22 +61,24 @@
   // spec sheet: per pouch / per square
   document.querySelectorAll(".unit button").forEach(function (b) {
     b.addEventListener("click", function () {
-      swap(function () {
-        document.querySelectorAll(".unit button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
-        document.querySelectorAll("[data-pouch]").forEach(function (d) { d.textContent = d.dataset[b.dataset.u]; });
-      });
+      document.querySelectorAll(".unit button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      var nums = [].slice.call(document.querySelectorAll("[data-pouch]"));
+      swap(function () { nums.forEach(function (d) { d.textContent = d.dataset[b.dataset.u]; }); }, nums);
     });
   });
   // header turns solid once you leave the hero photo
   var head = document.querySelector(".header");
-  if (head) { var solid = function () { head.classList.toggle("solid", window.scrollY > 40); }; window.addEventListener("scroll", solid, { passive: true }); solid(); }
+  var solid = function () { if (head) head.classList.toggle("solid", window.scrollY > 40); };
   // order bar: shows after the hero, hides at the sign-up section
   var bar = document.querySelector(".sticky-cta"), hero = document.querySelector(".hero"), join = document.getElementById("join");
+  var tick = null;
   if (bar && hero && join) {
-    var tick = function () {
+    tick = function () {
       var h = hero.getBoundingClientRect().bottom, j = join.getBoundingClientRect().top;
       bar.classList.toggle("on", h < 0 && j > window.innerHeight);
     };
-    window.addEventListener("scroll", tick, { passive: true }); tick();
   }
+  var queued = false;
+  function onScroll() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; solid(); if (tick) tick(); }); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 })();
