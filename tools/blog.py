@@ -82,8 +82,9 @@ POSTS = [
            ("Regulation (EU) No 1169/2011, Articles 18 and 21","https://eur-lex.europa.eu/eli/reg/2011/1169/oj")]),
 ]
 
-def page(title, desc, main, depth, extra_head=""):
+def page(title, desc, main, depth, extra_head="", current="blog"):
     up = "../" * depth
+    cur = lambda k: ' aria-current="page"' if k == current else ""
     return f"""<!doctype html>
 <html lang="en" data-flavor="raspberry">
 <head>
@@ -96,7 +97,7 @@ def page(title, desc, main, depth, extra_head=""):
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#FFF8F2">
 <link rel="icon" href="{up}assets/img/mascot.png">
-<link rel="stylesheet" href="{up}assets/css/style.css?v=34">
+<link rel="stylesheet" href="{up}assets/css/style.css?v=35">
 {extra_head}</head>
 <body>
 <header class="header">
@@ -105,9 +106,9 @@ def page(title, desc, main, depth, extra_head=""):
     <a class="logo" href="{up}index.html" aria-label="Bites &amp; Gains home"><img src="{up}assets/img/logo.png" alt="Bites &amp; Gains" width="760" height="188"></a>
     <nav class="nav" aria-label="Main">
       <a href="{up}index.html#shop" data-i18n="nav.shop">Shop</a>
-      <a href="{up}index.html#science" data-i18n="nav.science">Science</a>
+      <a href="{up}science.html" data-i18n="nav.science"{cur("science")}>Science</a>
       <a href="{up}index.html#faq" data-i18n="nav.faq">FAQ</a>
-      <a href="{up}blog/index.html" data-i18n="nav.blog" aria-current="page">Blog</a>
+      <a href="{up}blog/index.html" data-i18n="nav.blog"{cur("blog")}>Blog</a>
     </nav>
     <div class="head-right"><a class="btn btn-sm" href="{up}index.html#join" data-i18n="nav.join">Join the list</a></div>
   </div>
@@ -119,7 +120,7 @@ def page(title, desc, main, depth, extra_head=""):
   </div>
   <nav class="drawer-nav" aria-label="Menu">
     <a href="{up}index.html#shop" data-i18n="nav.shop">Shop</a>
-    <a href="{up}index.html#science" data-i18n="nav.science">Science</a>
+    <a href="{up}science.html" data-i18n="nav.science"{cur("science")}>Science</a>
     <a href="{up}index.html#faq" data-i18n="nav.faq">FAQ</a>
     <a href="{up}blog/index.html" data-i18n="nav.blog">Blog</a>
   </nav>
@@ -132,11 +133,11 @@ def page(title, desc, main, depth, extra_head=""):
 <footer class="footer">
   <div class="wrap footer-in">
     <img class="footer-logo" src="{up}assets/img/logo.png" alt="Bites &amp; Gains" width="760" height="188">
-    <nav aria-label="Footer"><a href="{up}index.html#shop" data-i18n="nav.shop">Shop</a><a href="{up}blog/index.html" data-i18n="nav.blog">Blog</a><a href="{up}index.html#faq" data-i18n="nav.faq">FAQ</a><a href="{up}index.html#join" data-i18n="nav.join">Join the list</a></nav>
+    <nav aria-label="Footer"><a href="{up}index.html#shop" data-i18n="nav.shop">Shop</a><a href="{up}science.html" data-i18n="nav.science">Science</a><a href="{up}blog/index.html" data-i18n="nav.blog">Blog</a><a href="{up}index.html#faq" data-i18n="nav.faq">FAQ</a><a href="{up}index.html#join" data-i18n="nav.join">Join the list</a></nav>
   </div>
   <div class="wrap footer-base">© 2026 Bites &amp; Gains · <span data-i18n="foot.country">Lithuania</span></div>
 </footer>
-<script src="{up}assets/js/i18n.js?v=34" defer></script>
+<script src="{up}assets/js/i18n.js?v=35" defer></script>
 <script src="{up}assets/js/menu.js?v=1" defer></script>
 </body>
 </html>
@@ -152,9 +153,10 @@ def card(p, href):
   <div class="post-meta"><span class="mono">{date_txt(p['date'])} · {p['read']}</span><h2>{html.escape(p['title'])}</h2><p>{html.escape(p['desc'])}</p></div>
 </a>"""
 
-join_card = """<section class="card join join-sm">
+def join_card(up="../"):
+    return f"""<section class="card join join-sm">
   <div class="join-copy"><h2 class="h2" data-i18n="join.title">Get the first pouches</h2><p data-i18n="join.p">We will email you when we launch. Nothing else.</p></div>
-  <div class="join-copy"><a class="btn btn-light" href="../index.html#join" data-i18n="nav.join">Join the list</a></div>
+  <div class="join-copy"><a class="btn btn-light" href="{up}index.html#join" data-i18n="nav.join">Join the list</a></div>
 </section>"""
 
 # index
@@ -166,7 +168,7 @@ main = f"""<section class="block blog-head">
 <div class="posts">
 {cards}
 </div>
-{join_card}"""
+{join_card()}"""
 open(os.path.join(ROOT, "blog/index.html"), "w").write(page("Blog", "Short, sourced reads on protein, sugar and EU food labels from Bites & Gains.", main, 1))
 
 # posts
@@ -194,6 +196,34 @@ for i, p in enumerate(POSTS):
 <section class="block"><div class="block-head"><h2 class="h2">Keep reading</h2></div><div class="posts posts-2">
 {others}
 </div></section>
-{join_card}"""
+{join_card()}"""
     open(os.path.join(ROOT, f"blog/{p['slug']}.html"), "w").write(page(p["title"], p["desc"], main, 1, f'<script type="application/ld+json">{ld}</script>\n'))
-print("built", len(POSTS), "posts")
+
+EN = json.load(open(os.path.join(ROOT, "assets/i18n/en.json")))
+# science page (Brite-style: one page, numbered sources, each fact expands)
+SCI = [("25.0g","sp.1"),("0.83g","sp.2"),("&lt;1g","sp.3"),("EU","sp.4")]
+items = "\n".join(f"""  <details class="sci-item"{' open' if i == 0 else ''}>
+    <summary><b class="dot-num">{n}</b><span><strong data-i18n="{k}t">{EN[k+"t"]}</strong><em data-i18n="{k}s">{EN[k+"s"]}</em></span><i aria-hidden="true"></i></summary>
+    <div class="sci-body" data-i18n-html="{k}b">{EN[k+"b"]}</div>
+  </details>""" for i, (n, k) in enumerate(SCI))
+srcs = [("Regulation (EU) No 1169/2011, Annex I and Annex XIII","https://eur-lex.europa.eu/eli/reg/2011/1169/oj"),
+        ("EFSA (2012). Scientific Opinion on Dietary Reference Values for protein. EFSA Journal 10(2):2557","https://www.efsa.europa.eu/en/efsajournal/pub/2557"),
+        ("Regulation (EC) No 1924/2006, Annex","https://eur-lex.europa.eu/eli/reg/2006/1924/oj"),
+        ("Commission Regulation (EU) No 432/2012","https://eur-lex.europa.eu/eli/reg/2012/432/oj")]
+src_li = "\n".join(f'    <li id="s{i}"><a href="{u}" target="_blank" rel="noopener">{html.escape(t)}</a></li>' for i, (t, u) in enumerate(srcs, 1))
+main = f"""<section class="block blog-head">
+  <h1 class="h1" data-i18n="sp.title">Science</h1>
+  <p class="lead" data-i18n="sp.sub">Every number on our pouch, checked against EU food law and EFSA.</p>
+</section>
+<div class="card sci-list">
+{items}
+</div>
+<section class="card sci-src">
+  <h2 data-i18n="sp.src">Sources</h2>
+  <ol class="post-sources">
+{src_li}
+  </ol>
+</section>
+{join_card("")}"""
+open(os.path.join(ROOT, "science.html"), "w").write(page("Science", "The numbers behind Bites & Gains protein gummies, checked against EU food law and EFSA.", main, 0, current="science"))
+print("built", len(POSTS), "posts + science.html")
