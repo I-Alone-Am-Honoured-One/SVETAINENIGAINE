@@ -96,11 +96,12 @@ def page(title, desc, main, depth, extra_head=""):
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#FFF8F2">
 <link rel="icon" href="{up}assets/img/mascot.png">
-<link rel="stylesheet" href="{up}assets/css/style.css?v=33">
+<link rel="stylesheet" href="{up}assets/css/style.css?v=34">
 {extra_head}</head>
 <body>
 <header class="header">
   <div class="wrap header-in">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" data-i18n-attr="aria-label:nav.menu" aria-label="Menu"><span></span><span></span></button>
     <a class="logo" href="{up}index.html" aria-label="Bites &amp; Gains home"><img src="{up}assets/img/logo.png" alt="Bites &amp; Gains" width="760" height="188"></a>
     <nav class="nav" aria-label="Main">
       <a href="{up}index.html#shop" data-i18n="nav.shop">Shop</a>
@@ -111,6 +112,20 @@ def page(title, desc, main, depth, extra_head=""):
     <div class="head-right"><a class="btn btn-sm" href="{up}index.html#join" data-i18n="nav.join">Join the list</a></div>
   </div>
 </header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-top">
+    <a class="logo" href="{up}index.html" aria-label="Bites &amp; Gains home"><img src="{up}assets/img/logo.png" alt="Bites &amp; Gains" width="760" height="188"></a>
+    <button class="drawer-x" type="button" data-i18n-attr="aria-label:nav.close" aria-label="Close"><span></span><span></span></button>
+  </div>
+  <nav class="drawer-nav" aria-label="Menu">
+    <a href="{up}index.html#shop" data-i18n="nav.shop">Shop</a>
+    <a href="{up}index.html#science" data-i18n="nav.science">Science</a>
+    <a href="{up}index.html#faq" data-i18n="nav.faq">FAQ</a>
+    <a href="{up}blog/index.html" data-i18n="nav.blog">Blog</a>
+  </nav>
+  <a class="drawer-sub" href="{up}index.html#join" data-i18n="nav.join">Join the list</a>
+  <div class="drawer-foot"><span>🇱🇹 <span data-i18n="foot.country">Lithuania</span> (€ EUR)</span><div class="lang" role="group" aria-label="Language"></div></div>
+</div>
 <main class="wrap">
 {main}
 </main>
@@ -121,7 +136,8 @@ def page(title, desc, main, depth, extra_head=""):
   </div>
   <div class="wrap footer-base">© 2026 Bites &amp; Gains · <span data-i18n="foot.country">Lithuania</span></div>
 </footer>
-<script src="{up}assets/js/i18n.js?v=33" defer></script>
+<script src="{up}assets/js/i18n.js?v=34" defer></script>
+<script src="{up}assets/js/menu.js?v=1" defer></script>
 </body>
 </html>
 """
