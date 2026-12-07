@@ -4,6 +4,7 @@
   var LANGS = { en: "EN", lt: "LT" };
   var DEF = "en", IMG_LANGS = { lt: true }; // languages that have their own gallery slides (g-*-<code>.webp)
   var root = document.documentElement, cache = {};
+  var BASE = (document.currentScript && document.currentScript.src || "").replace(/js\/i18n\.js.*$/, "") || "assets/";
 
   function pick() {
     var q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
@@ -13,7 +14,7 @@
   }
   function load(l) {
     if (cache[l]) return Promise.resolve(cache[l]);
-    return fetch("assets/i18n/" + l + ".json").then(function (r) { return r.json(); }).then(function (d) { cache[l] = d; return d; });
+    return fetch(BASE + "i18n/" + l + ".json").then(function (r) { return r.json(); }).then(function (d) { cache[l] = d; return d; });
   }
   function apply(l, t) {
     root.lang = l;
