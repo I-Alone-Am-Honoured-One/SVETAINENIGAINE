@@ -7,7 +7,7 @@
 
 /* flavour colours: the pouch card and pink tiles follow the chosen flavour */
 :root { --f-main: #F874A5; --f-deep: #720019; --f-soft: #FDEEEE; --f-pop: #FF004E; }
-[data-flavor="mango"] { --f-main: #FFA24C; --f-soft: #FFF0E2; --f-pop: #FF5A1F; }
+[data-flavor="mango"] { --f-main: #FFA24C; --f-deep: #7A2E00; --f-soft: #FFF0E2; --f-pop: #FF5A1F; }
 [data-flavor="blueberry"] { --f-main: #A48CF0; --f-deep: #2B1A66; --f-soft: #F1ECFD; --f-pop: #6B3FE0; }
 :root { --bg: #FFF8F2; --card: #fff; --ink: #2B0710; --mute: #8a6a70; --line: #f0e2e2; --dark: var(--f-deep); --r: 28px; --gap: 12px; }
 

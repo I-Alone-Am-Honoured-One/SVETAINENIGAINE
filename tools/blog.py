@@ -97,7 +97,7 @@ def page(title, desc, main, depth, extra_head="", current="blog"):
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#FFF8F2">
 <link rel="icon" href="{up}assets/img/mascot.png">
-<link rel="stylesheet" href="{up}assets/css/style.css?v=41">
+<link rel="stylesheet" href="{up}assets/css/style.css?v=42">
 {extra_head}</head>
 <body>
 <header class="header">
