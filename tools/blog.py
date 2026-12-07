@@ -101,14 +101,14 @@ def page(title, desc, main, depth, extra_head=""):
 <body>
 <header class="header">
   <div class="wrap header-in">
-    <a class="logo" href="{up}" aria-label="Bites &amp; Gains home"><img src="{up}assets/img/logo.png" alt="Bites &amp; Gains" width="760" height="188"></a>
+    <a class="logo" href="{up}index.html" aria-label="Bites &amp; Gains home"><img src="{up}assets/img/logo.png" alt="Bites &amp; Gains" width="760" height="188"></a>
     <nav class="nav" aria-label="Main">
-      <a href="{up}#shop" data-i18n="nav.shop">Shop</a>
-      <a href="{up}#science" data-i18n="nav.science">Science</a>
-      <a href="{up}#faq" data-i18n="nav.faq">FAQ</a>
-      <a href="{up}blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+      <a href="{up}index.html#shop" data-i18n="nav.shop">Shop</a>
+      <a href="{up}index.html#science" data-i18n="nav.science">Science</a>
+      <a href="{up}index.html#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="{up}blog/index.html" data-i18n="nav.blog" aria-current="page">Blog</a>
     </nav>
-    <div class="head-right"><a class="btn btn-sm" href="{up}#join" data-i18n="nav.join">Join the list</a></div>
+    <div class="head-right"><a class="btn btn-sm" href="{up}index.html#join" data-i18n="nav.join">Join the list</a></div>
   </div>
 </header>
 <main class="wrap">
@@ -117,7 +117,7 @@ def page(title, desc, main, depth, extra_head=""):
 <footer class="footer">
   <div class="wrap footer-in">
     <img class="footer-logo" src="{up}assets/img/logo.png" alt="Bites &amp; Gains" width="760" height="188">
-    <nav aria-label="Footer"><a href="{up}#shop" data-i18n="nav.shop">Shop</a><a href="{up}blog/" data-i18n="nav.blog">Blog</a><a href="{up}#faq" data-i18n="nav.faq">FAQ</a><a href="{up}#join" data-i18n="nav.join">Join the list</a></nav>
+    <nav aria-label="Footer"><a href="{up}index.html#shop" data-i18n="nav.shop">Shop</a><a href="{up}blog/index.html" data-i18n="nav.blog">Blog</a><a href="{up}index.html#faq" data-i18n="nav.faq">FAQ</a><a href="{up}index.html#join" data-i18n="nav.join">Join the list</a></nav>
   </div>
   <div class="wrap footer-base">© 2026 Bites &amp; Gains · <span data-i18n="foot.country">Lithuania</span></div>
 </footer>
@@ -138,7 +138,7 @@ def card(p, href):
 
 join_card = """<section class="card join join-sm">
   <div class="join-copy"><h2 class="h2" data-i18n="join.title">Get the first pouches</h2><p data-i18n="join.p">We will email you when we launch. Nothing else.</p></div>
-  <div class="join-copy"><a class="btn btn-light" href="../#join" data-i18n="nav.join">Join the list</a></div>
+  <div class="join-copy"><a class="btn btn-light" href="../index.html#join" data-i18n="nav.join">Join the list</a></div>
 </section>"""
 
 # index
@@ -162,7 +162,7 @@ for i, p in enumerate(POSTS):
                      "publisher": {"@type": "Organization", "name": "Bites & Gains"}}, ensure_ascii=False)
     main = f"""<article>
   <header class="card post-hero tone-{p['tone']}">
-    <a class="mono back" href="./">← <span data-i18n="nav.blog">Blog</span></a>
+    <a class="mono back" href="index.html">← <span data-i18n="nav.blog">Blog</span></a>
     <h1 class="h1">{html.escape(p['title'])}</h1>
     <p class="mono">{date_txt(p['date'])} · {p['read']}</p>
     <div class="post-hero-num"><b class="dot-num">{p['num']}</b><span>{p['cap']}</span></div>
