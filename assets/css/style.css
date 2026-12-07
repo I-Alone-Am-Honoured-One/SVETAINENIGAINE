@@ -16,6 +16,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adju
 ::selection { background: var(--f-main); color: #fff; }
 button, a, label, summary, input { touch-action: manipulation; }
 :focus:not(:focus-visible) { outline: none; }
+*, *::before, *::after { -webkit-tap-highlight-color: transparent; }
+button, .btn, label, summary, .menu-btn, .drawer-x { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+button:focus, a:focus, summary:focus, label:focus, input[type="radio"]:focus { outline: none; box-shadow: none; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+input:focus { outline: none; }
+input:focus-visible { outline: 2px solid var(--f-main); outline-offset: 2px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 "Barlow", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
