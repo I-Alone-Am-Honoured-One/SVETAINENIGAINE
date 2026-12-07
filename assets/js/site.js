@@ -24,10 +24,21 @@
       document.querySelectorAll(".thumb").forEach(function (o) { o.classList.toggle("is-on", o === t); });
     });
   });
-  // flavour switch: recolours only the product card (other flavours are placeholders for now)
-  var shop = document.getElementById("shop");
+  // flavour switch: swaps the flavour colours (other flavours are placeholders for now)
   document.querySelectorAll(".flavor input").forEach(function (r) {
-    r.addEventListener("change", function () { if (shop) shop.dataset.flavor = r.value; });
+    r.addEventListener("change", function () {
+      var f = r.value, suf = f === "raspberry" ? "" : "-" + f;
+      document.documentElement.dataset.flavor = f;
+      swap(function () {
+      // the gummy in the photo takes the flavour's colour
+      document.querySelectorAll('img[src*="model-color"], [data-src*="model-color"]').forEach(function (el) {
+        ["src", "data-src"].forEach(function (a) {
+          var v = el.getAttribute(a);
+          if (v && v.indexOf("model-color") > -1) el.setAttribute(a, v.replace(/(model-color(?:-45|-sq)?)(?:-mango|-blueberry)?\.webp/, "$1" + suf + ".webp"));
+        });
+      });
+      }, [].slice.call(document.querySelectorAll('img[src*="model-color"]')));
+    });
   });
   // pack size updates the price
   var price = document.getElementById("price"), note = document.getElementById("price-note");

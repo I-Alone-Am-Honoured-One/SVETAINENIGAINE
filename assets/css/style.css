@@ -8,7 +8,7 @@
 /* flavour colours: the pouch card and pink tiles follow the chosen flavour */
 :root { --f-main: #F874A5; --f-deep: #720019; --f-soft: #FDEEEE; --f-pop: #FF004E; }
 [data-flavor="mango"] { --f-main: #FFA24C; --f-soft: #FFF0E2; --f-pop: #FF5A1F; }
-[data-flavor="blueberry"] { --f-main: #A48CF0; --f-soft: #F1ECFD; --f-pop: #6B3FE0; }
+[data-flavor="blueberry"] { --f-main: #A48CF0; --f-deep: #2B1A66; --f-soft: #F1ECFD; --f-pop: #6B3FE0; }
 :root { --bg: #FFF8F2; --card: #fff; --ink: #2B0710; --mute: #8a6a70; --line: #f0e2e2; --dark: var(--f-deep); --r: 28px; --gap: 12px; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -108,8 +108,8 @@ main { display: grid; gap: var(--gap); padding-bottom: var(--gap); }
 .p-visual { position: relative; background: var(--f-soft); display: grid; place-items: center; padding: 48px; transition: background-color .3s; }
 .p-visual img { width: 100%; max-width: 560px; filter: drop-shadow(0 30px 40px rgba(114,0,25,.25)); transition: opacity .2s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
 .soon { position: absolute; top: 20px; left: 20px; background: var(--f-deep); color: #fff; border-radius: 999px; font: 600 11px/1 "Barlow", sans-serif; padding: 8px 12px; display: none; }
-#shop:not([data-flavor="raspberry"]) .soon { display: block; }
-#shop:not([data-flavor="raspberry"]) .p-visual img { opacity: .3; filter: grayscale(1); }
+html:not([data-flavor="raspberry"]) .soon { display: block; }
+html:not([data-flavor="raspberry"]) .p-visual img { opacity: .3; filter: grayscale(1); }
 .buy { padding: 32px; }
 .buy-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .price { display: flex; align-items: baseline; gap: 8px; }
