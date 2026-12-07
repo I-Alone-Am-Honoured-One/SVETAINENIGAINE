@@ -41,7 +41,17 @@
         .catch(function () { msg.textContent = tr("form.err", "Something went wrong. Please try again."); });
     });
   });
-  // mobile bar: shows after the hero, hides at the sign-up section
+  // spec sheet: per pouch / per square
+  document.querySelectorAll(".unit button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".unit button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      document.querySelectorAll("[data-pouch]").forEach(function (d) { d.textContent = d.dataset[b.dataset.u]; });
+    });
+  });
+  // header turns solid once you leave the hero photo
+  var head = document.querySelector(".header");
+  if (head) { var solid = function () { head.classList.toggle("solid", window.scrollY > 40); }; window.addEventListener("scroll", solid, { passive: true }); solid(); }
+  // order bar: shows after the hero, hides at the sign-up section
   var bar = document.querySelector(".sticky-cta"), hero = document.querySelector(".hero"), join = document.getElementById("join");
   if (bar && hero && join) {
     var tick = function () {

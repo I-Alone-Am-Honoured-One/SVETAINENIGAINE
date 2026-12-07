@@ -93,5 +93,19 @@
  "sci.claim": "“Protein contributes to a growth in muscle mass, to the maintenance of muscle mass and to the maintenance of normal bones.”",
  "sci.claim.by": "Approved EU health claim for protein.",
  "faq.q6": "Which flavours are there?",
- "faq.a6": "Raspberry milkshake. Mango and blueberry are coming later."
+ "faq.a6": "Raspberry milkshake. Mango and blueberry are coming later.",
+ "hero.note": "First pouches go to the list. No spam.",
+ "spec.title": "The pouch",
+ "spec.sub": "Small squares, measured.",
+ "spec.pouch": "Per pouch",
+ "spec.square": "Per square",
+ "spec.protein": "Protein",
+ "spec.sugar": "Sugar",
+ "spec.weight": "Weight",
+ "spec.pieces": "Squares",
+ "spec.from": "Made in",
+ "band.cta": "Get yours",
+ "bar.name": "Raspberry Milkshake · 80g",
+ "shop.eyebrow": "Batch 001",
+ "join.over": "Get the first pouches"
 }
