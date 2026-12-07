@@ -108,8 +108,8 @@ main { display: grid; gap: var(--gap); padding-bottom: var(--gap); }
 .p-visual { position: relative; background: var(--f-soft); display: grid; place-items: center; padding: 48px; transition: background-color .3s; }
 .p-visual img { width: 100%; max-width: 560px; filter: drop-shadow(0 30px 40px rgba(114,0,25,.25)); transition: opacity .2s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
 .soon { position: absolute; top: 20px; left: 20px; background: var(--f-deep); color: #fff; border-radius: 999px; font: 600 11px/1 "Barlow", sans-serif; padding: 8px 12px; display: none; }
-html:not([data-flavor="raspberry"]) .soon { display: block; }
-html:not([data-flavor="raspberry"]) .p-visual img { opacity: .3; filter: grayscale(1); }
+#shop:not([data-flavor="raspberry"]) .soon { display: block; }
+#shop:not([data-flavor="raspberry"]) .p-visual img { opacity: .3; filter: grayscale(1); }
 .buy { padding: 32px; }
 .buy-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .price { display: flex; align-items: baseline; gap: 8px; }
