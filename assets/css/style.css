@@ -92,7 +92,7 @@ main { display: grid; gap: var(--gap); padding-bottom: var(--gap); }
 .hero { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; width: 100vw; margin-left: calc(50% - 50vw); min-height: max(640px, 100svh); background: var(--dark); color: #fff; }
 .hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 160px; z-index: 1; pointer-events: none; background: linear-gradient(rgba(0,0,0,.34), transparent); }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--dark) 0%, color-mix(in srgb, var(--dark) 60%, transparent) 38%, transparent 58%), linear-gradient(transparent 72%, color-mix(in srgb, var(--dark) 55%, transparent)); }
-.hero-copy { position: relative; z-index: 2; display: grid; align-content: center; justify-items: start; gap: 22px; box-sizing: border-box; width: min(1400px, 100% - 48px); margin: 0 auto; padding: 120px clamp(0px, 2vw, 24px) 72px; }
+.hero-copy { position: relative; z-index: 2; display: grid; align-content: center; justify-items: start; gap: 22px; box-sizing: border-box; width: min(1400px, 100% - 48px); margin: 0 auto; padding: 120px 0 72px; }
 .hero-copy > * { max-width: 620px; }
 .hero .mono { color: rgba(255,255,255,.85); }
 .hero .lead { color: rgba(255,255,255,.8); }
