@@ -45,7 +45,7 @@
   document.querySelectorAll(".pack input").forEach(function (r) {
     r.addEventListener("change", function () { swap(function () { price.textContent = r.dataset.price; note.textContent = r.dataset.note; }, [price, note]); });
   });
-  // launch list forms: post to data-endpoint once one is set (e.g. Formspree or Mailchimp)
+  // launch list forms: post to data-endpoint once one is set (/api/subscribe, a Cloudflare Pages Function)
   document.querySelectorAll(".join-form").forEach(function (form) {
     var msg = form.nextElementSibling && form.nextElementSibling.classList.contains("form-msg") ? form.nextElementSibling : null;
     if (!msg) { msg = document.createElement("p"); msg.className = "form-msg"; msg.setAttribute("role", "status"); form.appendChild(msg); }
@@ -53,9 +53,14 @@
       e.preventDefault();
       var url = form.dataset.endpoint;
       if (!url) { msg.textContent = tr("form.soon", "Sign-up opens soon."); return; }
-      fetch(url, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      var body = new FormData(form), btn = form.querySelector("button");
+      body.append("lang", document.documentElement.lang || "");
+      body.append("page", location.pathname);
+      if (btn) btn.disabled = true;
+      fetch(url, { method: "POST", body: body, headers: { Accept: "application/json" } })
         .then(function (r) { msg.textContent = r.ok ? tr("form.ok", "Thanks! You're on the list.") : tr("form.err", "Something went wrong. Please try again."); if (r.ok) form.reset(); })
-        .catch(function () { msg.textContent = tr("form.err", "Something went wrong. Please try again."); });
+        .catch(function () { msg.textContent = tr("form.err", "Something went wrong. Please try again."); })
+        .then(function () { if (btn) btn.disabled = false; });
     });
   });
   // spec sheet: per pouch / per square
