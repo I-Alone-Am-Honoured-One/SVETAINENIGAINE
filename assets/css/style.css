@@ -88,10 +88,11 @@ p, li, blockquote { text-wrap: pretty; }
 
 main { display: grid; gap: var(--gap); padding-bottom: var(--gap); }
 
-/* hero: full-bleed, the photo is the background (right side, fading into the dark); copy on the left */
-.hero { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; width: 100vw; margin-left: calc(50% - 50vw); min-height: max(640px, 100svh); background: var(--dark); color: #fff; }
+/* hero: full-bleed, the photo is the background (right side, fading into the hero colour); copy on the left */
+.hero { --hero-bg: #0c0a0b; }
+.hero { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; width: 100vw; margin-left: calc(50% - 50vw); min-height: max(640px, 100svh); background: var(--hero-bg); color: #fff; }
 .hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 160px; z-index: 1; pointer-events: none; background: linear-gradient(rgba(0,0,0,.34), transparent); }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--dark) 0%, color-mix(in srgb, var(--dark) 60%, transparent) 38%, transparent 58%), linear-gradient(transparent 72%, color-mix(in srgb, var(--dark) 55%, transparent)); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--hero-bg) 0%, color-mix(in srgb, var(--hero-bg) 60%, transparent) 38%, transparent 58%), linear-gradient(transparent 72%, color-mix(in srgb, var(--hero-bg) 55%, transparent)); }
 .hero-copy { position: relative; z-index: 2; display: grid; align-content: center; justify-items: start; gap: 22px; box-sizing: border-box; width: min(1400px, 100% - 48px); margin: 0 auto; padding: 120px 0 72px; }
 .hero-copy > * { max-width: 620px; }
 .hero .mono { color: rgba(255,255,255,.85); }
