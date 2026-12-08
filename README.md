@@ -7,6 +7,8 @@ Static one-page site. No build step: open `index.html` or serve the folder.
 - `assets/js/site.js` product gallery and launch-list form
 - `tools/render.html` renders the 3D product images in `assets/img/`
 
-Launch-list form: set `data-endpoint` on the form in `index.html` to a form service URL (for example Formspree) to start collecting emails.
+Hosting: Cloudflare Pages, connected to this repo (no build command, output directory = repo root). Pushes to `main` deploy automatically.
+
+Launch-list form: both forms post to `/api/subscribe`, a Cloudflare Pages Function in `functions/api/subscribe.js`. It saves each sign-up in a KV namespace that must be bound to the Pages project as `SIGNUPS` (Settings > Bindings). See the list in the Cloudflare dashboard under Storage & Databases > KV > the namespace: each key is `email:<address>`, with the language, page, country and time as its value.
 
 Fonts: SIL Open Font License (`assets/fonts/OFL.txt`). three.js: MIT (`assets/js/three-LICENSE.txt`).
