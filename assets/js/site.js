@@ -71,9 +71,6 @@
       swap(function () { nums.forEach(function (d) { d.textContent = d.dataset[b.dataset.u]; }); }, nums);
     });
   });
-  // header turns solid once you leave the hero photo
-  var head = document.querySelector(".header");
-  var solid = function () { if (head) head.classList.toggle("solid", window.scrollY > 40); };
   // order bar: shows after the hero, hides at the sign-up section
   var bar = document.querySelector(".sticky-cta"), hero = document.querySelector(".hero"), join = document.getElementById("join");
   var tick = null;
@@ -86,6 +83,6 @@
     };
   }
   var queued = false;
-  function onScroll() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; solid(); if (tick) tick(); }); }
+  function onScroll() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; if (tick) tick(); }); }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 })();
