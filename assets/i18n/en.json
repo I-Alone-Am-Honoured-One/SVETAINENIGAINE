@@ -89,7 +89,7 @@
  "fit.c.t": "On the go",
  "fit.c.p": "About 20 squares. The pouch reseals.",
  "sci.n1": "of the daily protein reference intake, in one pouch.",
- "sci.n2": "is the most sugar per 100g a \"low sugar\" food can have in the EU. We have under 1.25g.",
+ "sci.n2": "is the most sugar per 100g a \"low sugar\" food can have in the EU. Ours has under 1.25g.",
  "sci.claim": "“Protein contributes to a growth in muscle mass.”<br>“Protein contributes to the maintenance of muscle mass.”<br>“Protein contributes to the maintenance of normal bones.”",
  "sci.claim.by": "Approved EU health claims for protein.",
  "faq.q6": "Which flavours are there?",
@@ -136,5 +136,12 @@
  "sci.more": "See the science →",
  "sp.title": "Science",
  "sp.src": "Sources",
- "sp.body": "<p class=\"lede\">Every number on our pouch comes from EU food law or from the European Food Safety Authority (EFSA). Here is what each one means, in plain words.</p><p><b>25.0g of protein in every pouch.</b> EU labels use one reference intake for protein: 50g a day for an average adult. One 80g pouch covers half of it. Every EU label measures protein the same way, from the total nitrogen in the food, so you can compare it fairly with anything else on the shelf. <a href=\"#s1\">[1]</a></p><p><b>How much you actually need.</b> EFSA puts the daily intake for adults at 0.83g of protein per kilogram of body weight. For someone who weighs 70kg, that is about 58g a day. <a href=\"#s2\">[2]</a></p><p><b>Less than 1g of sugar.</b> In the EU a food can only be called low sugar if it has 5g of sugars or less per 100g. Our whole 80g pouch has less than 1g. <a href=\"#s3\">[3]</a></p><p><b>What protein does.</b> The EU allows only these exact wordings. EFSA checked the evidence and the European Commission approved them:</p><blockquote>“Protein contributes to a growth in muscle mass.”<br>“Protein contributes to the maintenance of muscle mass.”<br>“Protein contributes to the maintenance of normal bones.” <a href=\"#s4\">[4]</a></blockquote><p>That is the whole idea. A lot of protein and very little sugar, in a snack that fits in your pocket.</p>"
+ "sp.body": "<p class=\"lede\">Every number on our pouch comes from EU food law or from the European Food Safety Authority (EFSA). Here is what each one means, in plain words.</p><p><b>25.0g of protein in every pouch.</b> EU labels use one reference intake for protein: 50g a day for an average adult. One 80g pouch covers half of it. Every EU label measures protein the same way, from the total nitrogen in the food, so you can compare it fairly with anything else on the shelf. <a href=\"#s1\">[1]</a></p><p><b>How much you actually need.</b> EFSA puts the daily intake for adults at 0.83g of protein per kilogram of body weight. For someone who weighs 70kg, that is about 58g a day. <a href=\"#s2\">[2]</a></p><p><b>Less than 1g of sugar.</b> In the EU a food can only be called low sugar if it has 5g of sugars or less per 100g. Our whole 80g pouch has less than 1g. <a href=\"#s3\">[3]</a></p><p><b>What protein does.</b> The EU allows only these exact wordings. EFSA checked the evidence and the European Commission approved them:</p><blockquote>“Protein contributes to a growth in muscle mass.”<br>“Protein contributes to the maintenance of muscle mass.”<br>“Protein contributes to the maintenance of normal bones.” <a href=\"#s4\">[4]</a></blockquote><p>That is the whole idea. A lot of protein and very little sugar, in a snack that fits in your pocket.</p>",
+ "nav.lang": "Language",
+ "spec.units": "Units",
+ "sp.meta.title": "Science | Bites & Gains",
+ "sp.meta.desc": "The numbers behind Bites & Gains protein gummies, checked against EU food law and EFSA.",
+ "blog.meta.title": "Blog | Bites & Gains",
+ "blog.meta.desc": "Short, sourced reads on protein, sugar and EU food labels from Bites & Gains.",
+ "shop.packsize": "Pack size"
 }

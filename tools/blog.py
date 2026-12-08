@@ -82,22 +82,25 @@ POSTS = [
            ("Regulation (EU) No 1169/2011, Articles 18 and 21","https://eur-lex.europa.eu/eli/reg/2011/1169/oj")]),
 ]
 
-def page(title, desc, main, depth, extra_head="", current="blog"):
+def page(title, desc, main, depth, extra_head="", current="blog", key=None):
     up = "../" * depth
+    # pages with a key get a translated <title> and description (keys <key>.meta.title / <key>.meta.desc)
+    t_attr = f' data-i18n="{key}.meta.title"' if key else ""
+    d_attr = f' data-i18n-attr="content:{key}.meta.desc"' if key else ""
     cur = lambda k: ' aria-current="page"' if k == current else ""
     return f"""<!doctype html>
 <html lang="en" data-flavor="raspberry">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} | Bites &amp; Gains</title>
-<meta name="description" content="{html.escape(desc)}">
+<title{t_attr}>{html.escape(title)} | Bites &amp; Gains</title>
+<meta name="description"{d_attr} content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#FFF8F2">
-<link rel="icon" href="{up}assets/img/mascot.png">
-<link rel="stylesheet" href="{up}assets/css/style.css?v=42">
+<link rel="icon" href="{up}assets/img/icon-64.png" type="image/png">
+<link rel="stylesheet" href="{up}assets/css/style.css?v=43">
 {extra_head}</head>
 <body>
 <header class="header">
@@ -110,7 +113,7 @@ def page(title, desc, main, depth, extra_head="", current="blog"):
       <a href="{up}index.html#faq" data-i18n="nav.faq">FAQ</a>
       <a href="{up}blog/index.html" data-i18n="nav.blog"{cur("blog")}>Blog</a>
     </nav>
-    <div class="head-right"><a class="btn btn-sm" href="{up}index.html#join" data-i18n="nav.join">Join the list</a></div>
+    <div class="head-right"><div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.lang"></div><a class="btn btn-sm" href="{up}index.html#join" data-i18n="nav.join">Join the list</a></div>
   </div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
@@ -125,7 +128,7 @@ def page(title, desc, main, depth, extra_head="", current="blog"):
     <a href="{up}blog/index.html" data-i18n="nav.blog">Blog</a>
   </nav>
   <a class="drawer-sub" href="{up}index.html#join" data-i18n="nav.join">Join the list</a>
-  <div class="drawer-foot"><span>🇱🇹 <span data-i18n="foot.country">Lithuania</span> (€ EUR)</span><div class="lang" role="group" aria-label="Language"></div></div>
+  <div class="drawer-foot"><span>🇱🇹 <span data-i18n="foot.country">Lithuania</span> (€ EUR)</span><div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.lang"></div></div>
 </div>
 <main class="wrap">
 {main}
@@ -133,11 +136,11 @@ def page(title, desc, main, depth, extra_head="", current="blog"):
 <footer class="footer">
   <div class="wrap footer-in">
     <img class="footer-logo" src="{up}assets/img/logo.webp" alt="Bites &amp; Gains" width="760" height="188">
-    <nav aria-label="Footer"><a href="{up}index.html#shop" data-i18n="nav.shop">Shop</a><a href="{up}science.html" data-i18n="nav.science">Science</a><a href="{up}blog/index.html" data-i18n="nav.blog">Blog</a><a href="{up}index.html#faq" data-i18n="nav.faq">FAQ</a><a href="{up}index.html#join" data-i18n="nav.join">Join the list</a></nav>
+    <nav aria-label="Footer"><a href="{up}index.html#shop" data-i18n="nav.shop">Shop</a><a href="{up}science.html" data-i18n="nav.science">Science</a><a href="{up}index.html#faq" data-i18n="nav.faq">FAQ</a><a href="{up}blog/index.html" data-i18n="nav.blog">Blog</a><a href="{up}index.html#join" data-i18n="nav.join">Join the list</a></nav>
   </div>
   <div class="wrap footer-base">© 2026 Bites &amp; Gains · <span data-i18n="foot.country">Lithuania</span></div>
 </footer>
-<script src="{up}assets/js/i18n.js?v=36" defer></script>
+<script src="{up}assets/js/i18n.js?v=37" defer></script>
 <script src="{up}assets/js/menu.js?v=2" defer></script>
 </body>
 </html>
@@ -165,12 +168,12 @@ rows = "\n".join(row(p, f"{p['slug']}.html") for p in POSTS)
 main = f"""<article class="card read">
   <h1 class="h1" data-i18n="blog.title">Notes on protein, sugar and labels</h1>
   <p class="lede" data-i18n="blog.sub">Short, sourced reads. No hype.</p>
-  <div class="post-list">
+  <div class="post-list" lang="en">
 {rows}
   </div>
 </article>
 {join_card()}"""
-open(os.path.join(ROOT, "blog/index.html"), "w").write(page("Blog", "Short, sourced reads on protein, sugar and EU food labels from Bites & Gains.", main, 1))
+open(os.path.join(ROOT, "blog/index.html"), "w").write(page("Blog", "Short, sourced reads on protein, sugar and EU food labels from Bites & Gains.", main, 1, key="blog"))
 
 # posts: one reading column
 for p in POSTS:
@@ -179,7 +182,8 @@ for p in POSTS:
     ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "description": p["desc"],
                      "datePublished": p["date"], "author": {"@type": "Organization", "name": "Bites & Gains"},
                      "publisher": {"@type": "Organization", "name": "Bites & Gains"}}, ensure_ascii=False)
-    main = f"""<article class="card read">
+    # the posts are written in English: lang="en" keeps screen readers on English when the site is switched to LT
+    main = f"""<article class="card read" lang="en">
   <a class="mono back" href="index.html">← <span data-i18n="nav.blog">Blog</span></a>
   <h1 class="h1">{html.escape(p['title'])}</h1>
   <p class="mono meta">{date_txt(p['date'])} · {p['read']}</p>
@@ -212,5 +216,5 @@ main = f"""<article class="card read">
 {src_li}
   </ol>
 </article>"""
-open(os.path.join(ROOT, "science.html"), "w").write(page("Science", "The numbers behind Bites & Gains protein gummies, checked against EU food law and EFSA.", main, 0, current="science"))
+open(os.path.join(ROOT, "science.html"), "w").write(page("Science", "The numbers behind Bites & Gains protein gummies, checked against EU food law and EFSA.", main, 0, current="science", key="sp"))
 print("built", len(POSTS), "posts + science.html")

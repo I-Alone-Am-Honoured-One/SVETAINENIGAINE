@@ -75,7 +75,9 @@
   if (bar && hero && join) {
     tick = function () {
       var h = hero.getBoundingClientRect().bottom, j = join.getBoundingClientRect().top;
-      bar.classList.toggle("on", h < 0 && j > window.innerHeight);
+      var on = h < 0 && j > window.innerHeight;
+      bar.classList.toggle("on", on);
+      bar.inert = !on; // off screen: keep its link out of the tab order
     };
   }
   var queued = false;

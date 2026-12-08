@@ -1,7 +1,7 @@
 /* Languages. To add one: put assets/i18n/<code>.json next to en.json (same keys) and add it to LANGS. */
 (function () {
   "use strict";
-  var LANGS = { en: "EN", lt: "LT" };
+  var LANGS = { en: "EN", lt: "LT" }, NAMES = { en: "English", lt: "Lietuvių" };
   var DEF = "en", IMG_LANGS = { lt: true }; // languages that have their own gallery slides (g-*-<code>.webp)
   var root = document.documentElement, cache = {};
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/js\/i18n\.js.*$/, "") || "assets/";
@@ -32,8 +32,7 @@
     // price note follows the chosen pack
     var on = document.querySelector(".pack input:checked"), note = document.getElementById("price-note");
     if (on && note) note.textContent = on.dataset.note;
-    if (t["meta.title"]) document.title = t["meta.title"];
-    var md = document.querySelector('meta[name="description"]'); if (md && t["meta.desc"]) md.content = t["meta.desc"];
+    // page title and description: each page opts in with data-i18n on <title> and data-i18n-attr on the meta tag
     window.BG_T = t;
     document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l ? "true" : "false"); });
   }
@@ -44,6 +43,7 @@
   document.querySelectorAll(".lang").forEach(function (box) {
     Object.keys(LANGS).forEach(function (l) {
       var b = document.createElement("button"); b.type = "button"; b.dataset.l = l; b.textContent = LANGS[l];
+      b.lang = l; b.title = NAMES[l] || LANGS[l]; // visible code stays the name, full name as a hint
       b.addEventListener("click", function () { set(l); }); box.appendChild(b);
     });
   });
