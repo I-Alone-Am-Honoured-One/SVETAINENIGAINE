@@ -72,12 +72,14 @@
     });
   });
   // order bar: shows after the hero, hides at the sign-up section
-  var bar = document.querySelector(".sticky-cta"), hero = document.querySelector(".hero"), join = document.getElementById("join");
+  var bar = document.querySelector(".sticky-cta"), hero = document.querySelector(".hero"), join = document.getElementById("join"), shop = document.querySelector(".product");
   var tick = null;
   if (bar && hero && join) {
     tick = function () {
       var h = hero.getBoundingClientRect().bottom, j = join.getBoundingClientRect().top;
-      var on = h < 0 && j > window.innerHeight;
+      var buy = shop && shop.getBoundingClientRect(), vh = window.innerHeight;
+      var atShop = buy && buy.top < vh && buy.bottom > 0; // the shop card has its own button
+      var on = h < 0 && j > vh && !atShop;
       bar.classList.toggle("on", on);
       bar.inert = !on; // off screen: keep its link out of the tab order
     };
