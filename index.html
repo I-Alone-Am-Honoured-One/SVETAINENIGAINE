@@ -131,8 +131,10 @@ h1 span { display: block; }
   .wrap { padding: 0 40px; }
   .bar { height: 80px; }
   .logo img { height: 28px; }
-  .hero { grid-template-columns: 1.1fr 1fr; gap: 18px 56px; padding: 24px 0 56px; align-items: center; }
+  .hero { grid-template-columns: 1.1fr 1fr; gap: 32px 56px; padding: 24px 0 56px; align-items: center; }
   .hero .text { grid-column: 1; display: grid; gap: 18px; }
+  .hero .text:first-child { align-self: end; }
+  .hero .text:last-child { align-self: start; }
   .hero .product { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: 1fr; padding: 28px; justify-items: center; }
   .pouch::before { width: 260px; }
   .pouch img { width: 280px; }
