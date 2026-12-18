@@ -4,535 +4,257 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bites &amp; Gains | Baltyminiai guminukai</title>
-<meta name="description" content="Aviečių pieno kokteilio skonio baltyminiai guminukai. 25 g baltymų ir mažiau nei 1 g cukraus 80 g pakuotėje. Užsirašyk į laukimo sąrašą.">
-<meta name="theme-color" content="#F874A5">
+<meta name="description" content="Aviečių pieno kokteilio skonio baltyminiai guminukai: 25 g baltymų ir mažiau nei 1 g cukraus 80 g pakelyje. Pirmoji partija keliaus tiems, kas sąraše.">
 <meta property="og:title" content="Bites &amp; Gains | Baltyminiai guminukai">
-<meta property="og:description" content="Maži kubeliai. Daug baltymų. Pirmoji partija keliaus žmonėms iš sąrašo.">
-<link rel="icon" href="/assets/icon-64.png" type="image/png">
+<meta property="og:description" content="Maži kubeliai. Daug baltymų. Užsirašyk į sąrašą pirmajai partijai.">
+<meta name="theme-color" content="#FDEEEE">
+<link rel="icon" href="/assets/img/icon-64.png" type="image/png">
 <link rel="preload" href="/assets/fonts/BitesGainsDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="/assets/img/pouch-420.webp" imagesrcset="/assets/img/pouch-420.webp 420w, /assets/img/pouch-700.webp 700w" imagesizes="(min-width: 900px) 440px, 220px" fetchpriority="high">
 <style>
-@font-face{font-family:"BG";src:url(/assets/fonts/BitesGainsDisplay-Regular.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Barlow";src:url(/assets/fonts/Barlow-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{--pink:#F874A5;--bur:#720019;--deep:#4a0010;--cream:#FDEEEE}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--pink);color:var(--bur);font:17px/1.4 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--bur);outline-offset:3px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-
-/* top bar */
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px;padding:14px 20px 0}
-.bar img{width:124px;height:auto}
-.lang{display:flex;border:2px solid var(--bur);border-radius:999px;padding:2px}
-.lang button{font:inherit;font-size:15px;line-height:1;color:var(--bur);background:none;border:0;border-radius:999px;min-width:44px;height:36px;padding:0 10px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--bur);color:var(--cream)}
-
-/* first screen */
-.hero{display:flex;flex-direction:column;min-height:calc(100vh - 58px);min-height:calc(100svh - 58px)}
-.copy{padding:26px 20px 0;max-width:600px}
-h1{font-family:BG,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;font-size:clamp(38px,13.6vw,60px);line-height:.98;letter-spacing:-.01em;margin:0}
-.lead{margin:14px 0 0;max-width:30em;text-wrap:pretty}
-form{margin:20px 0 0}
-label{display:block;font-size:15px;margin:0 0 6px}
-.row{display:flex;flex-direction:column;gap:10px}
-input[type=email]{font:inherit;font-size:17px;color:var(--bur);background:var(--cream);border:2px solid var(--bur);border-radius:999px;height:54px;width:100%;padding:0 22px;-webkit-appearance:none;appearance:none}
-input[type=email]::placeholder{color:#8f4a5a;opacity:1}
-input[type=email]:focus-visible{outline-offset:2px}
-input[aria-invalid="true"]{border-width:3px}
-.btn{font-family:BG,"Arial Rounded MT Bold",system-ui,sans-serif;font-size:21px;line-height:1;color:var(--cream);background:var(--bur);border:0;border-radius:999px;height:54px;padding:0 26px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 5px 0 var(--deep);transition:transform .08s,box-shadow .08s;margin-bottom:5px;-webkit-tap-highlight-color:transparent}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
-.btn[disabled]{cursor:progress;opacity:.8}
-.note{font-size:15px;margin:10px 0 0;max-width:34em;text-wrap:pretty}
-.msg{font-size:16px;margin:8px 0 0;min-height:0}
-.msg:empty{display:none}
-.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
-.done{margin:22px 0 0}
-.done:focus{outline:none}
-.done-top{display:flex;align-items:center;gap:14px}
-.done img{width:72px;height:auto;flex:none}
-.done-h{font-family:BG,"Arial Rounded MT Bold",system-ui,sans-serif;font-size:32px;line-height:1;margin:0}
-.done p{margin:8px 0 0}
-.btn.ghost{background:var(--cream);color:var(--bur);box-shadow:0 5px 0 var(--bur);margin-top:16px}
-.btn.ghost:active{box-shadow:0 1px 0 var(--bur)}
-.hint{font-size:15px;margin:16px 0 0;text-align:right;text-wrap:balance}
-
-/* the pile */
-.band{position:relative;flex:1 1 auto;min-height:190px;margin-top:4px}
-.band canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-
-/* below the fold */
-.pack{background:var(--cream);padding:56px 20px 64px}
-.pack-in{max-width:980px;margin:0 auto}
-.pouch{width:min(78vw,340px);margin:0 auto 8px}
-h2{font-family:BG,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;font-size:38px;line-height:1;margin:0 0 18px}
-.facts{margin:0;padding:0}
-.facts div{padding:14px 0;border-top:1px solid rgba(114,0,25,.25)}
-.facts div:last-child{border-bottom:1px solid rgba(114,0,25,.25)}
-.facts dt{font-family:BG,"Arial Rounded MT Bold",system-ui,sans-serif;font-size:23px;line-height:1.1}
-.facts dd{margin:4px 0 0}
-.next{margin:18px 0 24px}
-.foot{background:var(--cream);padding:0 20px 36px;padding-bottom:max(36px,env(safe-area-inset-bottom))}
-.foot-in{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:2px solid var(--bur);padding-top:20px;font-size:15px}
-.foot img{width:104px}
-.foot p{margin:0}
-
-@media (min-width:600px){
-  .row{flex-direction:row}
-  .row input{flex:1 1 auto;min-width:0}
-  .row .btn{flex:none}
+@font-face { font-family: "BG Display"; src: url(/assets/fonts/BitesGainsDisplay-Regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(/assets/fonts/Barlow-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(/assets/fonts/Barlow-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root {
+  --cream: #FDEEEE; --paper: #FFF7F6; --burgundy: #720019; --ink: #4A0712; --muted: #7A4650;
+  --pink: #F874A5; --blush: #F9CCDA; --line: rgba(114, 0, 25, .14);
+  --ease: cubic-bezier(.22, 1, .36, 1);
 }
-@media (min-width:880px){
-  .bar{height:66px;padding:22px 40px 0}
-  .bar img{width:148px}
-  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:calc(100vh - 66px);min-height:calc(100svh - 66px)}
-  .copy{align-self:center;padding:24px 24px 48px 40px;max-width:680px}
-  h1{font-size:clamp(60px,6.4vw,104px)}
-  .lead{font-size:19px;margin-top:20px}
-  .hero{position:relative}
-  .copy{position:relative;z-index:1}
-  .band{position:absolute;inset:0;margin:0;min-height:0;z-index:0}
-  .hint{text-align:left}
-  .pack{padding:96px 40px}
-  .pack-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-  .pouch{width:100%;max-width:440px;margin:0 auto}
-  h2{font-size:48px}
-  .foot{padding:0 40px 44px}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.45 "Barlow", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, p, dl, dd { margin: 0; }
+button, input { font: inherit; color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* bar */
+.bar { display: flex; justify-content: space-between; align-items: center; height: 60px; padding-top: env(safe-area-inset-top); }
+.logo img { height: 24px; width: auto; }
+.lang { display: flex; margin-right: -10px; }
+.lang button { min-width: 44px; height: 44px; border: 0; background: none; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--muted); }
+.lang button span { padding-bottom: 2px; border-bottom: 2px solid transparent; transition: color .15s var(--ease), border-color .15s var(--ease); }
+.lang button[aria-pressed="true"] { color: var(--burgundy); }
+.lang button[aria-pressed="true"] span { border-bottom-color: var(--pink); }
+
+/* hero */
+.hero { display: grid; gap: 20px; padding: 4px 0 40px; }
+.stage { position: relative; display: grid; place-items: center; height: 244px; }
+.stage::before { content: ""; position: absolute; width: 224px; aspect-ratio: 1; border-radius: 50%; background: var(--blush); top: 18px; }
+.stage img { position: relative; width: auto; height: 236px; }
+h1 { font: 400 clamp(40px, 11.6vw, 52px)/.94 "BG Display", "Barlow", sans-serif; color: var(--burgundy); letter-spacing: -.01em; }
+h1 span { display: block; }
+.lead { color: var(--muted); max-width: 30em; }
+.lead b { font-weight: 600; color: var(--ink); }
+
+.form { display: grid; gap: 8px; margin-top: 4px; }
+.form input[type="email"] {
+  width: 100%; height: 54px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 14px;
+  background: var(--paper); color: var(--ink); font-size: 17px; transition: border-color .15s var(--ease);
 }
-@media (prefers-reduced-motion:reduce){
-  .btn{transition:none}
+.form input[type="email"]:hover { border-color: rgba(114, 0, 25, .3); }
+.form input[type="email"]:focus-visible { outline: none; border-color: var(--burgundy); box-shadow: 0 0 0 3px rgba(248, 116, 165, .45); }
+.form input::placeholder { color: #9a7077; opacity: 1; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 24px;
+  border: 0; border-radius: 14px; cursor: pointer; text-decoration: none;
+  background: var(--burgundy); color: var(--cream); font-size: 17px; font-weight: 600;
+  transition: background-color .15s var(--ease), transform .12s var(--ease);
 }
+.btn:hover { background: #8C0A28; }
+.btn:active { transform: scale(.98); }
+.btn[disabled] { cursor: progress; background: #9b4a5c; }
+.note { font-size: 14px; color: var(--muted); }
+.msg { font-size: 15px; font-weight: 600; color: var(--burgundy); }
+.msg:empty { display: none; }
+.msg.err { color: #A3122F; }
+.done { display: none; gap: 10px; padding: 20px; border-radius: 16px; background: var(--paper); border: 1.5px solid var(--line); }
+.join.is-done .form, .join.is-done .note { display: none; }
+.join.is-done .done { display: grid; }
+.done-title { font: 400 30px/1 "BG Display", "Barlow", sans-serif; color: var(--burgundy); }
+.done-title:focus { outline: none; }
+.done p { color: var(--muted); }
+.share { justify-self: start; height: 46px; background: var(--blush); color: var(--burgundy); }
+.share:hover { background: #F6B8CC; }
+
+/* facts */
+.facts { border-top: 1.5px solid var(--line); padding: 40px 0 48px; }
+.facts h2 { font: 400 28px/1 "BG Display", "Barlow", sans-serif; color: var(--burgundy); }
+.facts dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+.facts dt { font: 400 clamp(30px, 9vw, 44px)/1 "BG Display", "Barlow", sans-serif; color: var(--burgundy); white-space: nowrap; }
+.facts dd { margin-top: 6px; font-size: 15px; line-height: 1.3; color: var(--muted); }
+.small { margin-top: 28px; font-size: 15px; color: var(--muted); }
+
+.foot { border-top: 1.5px solid var(--line); padding: 24px 0 max(28px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: var(--muted); }
+.foot img { height: 18px; width: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage img { animation: settle .7s var(--ease) both; }
+  @keyframes settle { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+@media (max-height: 700px) and (max-width: 899px) {
+  .stage { height: 200px; } .stage::before { width: 184px; top: 14px; } .stage img { height: 194px; }
+  .hero { gap: 16px; }
+}
+@media (min-width: 900px) {
+  .wrap { padding: 0 48px; }
+  .bar { height: 88px; }
+  .logo img { height: 30px; }
+  .hero { grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; min-height: calc(100vh - 88px); min-height: calc(100svh - 88px); padding: 0 0 48px; }
+  .stage { order: 2; height: auto; }
+  .stage::before { width: min(100%, 460px); top: 50%; transform: translateY(-50%); }
+  .stage img { height: auto; width: min(80%, 380px); }
+  .text { display: grid; gap: 22px; max-width: 480px; }
+  h1 { font-size: clamp(56px, 6vw, 80px); }
+  .lead { font-size: 19px; }
+  .form { grid-template-columns: 1fr auto; }
+  .facts { padding: 72px 0 80px; }
+  .facts .wrap-in { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
+  .facts dl { margin-top: 0; gap: 32px; }
+  .facts dt { font-size: 56px; }
+}
+@media (max-width: 899px) { .text { display: grid; gap: 16px; } }
 </style>
 </head>
 <body>
+<div class="wrap">
 <header class="bar">
-  <img src="/assets/logo.webp" width="304" height="75" alt="Bites &amp; Gains">
-  <div class="lang" role="group" aria-label="Kalba" data-i-aria="lang">
-    <button type="button" data-l="lt" aria-pressed="true" lang="lt">LT</button>
-    <button type="button" data-l="en" aria-pressed="false" lang="en">EN</button>
+  <span class="logo"><img src="/assets/img/logo.webp" alt="Bites &amp; Gains" width="380" height="94"></span>
+  <div class="lang" role="group" aria-label="Kalba" data-t-aria="lang">
+    <button type="button" data-l="lt" lang="lt" aria-pressed="true"><span>LT</span></button>
+    <button type="button" data-l="en" lang="en" aria-pressed="false"><span>EN</span></button>
   </div>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="copy">
-      <h1 data-i="h1">Maži kubeliai.<br>Daug baltymų.</h1>
-      <p class="lead" data-i="lead">Baltyminiai guminukai aviečių pieno kokteilio skonio.</p>
-
-      <form id="join" novalidate>
-        <label for="email" data-i="label">Tavo el. paštas</label>
-        <div class="row">
-          <input id="email" type="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="vardas@pastas.lt" data-i-ph="ph" aria-describedby="note msg">
-          <button class="btn" type="submit" id="go" data-i="go">Įrašyk mane į sąrašą</button>
-        </div>
-        <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
-        <p class="msg" id="msg" role="status" aria-live="polite"></p>
-        <p class="note" id="note" data-i="note">Pirmoji partija keliaus žmonėms iš sąrašo. Parašysime tau vieną kartą, kai guminukai pasirodys.</p>
+<section class="hero" id="join" aria-labelledby="title">
+  <div class="stage">
+    <img src="/assets/img/pouch-420.webp" srcset="/assets/img/pouch-420.webp 420w, /assets/img/pouch-700.webp 700w" sizes="(min-width: 900px) 440px, 220px" width="420" height="518" alt="Bites &amp; Gains aviečių pieno kokteilio skonio baltyminių guminukų pakelis, 80 g" data-t-alt="alt" fetchpriority="high">
+  </div>
+  <div class="text">
+    <h1 id="title"><span data-t="h1a">Maži kubeliai.</span> <span data-t="h1b">Daug baltymų.</span></h1>
+    <p class="lead"><span data-t="lead1">Aviečių pieno kokteilio skonio baltyminiai guminukai.</span> <b data-t="lead2">Pirmoji partija keliaus tiems, kas sąraše.</b></p>
+    <div class="join">
+      <form class="form" action="/api/subscribe" method="post" novalidate>
+        <label class="sr" for="email" data-t="email">El. pašto adresas</label>
+        <input id="email" type="email" name="email" placeholder="Tavo el. paštas" data-t-ph="ph" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit" data-t="cta">Užsirašyti</button>
       </form>
-
-      <div class="done" id="done" tabindex="-1" hidden>
-        <div class="done-top">
-          <img src="/assets/mascot.webp" width="160" height="98" alt="" loading="lazy" decoding="async">
-          <p class="done-h" data-i="done.h">Esi sąraše.</p>
-        </div>
-        <p data-i="done.p">Parašysime vieną kartą, kai pirmoji partija bus paruošta.</p>
-        <button type="button" class="btn ghost" id="share" data-i="share">Siųsti draugui</button>
+      <p class="note" data-t="note" style="margin-top:10px">Vienas laiškas, kai pradėsim. Jokio šlamšto.</p>
+      <div class="done">
+        <p class="done-title" tabindex="-1" data-t="done">Tu sąraše</p>
+        <p data-t="done2">Parašysim, kai pirmoji partija bus paruošta.</p>
+        <button class="btn share" type="button" data-t="share">Nusiųsti draugui</button>
       </div>
-
-      <p class="hint" id="hint" data-i="hint">Viena pakuotė: apie 20 kubelių.</p>
+      <p class="msg" role="status" aria-live="polite" style="margin-top:10px"></p>
     </div>
-    <div class="band" id="band"><canvas id="pile" aria-hidden="true"></canvas></div>
-  </section>
+  </div>
+</section>
 
-  <section class="pack" aria-labelledby="pack-h">
-    <div class="pack-in">
-      <img class="pouch" src="/assets/pouch-640.webp" srcset="/assets/pouch-640.webp 640w, /assets/pouch-900.webp 900w" sizes="(min-width:880px) 440px, 78vw" width="640" height="640" loading="lazy" decoding="async" alt="Bites &amp; Gains pakuotė: aviečių pieno kokteilio skonio baltyminiai guminukai, 80 g" data-i-alt="pouch">
-      <div>
-        <h2 id="pack-h" data-i="pack.h">Kas pakuotėje</h2>
-        <dl class="facts">
-          <div><dt data-i="f1.t">25 g baltymų</dt><dd data-i="f1.d">Pusė ES orientacinės paros normos, kuri yra 50 g.</dd></div>
-          <div><dt data-i="f2.t">Mažiau nei 1 g cukraus</dt><dd data-i="f2.d">Visoje pakuotėje. Mažai angliavandenių.</dd></div>
-          <div><dt data-i="f3.t">Apie 20 kubelių</dt><dd data-i="f3.d">80 g užsandarinama pakuotė, kubelis sveria apie 4 g.</dd></div>
-          <div><dt data-i="f4.t">Išrūgų baltymai</dt><dd data-i="f4.d">Sudėtyje yra pieno.</dd></div>
-        </dl>
-        <p class="next" data-i="next">Vėliau atkeliaus mangų ir mėlynių skoniai.</p>
-        <a class="btn" href="#join" id="back" data-i="go">Įrašyk mane į sąrašą</a>
-      </div>
+<section class="facts" aria-labelledby="facts-title">
+  <div class="wrap-in">
+    <h2 id="facts-title" data-t="h2">Viename pakelyje</h2>
+    <div>
+      <dl>
+        <div><dt>25 g</dt><dd data-t="f1">baltymų, pusė ES paros normos</dd></div>
+        <div><dt>&lt;1 g</dt><dd data-t="f2">cukraus visame pakelyje</dd></div>
+        <div><dt>~20</dt><dd data-t="f3">minkštų kubelių, 80 g</dd></div>
+      </dl>
+      <p class="small" data-t="small">Išrūgų baltymai, sudėtyje yra pieno. Pakelis užsisega. Mango ir mėlynių skoniai bus vėliau.</p>
     </div>
-  </section>
+  </div>
+</section>
 </main>
 
 <footer class="foot">
-  <div class="foot-in">
-    <img src="/assets/logo.webp" width="304" height="75" alt="Bites &amp; Gains" loading="lazy" decoding="async">
-    <p data-i="foot">Iš Lietuvos.</p>
-  </div>
+  <img src="/assets/img/logo.webp" alt="Bites &amp; Gains" width="380" height="94" loading="lazy">
+  <span data-t="foot">Iš Lietuvos.</span>
 </footer>
+</div>
 
 <script>
-/*PHYS-START*/
-function makeRng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-// Tiny circle-collider physics for the gummy pile. Rotation is visual only.
-function createPile(o){
-  var rand=makeRng(o.seed||20),G=2400,DT=1/120,HALF=Math.PI/2;
-  var W=o.W,H=o.H,s=o.s,n=o.n,pourX=o.pourX;
-  var bodies=[],left=n,clock=0,nextAt=0;
-  var P={bodies:bodies,grab:null,ptr:null,s:s,rects:[]};
-  function rad(b){return s*b.k*0.53}
-  function spawn(){
-    var k=0.9+rand()*0.2,f=s/48;
-    bodies.push({x:pourX*W+(rand()-.5)*s*.8,y:-s*k*.6,vx:-(40+rand()*150)*f,vy:(140+rand()*160)*f,a:rand()*6.283,w:(rand()-.5)*12,k:k,sl:false,sc:0,inside:false,q:0,touch:false});
-  }
-  function wake(b){
-    if(!b.sl)return;b.sl=false;b.sc=0;
-    for(var i=0;i<bodies.length;i++){var c=bodies[i];if(!c.sl||c===b)continue;
-      var dx=c.x-b.x,dy=c.y-b.y,R=rad(b)+rad(c);if(dy<R*.3&&dx*dx+dy*dy<R*R*1.3)wake(c);}
-  }
-  function wakeNear(x,y,R){
-    for(var i=0;i<bodies.length;i++){var c=bodies[i],dx=c.x-x,dy=c.y-y;if(dx*dx+dy*dy<R*R)wake(c);}
-  }
-  // keep gummies out of a box (the text column on wide screens)
-  function hitRect(b,r,q){
-    var cx=b.x<q.x0?q.x0:b.x>q.x1?q.x1:b.x,cy=b.y<q.y0?q.y0:b.y>q.y1?q.y1:b.y,dx=b.x-cx,dy=b.y-cy,d2=dx*dx+dy*dy,nx,ny,pen;
-    if(d2>=r*r)return;
-    if(d2>0){var d=Math.sqrt(d2);nx=dx/d;ny=dy/d;pen=r-d}
-    else{var l=b.x-q.x0,rt=q.x1-b.x,t=b.y-q.y0,bt=q.y1-b.y,m=Math.min(l,rt,t,bt);
-      if(m===l){nx=-1;ny=0}else if(m===rt){nx=1;ny=0}else if(m===t){nx=0;ny=-1}else{nx=0;ny=1}pen=m+r}
-    b.x+=nx*pen;b.y+=ny*pen;b.touch=true;
-    var vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=1.3*vn*nx;b.vy-=1.3*vn*ny;b.vx*=.95}
-  }
-  function step(){
-    var i,j,b,c,it,dt=DT;
-    clock+=dt;
-    if(left>0&&clock>=nextAt){spawn();left--;nextAt=clock+.06+rand()*.05}
-    var g=P.grab,p=P.ptr;
-    for(i=0;i<bodies.length;i++){b=bodies[i];b.touch=false;
-      if(b===g){var tx=p.x+g.ox,ty=p.y+g.oy;b.vx=(tx-b.x)/dt*.35;b.vy=(ty-b.y)/dt*.35;
-        var m=Math.hypot(b.vx,b.vy),cap=2400;if(m>cap){b.vx*=cap/m;b.vy*=cap/m}
-        b.x+=b.vx*dt;b.y+=b.vy*dt;b.w*=.9;b.a+=b.w*dt;continue}
-      if(b.sl)continue;
-      b.vy+=G*dt;b.vx*=1-.3*dt;
-      b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.w*dt;b.w*=1-1.2*dt;b.q*=.8;
-    }
-    for(it=0;it<4;it++){
-      for(i=0;i<bodies.length;i++){b=bodies[i];
-        for(j=i+1;j<bodies.length;j++){c=bodies[j];
-          var dx=c.x-b.x,dy=c.y-b.y,R=rad(b)+rad(c),d2=dx*dx+dy*dy;
-          if(d2>=R*R)continue;
-          var d=Math.sqrt(d2)||.01,nx=dx/d,ny=dy/d,ov=R-d;
-          var rvx=c.vx-b.vx,rvy=c.vy-b.vy,rv2=rvx*rvx+rvy*rvy;
-          if(b.sl&&rv2>3600)wake(b);if(c.sl&&rv2>3600)wake(c);
-          var ib=(b.sl||b===g)?0:1,ic=(c.sl||c===g)?0:1,sum=ib+ic;
-          if(!sum)continue;
-          b.x-=nx*ov*ib/sum;b.y-=ny*ov*ib/sum;c.x+=nx*ov*ic/sum;c.y+=ny*ov*ic/sum;
-          b.touch=c.touch=true;
-          var vn=rvx*nx+rvy*ny;
-          if(vn<0){
-            var e=vn<-260?.2:0,jn=-(1+e)*vn/sum;
-            b.vx-=jn*nx*ib;b.vy-=jn*ny*ib;c.vx+=jn*nx*ic;c.vy+=jn*ny*ic;
-            var tx2=-ny,ty2=nx,vt=rvx*tx2+rvy*ty2,jt=-vt*.5/sum,lim=.9*jn;
-            if(jt>lim)jt=lim;else if(jt<-lim)jt=-lim;
-            b.vx-=jt*tx2*ib;b.vy-=jt*ty2*ib;c.vx+=jt*tx2*ic;c.vy+=jt*ty2*ic;
-            if(vt>30||vt<-30){if(ib)b.w+=vt*.004;if(ic)c.w-=vt*.004}
-            if(vn<-300){var sq=Math.min(.14,-vn/5000);if(ib&&sq>b.q)b.q=sq;if(ic&&sq>c.q)c.q=sq}
-          }
-        }
-      }
-      for(i=0;i<bodies.length;i++){b=bodies[i];if(b.sl||b===g)continue;var r=rad(b);
-        if(b.y+r>H){b.y=H-r;b.touch=true;if(b.vy>0){if(b.vy>320){b.q=Math.max(b.q,Math.min(.16,b.vy/6000));b.vy=-b.vy*.25}else b.vy=0}}
-        if(b.x-r<0){b.x=r;if(b.vx<0)b.vx=-b.vx*.35}
-        if(b.x+r>W){b.x=W-r;if(b.vx>0)b.vx=-b.vx*.35}
-        if(b.inside){if(b.y-r<0){b.y=r;if(b.vy<0)b.vy=-b.vy*.3}}else if(b.y-r>=0)b.inside=true;
-        for(j=0;j<P.rects.length;j++)hitRect(b,r,P.rects[j]);
-      }
-    }
-    // pointer as a soft pusher (mouse hover)
-    if(p&&p.hover&&Math.abs(p.vx)+Math.abs(p.vy)>30){var pr=s*.45;
-      for(i=0;i<bodies.length;i++){b=bodies[i];var ddx=b.x-p.x,ddy=b.y-p.y,RR=rad(b)+pr,dd=ddx*ddx+ddy*ddy;
-        if(dd<RR*RR){var dl=Math.sqrt(dd)||.01,ux=ddx/dl,uy=ddy/dl;wake(b);b.x+=ux*(RR-dl);b.y+=uy*(RR-dl);
-          var rel=(b.vx-p.vx)*ux+(b.vy-p.vy)*uy;if(rel<0){b.vx-=1.2*rel*ux;b.vy-=1.2*rel*uy;b.w+=(p.vx*uy-p.vy*ux)*.002}}}}
-    if(p&&p.hover){p.vx*=.85;p.vy*=.85}
-    for(i=0;i<bodies.length;i++){b=bodies[i];if(b.sl||b===g)continue;
-      if(b.touch){
-        var fl=b.y+rad(b)>=H-.5;
-        if(fl)b.vx*=.88;
-        b.w*=.82;
-        var sp=b.vx*b.vx+b.vy*b.vy;
-        if(sp<900){b.vx*=.86;b.vy*=.9}
-        if(sp<2500){var tgt=Math.round(b.a/HALF)*HALF;b.w+=(tgt-b.a)*(fl?40:10)*dt;}
-        // sleep once it has stayed within ~3px for a quarter second
-        if(b.sc===0||Math.abs(b.x-b.ax)>3||Math.abs(b.y-b.ay)>3){b.ax=b.x;b.ay=b.y;b.sc=1}
-        else if(++b.sc>30){b.sl=true;b.vx=b.vy=b.w=0;b.q=0}
-      }else b.sc=0;
-    }
-  }
-  P.step=step;
-  P.busy=function(){if(left>0||P.grab||(P.ptr&&P.ptr.hover&&Math.abs(P.ptr.vx)+Math.abs(P.ptr.vy)>30))return true;for(var i=0;i<bodies.length;i++)if(!bodies[i].sl)return true;return false};
-  P.hit=function(x,y){var best=null,bd=1e9;for(var i=0;i<bodies.length;i++){var b=bodies[i],dx=b.x-x,dy=b.y-y,d=dx*dx+dy*dy,r=rad(b)*1.15;if(d<r*r&&d<bd){bd=d;best=b}}return best};
-  P.pop=function(b){wake(b);wakeNear(b.x,b.y,s*2.2);var f=Math.sqrt(s/48);b.vy=-(760+rand()*260)*f;b.vx=(rand()-.5)*360*f;b.w=(rand()-.5)*18};
-  P.poke=function(x,y){var f=Math.sqrt(s/48);for(var i=0;i<bodies.length;i++){var b=bodies[i],dx=b.x-x,dy=b.y-y,d=Math.hypot(dx,dy);if(d<s*2){wake(b);wakeNear(b.x,b.y,s*1.6);var k=1-d/(s*2);b.vx+=dx/(d||1)*420*k*f;b.vy-=(380+260*k)*f;b.w+=(rand()-.5)*10}}};
-  P.hop=function(){for(var i=0;i<bodies.length;i++){var b=bodies[i];wake(b);b.vy-=(300+rand()*420)*Math.sqrt(s/48);b.w+=(rand()-.5)*6}};
-  P.throwIt=function(b,vx,vy){var m=Math.hypot(vx,vy),cap=2200;if(m>cap){vx*=cap/m;vy*=cap/m}b.vx=vx;b.vy=vy;b.w=vx*.01;wake(b)};
-  P.wakeNear=wakeNear;P.wake=wake;
-  P.resize=function(W2,H2,s2){
-    var sx=W2/W,ks=s2/s;
-    for(var i=0;i<bodies.length;i++){var b=bodies[i];b.x*=sx;b.y=H2-(H-b.y)*ks;b.sl=false;b.sc=0;b.inside=b.y-rad(b)*ks>=0}
-    W=W2;H=H2;s=P.s=s2;
-  };
-  P.setRects=function(rs){P.rects=rs;for(var i=0;i<bodies.length;i++){bodies[i].sl=false;bodies[i].sc=0}};
-  P.settle=function(max){for(var k=0;k<(max||2400)&&P.busy();k++)step()};
-  P.rad=rad;
-  return P;
-}
-/*PHYS-END*/
-
-(function(){
-  var T={
-    lt:{
-      title:"Bites & Gains | Baltyminiai guminukai",
-      desc:"Aviečių pieno kokteilio skonio baltyminiai guminukai. 25 g baltymų ir mažiau nei 1 g cukraus 80 g pakuotėje. Užsirašyk į laukimo sąrašą.",
-      lang:"Kalba",
-      h1:"Maži kubeliai.<br>Daug baltymų.",
-      lead:"Baltyminiai guminukai aviečių pieno kokteilio skonio.",
-      label:"Tavo el. paštas",
-      ph:"vardas@pastas.lt",
-      go:"Įrašyk mane į sąrašą",
-      sending:"Įrašome",
-      note:"Pirmoji partija keliaus žmonėms iš sąrašo. Parašysime tau vieną kartą, kai guminukai pasirodys.",
-      hint:"Viena pakuotė: apie 20 kubelių. Bakstelk vieną.",
-      hintStill:"Viena pakuotė: apie 20 kubelių.",
-      bad:"Patikrink el. pašto adresą.",
-      fail:"Nepavyko išsaugoti. Pabandyk dar kartą.",
-      ok:"Esi sąraše.",
-      "done.h":"Esi sąraše.",
-      "done.p":"Parašysime vieną kartą, kai pirmoji partija bus paruošta.",
-      share:"Siųsti draugui",
-      shareText:"Baltyminiai guminukai iš Lietuvos. Užsirašyk į laukimo sąrašą.",
-      copied:"Nuoroda nukopijuota.",
-      copyFail:"Nukopijuok nuorodą: ",
-      pouch:"Bites & Gains pakuotė: aviečių pieno kokteilio skonio baltyminiai guminukai, 80 g",
-      "pack.h":"Kas pakuotėje",
-      "f1.t":"25 g baltymų","f1.d":"Pusė ES orientacinės paros normos, kuri yra 50 g.",
-      "f2.t":"Mažiau nei 1 g cukraus","f2.d":"Visoje pakuotėje. Mažai angliavandenių.",
-      "f3.t":"Apie 20 kubelių","f3.d":"80 g užsandarinama pakuotė, kubelis sveria apie 4 g.",
-      "f4.t":"Išrūgų baltymai","f4.d":"Sudėtyje yra pieno.",
-      next:"Vėliau atkeliaus mangų ir mėlynių skoniai.",
-      foot:"Iš Lietuvos."
+(function () {
+  "use strict";
+  var T = {
+    en: {
+      title: "Bites & Gains | Protein gummies", lang: "Language",
+      alt: "Bites & Gains Raspberry Milkshake protein gummies pouch, 80 g",
+      h1a: "Small squares.", h1b: "Big protein.",
+      lead1: "Raspberry milkshake protein gummies.", lead2: "The first batch goes to the people on the list.",
+      email: "Email address", ph: "Your email", cta: "Join the list", sending: "Joining",
+      note: "One email when we launch. No spam.",
+      bad: "Check your email address.", err: "That didn't save. Try again.",
+      done: "You're on the list", done2: "We'll email you when the first batch is ready.",
+      share: "Send to a friend", copied: "Link copied",
+      sharetext: "Bites & Gains protein gummies. Get on the list for the first batch:",
+      h2: "In one pouch",
+      f1: "protein, half the EU daily reference", f2: "sugar in the whole pouch", f3: "soft squares, 80 g",
+      small: "Made with whey protein, contains milk. Resealable pouch. Mango and blueberry come later.",
+      foot: "From Lithuania."
     },
-    en:{
-      title:"Bites & Gains | Protein gummies",
-      desc:"Protein gummies that taste like raspberry milkshake. 25 g protein and under 1 g sugar in an 80 g pouch. Join the waitlist.",
-      lang:"Language",
-      h1:"Small squares.<br>Big protein.",
-      lead:"Protein gummies that taste like raspberry milkshake.",
-      label:"Your email",
-      ph:"name@email.com",
-      go:"Put me on the list",
-      sending:"Saving",
-      note:"The first batch goes to people on the list. We'll email you once, when we launch.",
-      hint:"One pouch: about 20 squares. Tap one.",
-      hintStill:"One pouch: about 20 squares.",
-      bad:"Check your email address.",
-      fail:"That didn't save. Try again.",
-      ok:"You're on the list.",
-      "done.h":"You're on the list.",
-      "done.p":"We'll email you once, when the first batch is ready.",
-      share:"Send to a friend",
-      shareText:"Protein gummies from Lithuania. Join the waitlist.",
-      copied:"Link copied.",
-      copyFail:"Copy this link: ",
-      pouch:"Bites & Gains pouch: raspberry milkshake protein gummies, 80 g",
-      "pack.h":"What's in the pouch",
-      "f1.t":"25 g protein","f1.d":"Half of the EU daily reference intake, which is 50 g.",
-      "f2.t":"Under 1 g sugar","f2.d":"In the whole pouch. Low carb.",
-      "f3.t":"About 20 squares","f3.d":"80 g resealable pouch, about 4 g per square.",
-      "f4.t":"Whey protein","f4.d":"Contains milk.",
-      next:"Mango and blueberry come later.",
-      foot:"From Lithuania."
+    lt: {
+      title: "Bites & Gains | Baltyminiai guminukai", lang: "Kalba", sending: "Siunčiama",
+      bad: "Patikrink el. pašto adresą.", err: "Nepavyko išsaugoti. Bandyk dar kartą.",
+      copied: "Nuoroda nukopijuota",
+      sharetext: "Bites & Gains baltyminiai guminukai. Užsirašyk į sąrašą pirmajai partijai:"
     }
   };
-  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var lang="lt";
-  try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="lt")lang=q;else{var st=localStorage.getItem("bg-lang");if(st==="en"||st==="lt")lang=st}}catch(e){}
-  var $=function(id){return document.getElementById(id)};
-  var form=$("join"),email=$("email"),go=$("go"),msg=$("msg"),done=$("done"),hint=$("hint");
-  var sending=false;
-
-  function applyLang(l,save){
-    lang=l;var t=T[l];
-    document.documentElement.lang=l;document.title=t.title;
-    var md=document.querySelector('meta[name="description"]');if(md)md.content=t.desc;
-    document.querySelectorAll("[data-i]").forEach(function(el){var k=el.getAttribute("data-i");if(k==="go"&&sending&&el===go)return;if(k==="hint")return;if(t[k]!=null)el.innerHTML=t[k]});
-    document.querySelectorAll("[data-i-ph]").forEach(function(el){el.placeholder=t[el.getAttribute("data-i-ph")]});
-    document.querySelectorAll("[data-i-alt]").forEach(function(el){el.alt=t[el.getAttribute("data-i-alt")]});
-    document.querySelectorAll("[data-i-aria]").forEach(function(el){el.setAttribute("aria-label",t[el.getAttribute("data-i-aria")])});
-    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===l?"true":"false")});
-    hint.textContent=(reduce||!pileOn)?t.hintStill:t.hint;
-    if(msg.getAttribute("data-k"))msg.textContent=t[msg.getAttribute("data-k")]+(msg.getAttribute("data-x")||"");
-    if(save){try{localStorage.setItem("bg-lang",l)}catch(e){}}
-  }
-  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){applyLang(b.getAttribute("data-l"),true)})});
-
-  function say(k,extra){msg.classList.toggle("vh",k==="ok");msg.setAttribute("data-k",k);msg.setAttribute("data-x",extra||"");msg.textContent=T[lang][k]+(extra||"")}
-  function clearMsg(){msg.removeAttribute("data-k");msg.textContent=""}
-
-  form.addEventListener("submit",function(ev){
-    ev.preventDefault();
-    if(sending)return;
-    if(!email.checkValidity()){email.setAttribute("aria-invalid","true");say("bad");email.focus();return}
-    email.removeAttribute("aria-invalid");clearMsg();
-    sending=true;go.disabled=true;go.setAttribute("aria-busy","true");go.textContent=T[lang].sending;
-    var fd=new FormData();
-    fd.append("email",email.value.trim());
-    fd.append("website",form.elements.website.value);
-    fd.append("lang",lang);
-    fd.append("page",location.pathname);
-    fetch("/api/subscribe",{method:"POST",body:fd,headers:{"Accept":"application/json"}}).then(function(r){
-      if(r.ok){
-        form.hidden=true;done.hidden=false;done.appendChild(msg);say("ok");done.focus({preventScroll:true});
-        if(pile&&!reduce){pile.hop();kick()}
-      }else if(r.status===400){email.setAttribute("aria-invalid","true");say("bad");email.focus()}
-      else say("fail");
-    }).catch(function(){say("fail")}).then(function(){
-      sending=false;go.disabled=false;go.removeAttribute("aria-busy");go.textContent=T[lang].go;
+  var root = document.documentElement;
+  function grab(attr, kind) {
+    document.querySelectorAll("[" + attr + "]").forEach(function (el) {
+      var k = el.getAttribute(attr);
+      if (!(k in T.lt)) T.lt[k] = kind === "text" ? el.textContent : el.getAttribute(kind);
     });
+  }
+  grab("data-t", "text"); grab("data-t-ph", "placeholder"); grab("data-t-alt", "alt"); grab("data-t-aria", "aria-label");
+  function t(k) { return (T[root.lang] && T[root.lang][k]) || T.lt[k]; }
+  function apply(l) {
+    root.lang = l; document.title = t("title");
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll("[data-t-ph]").forEach(function (el) { el.placeholder = t(el.dataset.tPh); });
+    document.querySelectorAll("[data-t-alt]").forEach(function (el) { el.alt = t(el.dataset.tAlt); });
+    document.querySelectorAll("[data-t-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.dataset.tAria)); });
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l ? "true" : "false"); });
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () { try { localStorage.setItem("bg-lang", b.dataset.l); } catch (e) {} apply(b.dataset.l); });
   });
-  email.addEventListener("input",function(){if(email.getAttribute("aria-invalid")){email.removeAttribute("aria-invalid");clearMsg()}});
+  var q = (location.search.match(/[?&]lang=(lt|en)\b/) || [])[1], saved = null;
+  try { saved = localStorage.getItem("bg-lang"); } catch (e) {}
+  if ((q || saved) === "en") apply("en");
 
-  $("share").addEventListener("click",function(){
-    var url=location.origin+"/";
-    if(navigator.share){navigator.share({title:"Bites & Gains",text:T[lang].shareText,url:url}).catch(function(e){if(e&&e.name!=="AbortError")copy(url)});return}
-    copy(url);
+  var form = document.querySelector(".form"), join = document.querySelector(".join"), msg = document.querySelector(".msg");
+  var input = document.getElementById("email"), btn = form.querySelector("button");
+  function say(text, isErr) { msg.className = isErr ? "msg err" : "msg"; msg.textContent = text || ""; }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    say("");
+    if (!input.value.trim() || !input.checkValidity()) { say(t("bad"), true); input.focus(); return; }
+    var body = new FormData(form);
+    body.append("lang", root.lang); body.append("page", location.pathname);
+    btn.disabled = true; btn.textContent = t("sending");
+    fetch("/api/subscribe", { method: "POST", body: body, headers: { Accept: "application/json" } })
+      .then(function (r) {
+        if (r.ok) { join.classList.add("is-done"); form.reset(); join.querySelector(".done-title").focus({ preventScroll: true }); return; }
+        say(r.status === 400 ? t("bad") : t("err"), true);
+      })
+      .catch(function () { say(t("err"), true); })
+      .then(function () { btn.disabled = false; btn.textContent = t("cta"); });
   });
-  function copy(url){
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){say("copied")},function(){say("copyFail",url)})}
-    else say("copyFail",url);
-  }
 
-  $("back").addEventListener("click",function(ev){
-    ev.preventDefault();
-    var target=done.hidden?form:done;
-    target.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
-    if(done.hidden)email.focus({preventScroll:true});
+  document.querySelector(".share").addEventListener("click", function () {
+    var url = location.origin + "/";
+    if (navigator.share) { navigator.share({ title: "Bites & Gains", text: t("sharetext"), url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say(t("copied")); }, function () { say(url); });
+    else say(url);
   });
-
-  /* ---- the pile ---- */
-  var band=$("band"),copyBox=document.querySelector(".copy"),cv=$("pile"),ctx=cv.getContext&&cv.getContext("2d");
-  var pile=null,pileOn=!!ctx,W=0,H=0,dpr=1,spr=null,sprPx=0,raf=0,last=0,acc=0,visible=true,started=false;
-  applyLang(lang,false);
-  if(!ctx)return;
-
-  function wide(){return getComputedStyle(band).position==="absolute"}
-  function sizeFor(w,h){return wide()?Math.max(48,Math.min(h/5,w/16,88)):Math.max(34,Math.min(w/(w>=600?7.2:8.2),h/4.4,80))}
-  function rects(){
-    if(!wide())return [];
-    var a=band.getBoundingClientRect(),c=copyBox.getBoundingClientRect(),m=12;
-    return [{x0:c.left-a.left-m,y0:c.top-a.top-m,x1:c.right-a.left+m,y1:c.bottom-a.top+m}];
-  }
-  // body sprite rotates with the gummy; the shine sprite stays put so the light keeps coming from the top left
-  function makeSprite(px){
-    var pad=Math.ceil(px*.06),S=px+pad*2,R=px*.3;
-    function cnv(){var c=document.createElement("canvas");c.width=c.height=S;var g=c.getContext("2d");g.translate(pad,pad);return [c,g]}
-    function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-    var A=cnv(),g=A[1];
-    rr(g,0,0,px,px,R);
-    var bg=g.createRadialGradient(px*.5,px*.5,px*.12,px*.5,px*.5,px*.74);bg.addColorStop(0,"#EC4580");bg.addColorStop(.55,"#E0346F");bg.addColorStop(1,"#B8164F");
-    g.fillStyle=bg;g.fill();
-    rr(g,.75,.75,px-1.5,px-1.5,R);g.lineWidth=Math.max(1,px*.022);g.strokeStyle="rgba(114,0,25,.5)";g.stroke();
-    var B=cnv(),h=B[1];
-    var lb=h.createRadialGradient(px*.36,px*.34,0,px*.36,px*.34,px*.3);lb.addColorStop(0,"rgba(255,205,225,.42)");lb.addColorStop(1,"rgba(255,205,225,0)");
-    h.fillStyle=lb;h.fillRect(0,0,px,px);
-    h.beginPath();h.moveTo(px*.21,px*.44);h.quadraticCurveTo(px*.21,px*.21,px*.44,px*.2);
-    h.lineCap="round";h.lineWidth=px*.075;h.strokeStyle="rgba(255,255,255,.62)";h.stroke();
-    return {c:A[0],h:B[0],f:S/px};
-  }
-  function measure(){
-    var r=band.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);
-    dpr=Math.min(2,window.devicePixelRatio||1);
-    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-  }
-  function draw(){
-    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
-    if(!pile)return;
-    var bs=pile.bodies,s=pile.s,d,i,b,c,sn,q;
-    for(i=0;i<bs.length;i++){b=bs[i];c=Math.cos(b.a);sn=Math.sin(b.a);q=b.q||0;d=s*b.k*spr.f;
-      ctx.setTransform(dpr*(1+q)*c,dpr*(1-q)*sn,-dpr*(1+q)*sn,dpr*(1-q)*c,dpr*b.x,dpr*(b.y+q*s*b.k*.5));
-      ctx.drawImage(spr.c,-d/2,-d/2,d,d);
-      ctx.setTransform(dpr*(1+q),0,0,dpr*(1-q),dpr*b.x,dpr*(b.y+q*s*b.k*.5));
-      ctx.drawImage(spr.h,-d/2,-d/2,d,d);
-    }
-  }
-  function frame(t){
-    raf=0;
-    var dt=last?Math.min(.05,(t-last)/1000):1/60;last=t;acc+=dt;
-    while(acc>=1/120){pile.step();acc-=1/120}
-    draw();
-    if(visible&&pile.busy())raf=requestAnimationFrame(frame);else{last=0;acc=0}
-  }
-  function kick(){if(!raf&&pile&&visible&&!reduce){last=0;raf=requestAnimationFrame(frame)}}
-  function build(){
-    measure();var s=sizeFor(W,H);
-    sprPx=Math.ceil(s*1.12*dpr);spr=makeSprite(sprPx);
-    pile=createPile({W:W,H:H,s:s,n:20,pourX:.76,seed:20});pile.rects=rects();
-    if(reduce){pile.settle();draw()}else kick();
-  }
-  function start(){if(started)return;started=true;build()}
-
-  var ro=window.ResizeObserver&&new ResizeObserver(function(){
-    if(!pile)return;var oW=W,oH=H;measure();
-    if(W===oW&&H===oH){var rs=rects(),o=pile.rects[0],nr=rs[0];
-      if((o||nr)&&!(o&&nr&&Math.abs(o.y0-nr.y0)<1&&Math.abs(o.y1-nr.y1)<1&&Math.abs(o.x1-nr.x1)<1)){pile.setRects(rs);if(reduce)pile.settle();else kick()}
-      draw();return}
-    pile.rects=rects();
-    var s2=sizeFor(W,H);if(Math.abs(s2-pile.s)/pile.s<.08)s2=pile.s;
-    if(Math.ceil(s2*1.12*dpr)!==sprPx){sprPx=Math.ceil(s2*1.12*dpr);spr=makeSprite(sprPx)}
-    pile.resize(W,H,s2);
-    if(reduce){pile.settle();draw()}else{draw();kick()}
-  });
-  if(ro){ro.observe(band);ro.observe(copyBox)}
-  if(window.IntersectionObserver){
-    new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible){if(!started)setTimeout(start,reduce?0:250);else kick()}}).observe(band);
-  }else start();
-
-  /* touch and mouse */
-  if(!reduce){
-    var down=null,trail=[];
-    var pt=function(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
-    cv.addEventListener("pointerdown",function(e){
-      if(!pile)return;var p=pt(e),b=pile.hit(p.x,p.y);
-      down={x:p.x,y:p.y,t:performance.now(),b:b,id:e.pointerId,moved:false};trail=[{x:p.x,y:p.y,t:down.t}];
-      if(b&&e.pointerType==="mouse"){pile.ptr={x:p.x,y:p.y,vx:0,vy:0,hover:false};b.ox=b.x-p.x;b.oy=b.y-p.y;pile.wake(b);pile.wakeNear(b.x,b.y,pile.s*2.2);pile.grab=b;try{cv.setPointerCapture(e.pointerId)}catch(x){}}
-      kick();
-    });
-    cv.addEventListener("pointermove",function(e){
-      if(!pile)return;var p=pt(e),now=performance.now();
-      if(down&&down.id===e.pointerId){
-        trail.push({x:p.x,y:p.y,t:now});while(trail.length>2&&now-trail[0].t>90)trail.shift();
-        if(Math.hypot(p.x-down.x,p.y-down.y)>8)down.moved=true;
-        if(down.b&&down.moved&&!pile.grab){var b=down.b;pile.ptr={x:p.x,y:p.y,vx:0,vy:0,hover:false};b.ox=b.x-p.x;b.oy=b.y-p.y;pile.wake(b);pile.wakeNear(b.x,b.y,pile.s*2.2);pile.grab=b}
-        if(pile.ptr){pile.ptr.x=p.x;pile.ptr.y=p.y}
-        kick();
-      }else if(e.pointerType==="mouse"&&!e.buttons){
-        var o=pile.ptr,dt=o&&o.t?Math.max(8,now-o.t)/1000:.016;
-        pile.ptr={x:p.x,y:p.y,vx:o?(p.x-o.x)/dt:0,vy:o?(p.y-o.y)/dt:0,hover:true,t:now};
-        if(pile.hit(p.x,p.y)||(o&&o.hover))kick();
-      }
-    });
-    var end=function(e,cancel){
-      if(!pile||!down||down.id!==e.pointerId)return;
-      var now=performance.now(),b=pile.grab;
-      if(b){var f=trail[0],l=trail[trail.length-1],dt=Math.max(16,l.t-f.t)/1000;
-        pile.grab=null;pile.ptr=null;
-        if(cancel)pile.throwIt(b,0,0);else if(!down.moved)pile.pop(b);else pile.throwIt(b,(l.x-f.x)/dt,(l.y-f.y)/dt);
-      }else if(!cancel&&!down.moved&&now-down.t<500){if(down.b)pile.pop(down.b);else pile.poke(down.x,down.y)}
-      down=null;kick();
-    };
-    cv.addEventListener("pointerup",function(e){end(e,false)});
-    cv.addEventListener("pointercancel",function(e){end(e,true)});
-    cv.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"&&!down){pile&&(pile.ptr=null)}});
-  }
 })();
 </script>
 </body>
