@@ -22,7 +22,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
 body { margin: 0; background: var(--cream); color: var(--ink); font: 400 16px/1.4 "Barlow", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-img, svg { display: block; max-width: 100%; }
+img, svg { display: block; max-width: 100%; height: auto; }
 h1, h2, p { margin: 0; }
 button, input { font: inherit; color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -38,8 +38,8 @@ button, input { font: inherit; color: inherit; }
 .logo img { height: 22px; width: auto; }
 .lang button { min-width: 40px; height: 44px; border: 0; background: none; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--muted); }
 .lang button[aria-pressed="true"] { color: var(--burgundy); text-decoration: underline 2px var(--pink); text-underline-offset: 5px; }
-.pill { display: inline-flex; align-items: center; height: 36px; margin-left: 6px; padding: 0 14px; border-radius: 18px; background: var(--burgundy); color: var(--cream); font-size: 14px; font-weight: 600; text-decoration: none; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .25s var(--ease), transform .25s var(--ease); }
-.bar.solid .pill { opacity: 1; transform: none; pointer-events: auto; }
+.pill { display: inline-flex; align-items: center; height: 36px; margin-left: 6px; padding: 0 14px; border-radius: 18px; background: var(--burgundy); color: var(--cream); font-size: 14px; font-weight: 600; text-decoration: none; max-width: 0; padding: 0; margin-left: 0; overflow: hidden; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .25s var(--ease), max-width .3s var(--ease), padding .3s var(--ease), margin .3s var(--ease); }
+.bar.solid .pill { max-width: 160px; padding: 0 14px; margin-left: 6px; opacity: 1; pointer-events: auto; }
 
 /* hero */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: calc(64px + env(safe-area-inset-top)) 0 28px; overflow: hidden; isolation: isolate; }
@@ -79,7 +79,7 @@ h1 .ln:nth-child(2) span { animation-delay: .12s; }
 /* stat panels */
 .stat { position: relative; min-height: 88svh; display: grid; place-items: center; text-align: center; overflow: hidden; padding: 64px 0; }
 .stat .num { font-size: clamp(120px, 44vw, 300px); line-height: .85; letter-spacing: -.02em; }
-.stat .lbl { margin-top: 10px; font: 400 clamp(26px, 8vw, 44px)/1 "BG Display", "Barlow", sans-serif; }
+.stat .lbl { margin-top: 26px; font: 400 clamp(26px, 8vw, 44px)/1 "BG Display", "Barlow", sans-serif; }
 .s-protein { background: var(--burgundy); color: var(--cream); }
 .s-protein .num { color: var(--pink); }
 .s-sugar { background: var(--pink); color: var(--burgundy); }
@@ -115,7 +115,8 @@ h1 .ln:nth-child(2) span { animation-delay: .12s; }
 
 /* end */
 .end { position: relative; padding: 72px 0 88px; background: var(--burgundy); color: var(--cream); text-align: center; overflow: hidden; }
-.end .mascot { width: 150px; margin: 0 auto 18px; animation: bob 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.end .disc { width: 176px; height: 176px; margin: 0 auto 22px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; }
+.end .mascot { width: 150px; animation: bob 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
 @keyframes bob { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-6px); } }
 .end h2 { font: 400 clamp(40px, 12vw, 72px)/.95 "BG Display", "Barlow", sans-serif; }
 .end h2 em { font-style: normal; color: var(--pink); }
@@ -223,7 +224,7 @@ h1 .ln:nth-child(2) span { animation-delay: .12s; }
 
 <section class="end io" aria-labelledby="end-title">
   <div class="wrap">
-    <img class="mascot rv" src="/assets/img/mascot.webp" alt="" width="398" height="244" loading="lazy">
+    <div class="disc rv"><img class="mascot" src="/assets/img/mascot.webp" alt="" width="398" height="244" loading="lazy"></div>
     <h2 id="end-title" class="rv"><span data-t="e1">Pirmoji partija –</span> <em data-t="e2">sąrašui.</em></h2>
     <div class="join rv">
       <form class="form" action="/api/subscribe" method="post" novalidate>
