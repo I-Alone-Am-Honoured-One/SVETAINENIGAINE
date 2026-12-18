@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bites &amp; Gains · Join the waitlist</title>
+<meta name="description" content="Raspberry milkshake protein gummies. 25 g protein and under 1 g sugar per 80 g pack. Join the waitlist.">
+<meta name="theme-color" content="#FAD8D5">
+<meta property="og:title" content="Bites &amp; Gains · Small squares. Big protein.">
+<meta property="og:description" content="Raspberry milkshake protein gummies. Join the waitlist.">
+<meta property="og:image" content="img/hero-600.webp">
+<link rel="icon" href="../assets/img/icon-64.png">
+<link rel="preload" href="../assets/fonts/BitesGainsDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<style>
+@font-face{font-family:"BG Display";src:url(../assets/fonts/BitesGainsDisplay-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;src:url(../assets/fonts/Barlow-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(../assets/fonts/Barlow-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --blush:#FAD8D5;      /* sampled from the hero photo backdrop */
+  --cream:#FDEEEE;
+  --wine:#720019;
+  --wine-2:#8E0A28;
+  --ink:#141414;
+  --ink-2:#5E3B40;
+  --line:rgba(114,0,25,.14);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.d{font-family:"BG Display",Barlow,sans-serif;font-weight:400;color:var(--wine);letter-spacing:-.01em}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh;background:var(--blush)}
+.hero-text{display:flex;flex-direction:column;padding:32px clamp(24px,5vw,80px) 40px}
+.logo{width:168px;height:auto}
+.hero-body{margin:auto 0;max-width:560px;padding:64px 0}
+h1{font-size:clamp(52px,6.4vw,104px);line-height:.92}
+.lead{margin-top:24px;font-size:20px;color:var(--ink-2);max-width:34ch}
+.hero-photo{position:relative;overflow:hidden}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+
+/* form */
+.join{margin-top:40px;max-width:480px}
+.field{display:flex;gap:8px;padding:6px;background:#fff;border-radius:999px;box-shadow:0 1px 2px rgba(114,0,25,.08)}
+.field:focus-within{box-shadow:0 0 0 2px var(--wine)}
+.field input{flex:1;min-width:0;border:0;background:none;padding:0 16px;font:inherit;font-size:17px;color:var(--ink);outline:none}
+.field input::placeholder{color:#9C8487}
+.field button{flex:none;border:0;border-radius:999px;padding:14px 24px;background:var(--wine);color:var(--cream);font:600 17px/1 Barlow,sans-serif;cursor:pointer;transition:background-color .2s var(--ease),transform .1s var(--ease)}
+.field button:hover{background:var(--wine-2)}
+.field button:active{transform:scale(.97)}
+.field button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.note{margin-top:12px;font-size:15px;color:var(--ink-2)}
+.join.done .field{display:none}
+.join.done .note{font:400 28px/1.1 "BG Display",sans-serif;color:var(--wine)}
+.join.err .note{color:#B0002E}
+.hp{position:absolute;left:-9999px}
+
+/* who */
+.who{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,32px);padding:clamp(64px,9vw,128px) clamp(24px,5vw,80px);max-width:1240px;margin:0 auto}
+.who figure{display:flex;flex-direction:column}
+.who img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;background:var(--blush)}
+.who figcaption{padding:24px 4px 0}
+.who h2{font-size:clamp(32px,3.4vw,52px);line-height:1}
+.who p{margin-top:12px;color:var(--ink-2);max-width:36ch}
+
+/* numbers */
+.nums{background:var(--wine);color:var(--cream)}
+.nums ul{list-style:none;padding:clamp(56px,7vw,96px) clamp(24px,5vw,80px);max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.nums li{border-top:1px solid rgba(253,238,238,.25);padding-top:20px}
+.nums b{display:block;font:400 clamp(64px,9vw,144px)/.9 "BG Display",sans-serif;color:var(--cream);font-variant-numeric:tabular-nums}
+.nums span{display:block;margin-top:12px;font-size:18px;color:#F2C9CF}
+
+/* last call */
+.last{padding:clamp(72px,10vw,144px) clamp(24px,5vw,80px);text-align:center}
+.last h2{font-size:clamp(44px,5.6vw,88px);line-height:.95}
+.last .join{margin:32px auto 0}
+.last .note{text-align:center}
+
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:32px clamp(24px,5vw,80px);border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+footer img{width:120px;height:auto;flex:none}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-text{display:contents}
+  .logo{grid-row:1;width:144px;margin:20px 24px}
+  .hero-photo{grid-row:2;height:min(64svh,560px);margin:0 16px;border-radius:20px}
+  .hero-body{grid-row:3;padding:32px 24px 48px}
+  .lead{font-size:18px}
+  .join{margin-top:28px}
+  .who{grid-template-columns:1fr;gap:48px}
+  .nums ul{grid-template-columns:1fr;gap:24px}
+  .nums b{font-size:88px}
+}
+@media (max-width:420px){
+  .field{flex-direction:column;border-radius:20px;padding:8px}
+  .field input{padding:12px}
+  .field button{width:100%;border-radius:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-text">
+    <img class="logo" src="../assets/img/logo.webp" alt="Bites &amp; Gains" width="760" height="188">
+    <div class="hero-body">
+      <h1 class="d">Small squares.<br>Big protein.</h1>
+      <p class="lead">Raspberry milkshake protein gummies. 25 g protein and under 1 g sugar in every pack.</p>
+      <form class="join" novalidate>
+        <div class="field">
+          <input type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email" required>
+          <button type="submit">Join the waitlist</button>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="note" aria-live="polite">One email when the first batch is ready. Nothing else.</p>
+      </form>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="img/hero.webp" srcset="img/hero-600.webp 600w, img/hero.webp 1122w" sizes="(max-width:860px) 100vw, 50vw" alt="Woman biting a red Bites &amp; Gains gummy" width="1122" height="1402">
+  </div>
+</header>
+
+<main>
+  <section class="who">
+    <figure>
+      <img src="img/sweet.webp" srcset="img/sweet-600.webp 600w, img/sweet.webp 1122w" sizes="(max-width:860px) 100vw, 50vw" alt="Woman on a sofa eating gummies from a glass bowl" loading="lazy" width="1122" height="1402">
+      <figcaption>
+        <h2 class="d">For the sweet tooth</h2>
+        <p>Soft, chewy squares that taste like a raspberry milkshake.</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="img/gym.webp" srcset="img/gym-600.webp 600w, img/gym.webp 1122w" sizes="(max-width:860px) 100vw, 50vw" alt="Man in a gym with a towel, holding a gummy" loading="lazy" width="1122" height="1402">
+      <figcaption>
+        <h2 class="d">For after the gym</h2>
+        <p>25 g protein in a pouch that fits in your gym bag.</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="nums" aria-label="Per 80 g pack">
+    <ul>
+      <li><b>25g</b><span>protein per pack</span></li>
+      <li><b>&lt;1g</b><span>sugar per pack</span></li>
+      <li><b>20</b><span>squares per pack</span></li>
+    </ul>
+  </section>
+
+  <section class="last">
+    <h2 class="d">Be first to try them</h2>
+    <form class="join" novalidate>
+      <div class="field">
+        <input type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email" required>
+        <button type="submit">Join the waitlist</button>
+      </div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="note" aria-live="polite">One email when the first batch is ready. Nothing else.</p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <img src="../assets/img/logo.webp" alt="Bites &amp; Gains" width="760" height="188" loading="lazy">
+  <span>© 2026 Bites &amp; Gains · Lithuania</span>
+</footer>
+
+<script>
+// Posts to the Cloudflare Pages Function at /api/subscribe (saves to KV).
+document.querySelectorAll('form.join').forEach(function (f) {
+  var note = f.querySelector('.note'), btn = f.querySelector('button'), base = note.textContent;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = f.email.value.trim();
+    f.classList.remove('err');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { f.classList.add('err'); note.textContent = 'That email doesn’t look right'; f.email.focus(); return; }
+    var data = new FormData(f); data.set('email', email); data.set('lang', 'en'); data.set('page', 'waitlist');
+    btn.disabled = true;
+    fetch('/api/subscribe', { method: 'POST', body: data })
+      .then(function (r) { if (!r.ok) throw 0; f.classList.add('done'); note.textContent = 'You’re on the list'; })
+      .catch(function () { f.classList.add('err'); note.textContent = 'Something went wrong. Try again in a minute'; })
+      .finally(function () { btn.disabled = false; });
+  });
+  f.email.addEventListener('input', function () { if (f.classList.contains('err')) { f.classList.remove('err'); note.textContent = base; } });
+});
+</script>
+</body>
+</html>
