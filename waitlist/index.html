@@ -28,7 +28,12 @@
   --line:rgba(114,0,25,.14);
   --ease:cubic-bezier(.2,.7,.2,1);
 }
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+a{color:inherit}
+button,input{-webkit-appearance:none;appearance:none}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fff inset;-webkit-text-fill-color:var(--ink)}
 html{-webkit-text-size-adjust:100%}
 body{font:400 18px/1.5 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -37,7 +42,7 @@ img{display:block;max-width:100%}
 /* bar */
 .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 clamp(20px,5vw,80px);background:var(--cream);border-bottom:1px solid var(--line)}
 .bar img{width:148px;height:auto}
-.pill{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--wine);color:var(--cream);font:600 15px/1 Barlow,sans-serif;text-decoration:none;transition:background-color .2s var(--ease)}
+.pill{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--wine);color:var(--cream);font:600 15px/1 Barlow,sans-serif;text-decoration:none;transition:background-color .2s var(--ease),transform .1s var(--ease);user-select:none}
 .pill:hover{background:var(--wine-2)}
 
 /* ticker */
@@ -63,10 +68,11 @@ h1{font-size:clamp(52px,6.4vw,104px);line-height:.92}
 .field:focus-within{box-shadow:0 0 0 2px var(--wine)}
 .field input{flex:1;min-width:0;border:0;background:none;padding:0 16px;font:inherit;font-size:17px;color:var(--ink);outline:none}
 .field input::placeholder{color:#9C8487}
-.field button{flex:none;border:0;border-radius:999px;padding:14px 24px;background:var(--wine);color:var(--cream);font:600 17px/1 Barlow,sans-serif;cursor:pointer;transition:background-color .2s var(--ease),transform .1s var(--ease)}
+.field button{flex:none;border:0;border-radius:999px;padding:14px 24px;background:var(--wine);color:var(--cream);font:600 17px/1 Barlow,sans-serif;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),transform .1s var(--ease)}
 .field button:hover{background:var(--wine-2)}
-.field button:active{transform:scale(.97)}
-.field button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.field button:active,.pill:active{transform:scale(.97);background:#5A0014}
+.field button:disabled{opacity:.7;cursor:default}
+.field button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .note{margin-top:12px;font-size:15px;color:var(--ink-2)}
 .join.done .field{display:none}
 .join.done .note{font:400 28px/1.1 "BG Display",sans-serif;color:var(--wine)}
