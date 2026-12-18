@@ -1,207 +1,235 @@
 <!doctype html>
-<html lang="en" data-flavor="raspberry">
+<html lang="lt">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.title">Bites &amp; Gains | Protein Gummies</title>
-<meta name="claude:search" content="Preview of the Bites &amp; Gains protein gummy launch website in a calm, premium style: warm cream page, rounded cards, big numbers in the brand lettering. One-page shop with a launch-list sign-up, a pouch spec sheet with a per pouch or per square toggle, product picker, science facts and FAQ.">
-<meta name="description" data-i18n-attr="content:meta.desc" content="Raspberry milkshake protein gummies. 25.0g protein and under 1g sugar per 80g pouch.">
-<meta property="og:title" content="Bites &amp; Gains | Protein Gummies">
-<meta property="og:description" content="Small squares. Big protein.">
-<meta property="og:image" content="assets/img/p-pouch.webp">
-<meta name="theme-color" content="#FFF8F2">
-<link rel="icon" href="assets/img/icon-64.png" type="image/png">
-<link rel="preload" href="assets/fonts/BitesGainsDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=48">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bites &amp; Gains | Baltyminiai guminukai</title>
+<meta name="description" content="Aviečių pieno kokteilio skonio baltyminiai guminukai. 25 g baltymų ir mažiau nei 1 g cukraus 80 g pakelyje. Įsirašykite į laukiančiųjų sąrašą.">
+<meta property="og:title" content="Bites &amp; Gains">
+<meta property="og:description" content="Maži kubeliai. Daug baltymų. Įsirašykite į laukiančiųjų sąrašą.">
+<meta property="og:image" content="/assets/img/p-pouch.webp">
+<meta name="theme-color" content="#720019">
+<link rel="icon" href="/assets/img/icon-64.png" type="image/png">
+<link rel="preload" href="/assets/img/hero-720.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="/assets/fonts/BitesGainsDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* One job: get people on the waitlist. Phone first, because people arrive from a QR code.
+   The photo is the hook, the burgundy panel is where you sign up. Pack lettering (BG Display) for the slogan, Barlow for words. */
+@font-face { font-family: "BG Display"; src: url(/assets/fonts/BitesGainsDisplay-Regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(/assets/fonts/Barlow-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(/assets/fonts/Barlow-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root { --cream: #FDEEEE; --burgundy: #720019; --pink: #F874A5; --ink: #2B0710; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+body { margin: 0; background: var(--burgundy); color: var(--cream); font: 400 17px/1.5 "Barlow", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, p, ul { margin: 0; }
+button, input { font: inherit; color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.pouch :focus-visible { outline-color: var(--burgundy); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+
+/* first screen */
+.top { display: grid; grid-template-rows: auto 1fr; min-height: 100svh; }
+.photo { position: relative; background: #E2336F; height: min(56svh, 133vw); overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.bar { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: max(16px, env(safe-area-inset-top)) 20px 0; }
+.logo img { height: 24px; width: auto; }
+.lang { display: flex; background: rgba(43, 7, 16, .28); border-radius: 999px; padding: 3px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.lang button { border: 0; background: none; color: #fff; font-weight: 600; font-size: 13px; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: #fff; color: var(--burgundy); }
+
+.panel { padding: 26px 20px max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px; }
+.slogan { font: 400 clamp(44px, 13vw, 104px)/.88 "BG Display", "Barlow", sans-serif; color: var(--pink); letter-spacing: -.01em; }
+.slogan span { display: block; color: var(--cream); }
+.lead { font-size: 18px; max-width: 30em; }
+.lead b { font-weight: 600; }
+
+.form { display: grid; gap: 10px; margin-top: 4px; }
+.form input[type="email"] { height: 56px; border: 2px solid transparent; border-radius: 16px; background: var(--cream); color: var(--ink); padding: 0 18px; font-size: 17px; width: 100%; }
+.form input[type="email"]::placeholder { color: #9a7a80; }
+.form input[type="email"]:focus { outline: none; border-color: var(--pink); }
+.form button { height: 56px; border: 0; border-radius: 16px; background: var(--pink); color: var(--burgundy); font-weight: 600; font-size: 18px; cursor: pointer; transition: transform .12s; }
+.form button:active { transform: scale(.98); }
+.form button[disabled] { opacity: .6; }
+.hp { position: absolute; left: -9999px; }
+.why { font-size: 15px; color: rgba(253, 238, 238, .8); max-width: 34em; }
+.msg { font-size: 15px; }
+.msg:empty { display: none; }
+.msg.err { color: #FFC2D6; }
+
+/* after signing up */
+.done { display: none; gap: 12px; }
+.is-done .form, .is-done .why { display: none; }
+.is-done .done { display: grid; }
+.done-title { font: 400 clamp(34px, 9vw, 56px)/.95 "BG Display", "Barlow", sans-serif; color: var(--pink); }
+.done-title:focus { outline: none; }
+.share { justify-self: start; height: 48px; padding: 0 22px; margin-top: 4px; border: 2px solid var(--cream); border-radius: 16px; background: none; color: var(--cream); font-weight: 600; cursor: pointer; }
+
+/* the pouch */
+.pouch { background: var(--cream); color: var(--ink); padding: 48px 20px 40px; }
+.pouch-in { max-width: 980px; margin: 0 auto; display: grid; gap: 28px; align-items: center; }
+.pouch img { width: min(78vw, 380px); margin: 0 auto; }
+.pouch h2 { font: 400 clamp(32px, 8vw, 52px)/.95 "BG Display", "Barlow", sans-serif; color: var(--burgundy); margin-bottom: 18px; }
+.facts { list-style: none; padding: 0; display: grid; gap: 14px; }
+.facts li { display: grid; grid-template-columns: 4.4em 1fr; gap: 12px; align-items: baseline; border-top: 2px solid rgba(114, 0, 25, .14); padding-top: 12px; }
+.facts b { font: 400 26px/1 "BG Display", "Barlow", sans-serif; color: var(--burgundy); white-space: nowrap; }
+.again { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; margin-top: 24px; border-radius: 16px; background: var(--burgundy); color: var(--cream); font-weight: 600; text-decoration: none; }
+.foot { background: var(--cream); color: #8a6a70; font-size: 13px; text-align: center; padding: 16px 20px max(28px, env(safe-area-inset-bottom)); }
+
+@media (min-width: 900px) {
+  .top { grid-template-rows: none; grid-template-columns: 1fr 1fr; height: 100svh; min-height: 640px; }
+  .photo { height: 100%; }
+  .bar { padding: 28px 36px 0; }
+  .logo img { height: 28px; }
+  .panel { justify-content: center; padding: 48px clamp(40px, 6vw, 96px); gap: 22px; }
+  .form { grid-template-columns: 1fr auto; max-width: 520px; }
+  .form button { padding: 0 26px; }
+  .lead { font-size: 20px; }
+  .pouch { padding: 88px 40px 64px; }
+  .pouch-in { grid-template-columns: 1fr 1fr; gap: 64px; }
+}
+</style>
 </head>
-<body class="home">
+<body>
 
-<header class="header">
-  <div class="wrap header-in">
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" data-i18n-attr="aria-label:nav.menu" aria-label="Menu"><span></span><span></span></button>
-    <a class="logo" href="#top" aria-label="Bites &amp; Gains home"><img src="assets/img/logo.webp" alt="Bites &amp; Gains" width="760" height="188"><img class="logo-light" src="assets/img/logo-cream.webp" alt="" width="760" height="188"></a>
-    <nav class="nav" aria-label="Main">
-      <a href="#shop" data-i18n="nav.shop">Shop</a>
-      <a href="science.html" data-i18n="nav.science">Science</a>
-      <a href="#faq" data-i18n="nav.faq">FAQ</a>
-      <a href="blog/index.html" data-i18n="nav.blog">Blog</a>
-    </nav>
-    <div class="head-right"><div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.lang"></div><a class="btn btn-sm" href="#join" data-i18n="nav.join">Join the list</a></div>
-  </div>
-</header>
-<div class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer-top">
-    <a class="logo" href="index.html" aria-label="Bites &amp; Gains home"><img src="assets/img/logo.webp" alt="Bites &amp; Gains" width="760" height="188"></a>
-    <button class="drawer-x" type="button" data-i18n-attr="aria-label:nav.close" aria-label="Close"><span></span><span></span></button>
-  </div>
-  <nav class="drawer-nav" aria-label="Menu">
-    <a href="#shop" data-i18n="nav.shop">Shop</a>
-    <a href="science.html" data-i18n="nav.science">Science</a>
-    <a href="#faq" data-i18n="nav.faq">FAQ</a>
-    <a href="blog/index.html" data-i18n="nav.blog">Blog</a>
-  </nav>
-  <a class="drawer-sub" href="index.html#join" data-i18n="nav.join">Join the list</a>
-  <div class="drawer-foot"><span>🇱🇹 <span data-i18n="foot.country">Lithuania</span> (€ EUR)</span><div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.lang"></div></div>
-</div>
-
-
-<main id="top" class="wrap">
-
-  <!-- HERO: the photo is the background, the header floats over it -->
-  <section class="hero" aria-label="Bites &amp; Gains protein gummies">
-    <div class="hero-copy">
-      <p class="mono live"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.badge">Launching soon</span></p>
-      <h1 class="h1" data-i18n-html="hero.h1">Small squares.<br>Big protein.</h1>
-      <p class="lead" data-i18n="hero.lead">Raspberry milkshake gummies with 25.0g protein in every pouch. Less than 1g sugar.</p>
-      <form class="join-form" data-endpoint="/api/subscribe">
-        <label class="sr" for="email-hero" data-i18n="form.email">Email address</label>
-        <input id="email-hero" type="email" name="email" placeholder="Email address" data-i18n-attr="placeholder:form.email" autocomplete="email" required>
-        <button class="btn btn-light" type="submit" data-i18n="nav.join">Join the list</button>
-      </form>
-      <p class="note" data-i18n="hero.note">First pouches go to the list. No spam.</p>
-    </div>
-    <img class="hero-img" src="assets/img/model-color.webp" alt="Woman eating a Bites &amp; Gains gummy" data-i18n-attr="alt:img.model" width="960" height="1440" fetchpriority="high">
-  </section>
-
-  <!-- WHY SQUARES -->
-  <section class="block" aria-labelledby="sq-title">
-    <div class="block-head"><h2 class="h2" id="sq-title" data-i18n="sq.title">Why squares</h2></div>
-    <div class="sq">
-      <div class="card"><p class="mono" data-i18n="sq.1k">Instead of a protein bar</p><p class="sq-num"><b class="dot-num">20</b> <span data-i18n="sq.1n">squares per pouch</span></p><p data-i18n="sq.1p">No big block to finish. Eat a few now, keep the rest for later.</p></div>
-      <div class="card"><p class="mono" data-i18n="sq.2k">Instead of a shake</p><p class="sq-num"><b class="dot-num">0</b> <span data-i18n="sq.2n">shakers needed</span></p><p data-i18n="sq.2p">No shaker, no water, no mess. Just open the pouch.</p></div>
-      <div class="card"><p class="mono" data-i18n="sq.3k">Instead of candy</p><p class="sq-num"><b class="dot-num">&lt;1g</b> <span data-i18n="sq.3n">sugar per pouch</span></p><p data-i18n="sq.3p">The same chewy treat, with less than 1g sugar in the whole pouch.</p></div>
-    </div>
-  </section>
-
-  <!-- PRODUCT -->
-  <section class="block" id="shop">
-    <div class="block-head"><h2 class="h2" data-i18n="fl.rasp">Raspberry Milkshake</h2></div>
-    <div class="product">
-      <div class="card p-visual">
-        <p class="soon" data-i18n="shop.soon">Coming soon</p>
-        <img id="gal-main" src="assets/img/p-pouch.webp" alt="Bites &amp; Gains Raspberry Milkshake pouch" width="900" height="900" loading="lazy" decoding="async">
-      </div>
-      <div class="card buy">
-        <div class="buy-top">
-          <p class="price"><b id="price">€3.50</b> <span id="price-note" data-i18n="pack.n1">per pouch</span></p>
-          <div class="unit" role="group" aria-label="Units" data-i18n-attr="aria-label:spec.units">
-            <button type="button" data-u="pouch" aria-pressed="true" data-i18n="spec.pouch">Per pouch</button>
-            <button type="button" data-u="square" aria-pressed="false" data-i18n="spec.square">Per square</button>
-          </div>
-        </div>
-        <dl class="specs">
-          <div class="spec-big"><dt class="mono" data-i18n="spec.protein">Protein</dt><dd class="dot-num" data-pouch="25.0g" data-square="1.25g">25.0g</dd></div>
-          <div><dt class="mono" data-i18n="spec.sugar">Sugar</dt><dd data-pouch="&lt;1g" data-square="&lt;0.05g">&lt;1g</dd></div>
-          <div><dt class="mono" data-i18n="spec.weight">Weight</dt><dd data-pouch="80g" data-square="~4g">80g</dd></div>
-          <div><dt class="mono" data-i18n="spec.pieces">Squares</dt><dd data-pouch="20" data-square="1">20</dd></div>
-        </dl>
-        <p class="label" data-i18n="shop.flavour">Flavour</p>
-        <div class="opts flavors" role="radiogroup" aria-label="Flavour" data-i18n-attr="aria-label:shop.flavour">
-          <label class="opt flavor"><input type="radio" name="flavor" value="raspberry" checked><span data-i18n="fl.rasp">Raspberry Milkshake</span></label>
-          <label class="opt flavor"><input type="radio" name="flavor" value="mango"><span data-i18n-html="fl.mango">Mango <em>Soon</em></span></label>
-          <label class="opt flavor"><input type="radio" name="flavor" value="blueberry"><span data-i18n-html="fl.blue">Blueberry <em>Soon</em></span></label>
-        </div>
-
-        <p class="label" data-i18n="shop.pack">Pack</p>
-        <div class="opts packs" role="radiogroup" aria-label="Pack size" data-i18n-attr="aria-label:shop.packsize">
-          <label class="opt pack"><input type="radio" name="pack" data-price="€3.50" data-note="per pouch" data-i18n-attr="data-note:pack.n1" checked><span data-i18n="pack.1">1 pouch</span></label>
-          <label class="opt pack"><input type="radio" name="pack" data-price="€10.50" data-note="for 3 pouches" data-i18n-attr="data-note:pack.n3"><span data-i18n="pack.3">3 pouches</span></label>
-          <label class="opt pack"><input type="radio" name="pack" data-price="€21.00" data-note="for 6 pouches" data-i18n-attr="data-note:pack.n6"><span data-i18n="pack.6">6 pouches</span></label>
-        </div>
-
-        <a class="btn btn-block" href="#join" data-i18n="nav.join">Join the list</a>
-        <p class="note center" data-i18n="shop.note">Not in shops yet.</p>
-        <details class="acc">
-          <summary data-i18n="shop.d1">Pouch details</summary>
-          <p data-i18n="shop.d1p">80g resealable foil pouch. About 20 squares, around 4g each.</p>
-        </details>
-        <details class="acc">
-          <summary data-i18n="faq.q4">Do they contain milk?</summary>
-          <p data-i18n="faq.a4">Yes. The protein is whey, which comes from milk.</p>
-        </details>
+<section class="top">
+  <div class="photo">
+    <img src="/assets/img/hero-720.webp" alt="Mergina valgo Bites &amp; Gains guminuką" data-t-alt="alt" width="720" height="1080" fetchpriority="high">
+    <div class="bar">
+      <span class="logo"><img src="/assets/img/logo-cream.webp" alt="Bites &amp; Gains" width="760" height="188"></span>
+      <div class="lang" role="group" aria-label="Kalba" data-t-aria="lang">
+        <button type="button" data-l="lt" lang="lt" aria-pressed="true">LT</button>
+        <button type="button" data-l="en" lang="en" aria-pressed="false">EN</button>
       </div>
     </div>
-  </section>
-
-  <!-- SCIENCE bento -->
-  <section class="block" id="science">
-    <div class="block-head"><h2 class="h2" data-i18n="sci.title">The numbers</h2><a class="mono more" href="science.html" data-i18n="sci.more">See the science →</a></div>
-    <div class="bento">
-      <div class="card b-dark b-wide"><b class="dot-num huge">50%</b><p><span data-i18n="sci.n1">of the daily protein reference intake, in one pouch.</span> <a class="src" href="#src-1">[1]</a></p></div>
-      <div class="card b-pink"><b class="dot-num huge">5g</b><p><span data-i18n="sci.n2">is the most sugar per 100g a &quot;low sugar&quot; food can have in the EU. Ours has under 1.25g.</span> <a class="src" href="#src-2">[2]</a></p></div>
-      <figure class="card b-photo"><img src="assets/img/model-color-sq.webp" alt="" width="720" height="720" loading="lazy" decoding="async"><figcaption class="mono" data-i18n="fit.b.t">Between meals</figcaption></figure>
-      <blockquote class="card claim b-full">
-        <p data-i18n-html="sci.claim">“Protein contributes to a growth in muscle mass.”<br>“Protein contributes to the maintenance of muscle mass.”<br>“Protein contributes to the maintenance of normal bones.”</p>
-        <footer><span data-i18n="sci.claim.by">Approved EU health claims for protein.</span> <a class="src" href="#src-3">[3]</a></footer>
-      </blockquote>
-    </div>
-    <ol class="sources">
-        <li id="src-1"><a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj" target="_blank" rel="noopener">Regulation (EU) No 1169/2011, Annex XIII</a></li>
-        <li id="src-2"><a href="https://eur-lex.europa.eu/eli/reg/2006/1924/oj" target="_blank" rel="noopener">Regulation (EC) No 1924/2006, Annex</a></li>
-        <li id="src-3"><a href="https://eur-lex.europa.eu/eli/reg/2012/432/oj" target="_blank" rel="noopener">Commission Regulation (EU) No 432/2012</a></li>
-      </ol>
-  </section>
-
-  <!-- WHY -->
-  <section class="block">
-    <div class="block-head"><h2 class="h2" data-i18n="why.title">Why join the list</h2></div>
-    <div class="why">
-      <div class="card"><b data-i18n="why.1t">First pouches</b><p data-i18n="why.1p">The first batch goes to the list.</p></div>
-      <div class="card"><b data-i18n="why.2t">One email</b><p data-i18n="why.2p">We write when we launch. That's it.</p></div>
-      <div class="card"><b data-i18n="why.3t">From Lithuania</b><p data-i18n="why.3p">A new snack brand from Lithuania.</p></div>
-      <div class="card"><b data-i18n="why.4t">Resealable</b><p data-i18n="why.4p">80g pouch, about 20 squares.</p></div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="block card faq-card" id="faq">
-    <h2 class="h2" data-i18n="faq.title">Questions</h2>
-      <div class="faq">
-        <details class="acc"><summary data-i18n="faq.q1">How much protein is in a pouch?</summary><p data-i18n="faq.a1">25.0g.</p></details>
-        <details class="acc"><summary data-i18n="faq.q2">How much sugar?</summary><p data-i18n="faq.a2">Less than 1g per pouch.</p></details>
-        <details class="acc"><summary data-i18n="faq.q3">How many gummies are in a pouch?</summary><p data-i18n="faq.a3">About 20.</p></details>
-        <details class="acc"><summary data-i18n="faq.q4">Do they contain milk?</summary><p data-i18n="faq.a4">Yes. The protein is whey, which comes from milk.</p></details>
-        <details class="acc"><summary data-i18n="faq.q6">Which flavours are there?</summary><p data-i18n="faq.a6">Raspberry milkshake. Mango and blueberry are coming later.</p></details>
-        <details class="acc"><summary data-i18n="faq.q5">When can I buy them?</summary><p data-i18n="faq.a5">Soon. Join the list and we will email you.</p></details>
-      </div>
-  </section>
-
-  <!-- JOIN -->
-  <section class="card join" id="join">
-    <div class="join-copy">
-      <h2 class="h1" data-i18n="join.title">Get the first pouches</h2>
-      <p class="lead" data-i18n="join.p">We will email you when we launch. Nothing else.</p>
-      <form class="join-form" data-endpoint="/api/subscribe">
-        <label class="sr" for="email" data-i18n="form.email">Email address</label>
-        <input id="email" type="email" name="email" placeholder="Email address" data-i18n-attr="placeholder:form.email" autocomplete="email" required>
-        <button class="btn btn-light" type="submit" data-i18n="form.join">Join</button>
-      </form>
-      <p class="form-msg" role="status" aria-live="polite"></p>
-    </div>
-    <img class="join-pouch" src="assets/img/p-pouch.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
-  </section>
-
-</main>
-
-<footer class="footer">
-  <div class="wrap footer-in">
-    <img class="footer-logo" src="assets/img/logo.webp" alt="Bites &amp; Gains" width="760" height="188">
-    <nav aria-label="Footer"><a href="#shop" data-i18n="nav.shop">Shop</a><a href="science.html" data-i18n="nav.science">Science</a><a href="#faq" data-i18n="nav.faq">FAQ</a><a href="blog/index.html" data-i18n="nav.blog">Blog</a><a href="#join" data-i18n="nav.join">Join the list</a></nav>
-    <div class="lang lang-foot" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.lang"></div>
   </div>
-  <div class="wrap footer-base">© 2026 Bites &amp; Gains · <span data-i18n="foot.country">Lithuania</span></div>
-</footer>
 
+  <div class="panel" id="join">
+    <h1 class="slogan" data-t-html="h1">Maži kubeliai.<span>Daug baltymų.</span></h1>
+    <p class="lead" data-t-html="lead">Aviečių pieno kokteilio skonio baltyminiai guminukai. <b>25 g baltymų</b> ir mažiau nei <b>1 g cukraus</b> viename pakelyje. Dar neparduodame.</p>
 
-<!-- order bar: follows you after the hero, hides at sign-up -->
-<div class="sticky-cta orderbar" inert>
-  <img src="assets/img/p-pouch.webp" alt="" width="48" height="48">
-  <div class="ob-text"><b data-i18n="bar.name">Raspberry Milkshake · 80g</b><span>€3.50</span></div>
-  <a class="btn btn-sm" href="#join" data-i18n="nav.join">Join the list</a>
-</div>
+    <form class="form" action="/api/subscribe" method="post" novalidate>
+      <label class="sr" for="email" data-t="email">El. pašto adresas</label>
+      <input id="email" type="email" name="email" placeholder="Jūsų el. paštas" data-t-ph="ph" autocomplete="email" inputmode="email" required>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" data-t="cta">Įrašyti mane</button>
+    </form>
+    <p class="why" data-t="why">Pirmoji partija keliaus tiems, kurie sąraše. Parašysime vieną kartą, kai pradėsime. Jokio šlamšto.</p>
+    <p class="msg" role="status" aria-live="polite"></p>
 
-<script src="assets/js/i18n.js?v=37" defer></script>
-<script src="assets/js/menu.js?v=3" defer></script>
-<script src="assets/js/site.js?v=38" defer></script>
+    <div class="done">
+      <p class="done-title" tabindex="-1" data-t="done">Jūs sąraše.</p>
+      <p data-t="done2">Parašysime, kai bus paruošti pirmieji pakeliai. Žinote, kas irgi norėtų paragauti?</p>
+      <button class="share" type="button" data-t="share">Nusiųsti draugui</button>
+    </div>
+  </div>
+</section>
+
+<section class="pouch" aria-labelledby="pouch-title">
+  <div class="pouch-in">
+    <img src="/assets/img/pouch-640.webp" alt="Bites &amp; Gains aviečių pieno kokteilio pakelis" data-t-alt="alt2" width="640" height="640" loading="lazy" decoding="async">
+    <div>
+      <h2 id="pouch-title" data-t="p.title">Kas bus pakelyje</h2>
+      <ul class="facts">
+        <li><b>25 g</b><span data-t="p.1">baltymų. Pusė paros normos viename pakelyje.</span></li>
+        <li><b>&lt;1 g</b><span data-t="p.2">cukraus visame 80 g pakelyje.</span></li>
+        <li><b>20</b><span data-t="p.3">minkštų kubelių. Suvalgykite kelis dabar, likusius vėliau.</span></li>
+      </ul>
+      <a class="again" href="#join" data-t="cta2">Noriu pirmųjų pakelių</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot"><span data-t="foot">© 2026 Bites &amp; Gains, Lietuva</span></footer>
+
+<script>
+(function () {
+  "use strict";
+  var T = {
+    en: {
+      title: "Bites & Gains | Protein gummies", lang: "Language",
+      alt: "Woman eating a Bites & Gains gummy", alt2: "Bites & Gains Raspberry Milkshake pouch",
+      h1: "Small squares.<span>Big protein.</span>",
+      lead: "Raspberry milkshake protein gummies. <b>25 g protein</b> and under <b>1 g sugar</b> in every pouch. Not on sale yet.",
+      email: "Email address", ph: "Your email", cta: "Put me on the list",
+      why: "The first batch goes to the people on the list. One email when we launch. No spam.",
+      bad: "Check your email address.", err: "That didn't save. Try again.",
+      done: "You're on the list.", done2: "We'll email you when the first pouches are ready. Know someone who'd want to try them?",
+      share: "Send to a friend", copied: "Link copied",
+      sharetext: "Bites & Gains protein gummies. Get on the waitlist:",
+      "p.title": "What's in the pouch", "p.1": "protein. Half a day's reference intake in one pouch.",
+      "p.2": "sugar in the whole 80 g pouch.", "p.3": "soft squares. Eat a few now, keep the rest for later.",
+      cta2: "I want the first pouches", foot: "© 2026 Bites & Gains, Lithuania"
+    },
+    lt: {
+      title: "Bites & Gains | Baltyminiai guminukai", lang: "Kalba",
+      bad: "Patikrinkite el. pašto adresą.", err: "Nepavyko įrašyti. Bandykite dar kartą.",
+      copied: "Nuoroda nukopijuota",
+      sharetext: "Bites & Gains baltyminiai guminukai. Įsirašyk į laukiančiųjų sąrašą:"
+    }
+  };
+  var root = document.documentElement;
+  // the Lithuanian text is written in the page; keep a copy so switching back restores it
+  function grab(attr, kind) {
+    document.querySelectorAll("[" + attr + "]").forEach(function (el) {
+      var k = el.getAttribute(attr);
+      if (!(k in T.lt)) T.lt[k] = kind === "html" ? el.innerHTML : kind === "text" ? el.textContent : el.getAttribute(kind);
+    });
+  }
+  grab("data-t", "text"); grab("data-t-html", "html"); grab("data-t-ph", "placeholder"); grab("data-t-alt", "alt");
+  function t(k) { return (T[root.lang] && T[root.lang][k]) || T.lt[k]; }
+  function apply(l) {
+    root.lang = l; document.title = t("title");
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll("[data-t-html]").forEach(function (el) { el.innerHTML = t(el.dataset.tHtml); });
+    document.querySelectorAll("[data-t-ph]").forEach(function (el) { el.placeholder = t(el.dataset.tPh); });
+    document.querySelectorAll("[data-t-alt]").forEach(function (el) { el.alt = t(el.dataset.tAlt); });
+    document.querySelectorAll("[data-t-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.dataset.tAria)); });
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l ? "true" : "false"); });
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () { try { localStorage.setItem("bg-lang", b.dataset.l); } catch (e) {} apply(b.dataset.l); });
+  });
+  var q = (location.search.match(/[?&]lang=(lt|en)/) || [])[1], saved = null;
+  try { saved = localStorage.getItem("bg-lang"); } catch (e) {}
+  if ((q || saved) === "en") apply("en");
+
+  // sign-up: posts to /api/subscribe (Cloudflare Pages Function that saves to KV)
+  var form = document.querySelector(".form"), panel = document.querySelector(".panel"), msg = document.querySelector(".msg");
+  var input = document.getElementById("email"), btn = form.querySelector("button");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    msg.className = "msg"; msg.textContent = "";
+    if (!input.value.trim() || !input.checkValidity()) { msg.className = "msg err"; msg.textContent = t("bad"); input.focus(); return; }
+    var body = new FormData(form);
+    body.append("lang", root.lang); body.append("page", location.pathname);
+    btn.disabled = true;
+    fetch("/api/subscribe", { method: "POST", body: body, headers: { Accept: "application/json" } })
+      .then(function (r) {
+        if (r.ok) { panel.classList.add("is-done"); form.reset(); panel.querySelector(".done-title").focus({ preventScroll: true }); return; }
+        msg.className = "msg err"; msg.textContent = r.status === 400 ? t("bad") : t("err");
+      })
+      .catch(function () { msg.className = "msg err"; msg.textContent = t("err"); })
+      .then(function () { btn.disabled = false; });
+  });
+
+  // share: the phone's own share sheet, or copy the link
+  document.querySelector(".share").addEventListener("click", function () {
+    var url = location.origin + "/";
+    if (navigator.share) { navigator.share({ title: "Bites & Gains", text: t("sharetext"), url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { msg.className = "msg"; msg.textContent = t("copied"); });
+  });
+
+  // "I want the first pouches" goes back up and puts you in the email field
+  document.querySelector(".again").addEventListener("click", function (e) {
+    if (panel.classList.contains("is-done")) return;
+    e.preventDefault();
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { input.focus({ preventScroll: true }); }, 450);
+  });
+})();
+</script>
 </body>
 </html>

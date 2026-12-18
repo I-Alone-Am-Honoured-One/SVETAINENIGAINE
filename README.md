@@ -1,14 +1,13 @@
 # Bites & Gains website
 
-Static one-page site. No build step: open `index.html` or serve the folder.
+A one-page waitlist site. Its one job is getting people to join the waitlist (people mostly arrive from a QR code, so it is built phone first). No build step: everything is in `index.html` (styles and script inline).
 
-- `index.html` page, `assets/css/style.css` styles
-- `assets/js/hero.js` the scroll-driven pouch in the hero (three.js, `assets/js/pouch3d.js`)
-- `assets/js/site.js` product gallery and launch-list form
-- `tools/render.html` renders the 3D product images in `assets/img/`
+- Lithuanian is the default; the LT/EN switch remembers the choice, and `?lang=en` opens it in English.
+- Images: `assets/img/hero-720.webp` (photo), `pouch-640.webp` (pouch), `logo-cream.webp`, `icon-64.png`, `p-pouch.webp` (link preview image).
+- `_redirects` sends the old science and blog pages to the home page.
 
-Hosting: Cloudflare Pages, connected to this repo (no build command, output directory = repo root). Pushes to `main` deploy automatically.
+Hosting: Cloudflare Pages, connected to this repo (no build command, output directory = repo root). Pushes to `main` deploy automatically; other branches get a preview URL.
 
-Launch-list form: both forms post to `/api/subscribe`, a Cloudflare Pages Function in `functions/api/subscribe.js`. It saves each sign-up in a KV namespace that must be bound to the Pages project as `SIGNUPS` (Settings > Bindings). See the list in the Cloudflare dashboard under Storage & Databases > KV > the namespace: each key is `email:<address>`, with the language, page, country and time as its value.
+Sign-up form: posts to `/api/subscribe`, a Cloudflare Pages Function in `functions/api/subscribe.js`. It saves each sign-up in a KV namespace that must be bound to the Pages project as `SIGNUPS` (Settings > Bindings, for both Production and Preview). Each key is `email:<address>`, with the language, page, country and time as its value.
 
-Fonts: SIL Open Font License (`assets/fonts/OFL.txt`). three.js: MIT (`assets/js/three-LICENSE.txt`).
+Fonts: SIL Open Font License (`assets/fonts/OFL.txt`).
