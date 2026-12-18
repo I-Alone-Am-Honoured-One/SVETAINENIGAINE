@@ -3,309 +3,495 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bites &amp; Gains | Partija Nr. 1</title>
-<meta name="description" content="Aviečių pieno kokteilio skonio baltyminiai guminukai: 25 g baltymų ir mažiau nei 1 g cukraus 80 g pakelyje. Pirmoji partija keliaus tiems, kas sąraše.">
-<meta property="og:title" content="Bites &amp; Gains | Partija Nr. 1">
-<meta property="og:description" content="Maži kubeliai. Daug baltymų. Užimk vietą sąraše pirmajai partijai.">
-<meta property="og:image" content="/assets/img/pouch.webp">
-<meta name="theme-color" content="#8B1533">
+<title>Bites &amp; Gains – pirmoji partija sąrašui</title>
+<meta name="description" content="Minkšti baltyminiai guminukai aviečių pieno kokteilio skonio. 25 g baltymų ir mažiau nei 1 g cukraus 80 g pakelyje. Pirmoji partija – žmonėms iš sąrašo.">
+<meta property="og:title" content="Bites &amp; Gains">
+<meta property="og:description" content="Maži kubeliai. Daug baltymų. Pirmoji partija – žmonėms iš sąrašo.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#170206">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/assets/img/icon-64.png" type="image/png">
+<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/pouch-520.webp 520w, /assets/img/pouch-860.webp 860w" imagesizes="(min-width: 960px) 420px, 230px" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/BitesGainsDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/webp" href="/assets/img/poster-780.webp" imagesrcset="/assets/img/poster-780.webp 780w, /assets/img/poster-960.webp 960w" imagesizes="(min-width: 900px) 600px, 100vw" fetchpriority="high">
+<link rel="preload" href="/assets/fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* language before first paint: ?lang= wins, then the saved choice, then Lithuanian */
+(function () {
+  var l = "lt";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q === "en" || q === "lt") { l = q; localStorage.setItem("bg-lang", q); }
+    else if (localStorage.getItem("bg-lang") === "en") l = "en";
+  } catch (e) {}
+  document.documentElement.lang = l;
+})();
+</script>
 <style>
-/* THE DROP POSTER
-   The first screen is a street poster for the first production batch: the photo full-bleed,
-   "Partija Nr. 1" in the pack lettering as the one loud thing, and a small burgundy ticket
-   at the bottom where you claim a spot. Everything after that stays quiet. */
+/* Direction: the live pouch. A night drop on near-black burgundy.
+   The real pouch stands in a pool of stage light and turns slowly; a finger can spin it.
+   Everything else is quiet: one display line in pack lettering, Barlow for the rest, one pink pill. */
 @font-face { font-family: "BG Display"; src: url(/assets/fonts/BitesGainsDisplay-Regular.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Barlow"; src: url(/assets/fonts/Barlow-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Barlow"; src: url(/assets/fonts/Barlow-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
 :root {
-  --cream: #FDEEEE; --burgundy: #720019; --pink: #F874A5; --wall: #D82A56; --ink: #2B0710;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --night: #170206;        /* #720019 taken down to near-black */
+  --field: #22040b;
+  --cream: #FDEEEE;
+  --mute: #c9a7af;
+  --pink: #F874A5;
+  --pink-press: #e95c90;
+  --line: rgba(253, 238, 238, .16);
+  --display: "BG Display", "Barlow", system-ui, sans-serif;
+  --gut: 20px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  /* stage height: the pouch is sized from it */
+  /* phone: the stage takes what is left above the form, so the form stays on the first screen */
+  --sh: clamp(190px, calc(100vh - 350px), 420px);
+  --sh: clamp(190px, calc(100svh - 350px), 420px);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
-body { margin: 0; background: var(--cream); color: var(--ink); font: 400 16px/1.45 "Barlow", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-img { display: block; max-width: 100%; height: auto; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; background: var(--night); }
+body { margin: 0; min-height: 100vh; background: var(--night); color: var(--cream); font: 400 17px/1.45 "Barlow", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; }
+img { display: block; max-width: 100%; }
 h1, h2, p, dl, dd { margin: 0; }
 button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+[hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
-:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
-.poster :focus-visible, .foot :focus-visible { outline-color: var(--cream); }
+.hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 
-/* ---------- the poster ---------- */
-.poster {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: 100vh; min-height: 100svh;
-  display: flex; flex-direction: column;
-  background: var(--wall); color: var(--cream);
-}
-.shot { position: absolute; inset: 0; z-index: -2; }
-.shot img { width: 100%; height: 100%; object-fit: cover; object-position: 49% 18%; }
-/* a darker top so the logo, the language switch and the type hold on the wall */
-.poster::before {
-  content: ""; position: absolute; inset: 0 0 auto; height: 52%; z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(60, 0, 16, .5) 0%, rgba(60, 0, 16, .2) 45%, rgba(60, 0, 16, 0) 100%);
-}
-.bar { display: flex; justify-content: space-between; align-items: center; padding: max(12px, env(safe-area-inset-top)) 12px 0 16px; }
-.logo img { height: 22px; width: auto; }
-.lang { display: flex; }
-.lang button {
-  min-width: 44px; height: 44px; padding: 0 8px; border: 0; background: none; cursor: pointer;
-  font-weight: 600; font-size: 14px; letter-spacing: .02em; color: rgba(253, 238, 238, .78);
-}
-.lang button span { display: inline-block; padding: 4px 6px; border-radius: 6px; transition: background-color .15s var(--ease), color .15s var(--ease); }
-.lang button[aria-pressed="true"] { color: var(--cream); }
-.lang button[aria-pressed="true"] span { background: var(--cream); color: var(--burgundy); }
+/* ---------- top bar ---------- */
+.bar { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: env(safe-area-inset-top) var(--gut) 0; max-width: 1200px; margin: 0 auto; }
+.bar .logo { width: 104px; height: auto; }
+.lang { display: flex; gap: 2px; }
+.lang button { min-width: 44px; height: 40px; padding: 0 8px; border: 0; border-radius: 999px; background: none; color: var(--mute); font: 600 15px/1 "Barlow", sans-serif; }
+.lang button[aria-pressed="true"] { color: var(--cream); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--pink); }
+.lang button:hover { color: var(--cream); }
 
-/* the one loud thing */
-.drop {
-  margin: 8px 16px 0; display: grid; width: max-content; max-width: calc(100% - 32px);
-  font: 400 min(26vw, 150px)/.8 "BG Display", "Barlow", sans-serif;
-  letter-spacing: -.02em; text-transform: uppercase;
-}
-.drop .l { display: block; overflow: hidden; padding-top: .14em; margin-top: -.14em; }
-.drop .l2 { justify-self: end; }
-.drop .in { display: block; }
+/* ---------- first screen ---------- */
+.hero { max-width: 1200px; margin: 0 auto; padding: 0 var(--gut); }
 
-/* the ticket you claim a spot with */
-.ticket {
-  margin: auto 0 0; padding: 20px 16px max(20px, env(safe-area-inset-bottom));
-  display: grid; gap: 12px; width: auto;
-  background: var(--burgundy);
-}
-.lead { font-size: 16px; line-height: 1.35; }
-.lead b { font-weight: 600; }
-.form { display: grid; gap: 8px; }
-.form input[type="email"] {
-  width: 100%; height: 52px; padding: 0 16px; border: 0; border-radius: 12px;
-  background: var(--cream); color: var(--ink); font-size: 17px;
-}
-.form input::placeholder { color: #7a5a60; opacity: 1; }
-.form input:focus-visible { outline-offset: 2px; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 20px;
-  border: 0; border-radius: 12px; cursor: pointer; text-decoration: none;
-  font: 400 21px/1 "BG Display", "Barlow", sans-serif; letter-spacing: .01em; text-transform: uppercase;
-  transition: transform .12s var(--ease), background-color .15s var(--ease);
-}
-.btn:active { transform: scale(.98); }
-.form .btn { background: var(--pink); color: var(--burgundy); }
-.form .btn:hover { background: #FA8BB4; }
-.form .btn[disabled] { cursor: progress; background: #E8A3BE; }
-.note { font-size: 14px; line-height: 1.4; color: rgba(253, 238, 238, .8); }
-.msg { font-size: 15px; font-weight: 600; }
-.msg:empty { display: none; }
-.msg.err { color: #FFC9DB; }
-.done { display: none; gap: 8px; }
-.is-done .lead, .is-done .form, .is-done .note { display: none; }
-.is-done .done { display: grid; }
-.done-title { font: 400 40px/.9 "BG Display", "Barlow", sans-serif; text-transform: uppercase; color: var(--pink); }
-.done-title:focus { outline: none; }
-.share { margin-top: 4px; justify-self: start; background: var(--cream); color: var(--burgundy); }
+/* the stage: one pool of light, the pouch standing in it */
+.stage { position: relative; height: var(--sh); margin: 0 calc(-1 * var(--gut)); }
+.stage::before { content: ""; position: absolute; left: 50%; top: 46%; width: max(130%, calc(var(--sh) * 2)); height: 150%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(126, 16, 44, .62), rgba(126, 16, 44, .22) 55%, rgba(126, 16, 44, 0)); pointer-events: none; }
+.floor { position: absolute; left: 50%; top: calc(var(--sh) * .94); width: calc(var(--sh) * .78); height: 22px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .7), rgba(0, 0, 0, .25) 60%, rgba(0, 0, 0, 0)); pointer-events: none; }
+.pouch-img, .pouch-3d { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.pouch-img { height: calc(var(--sh) * .88); width: auto; aspect-ratio: 1420 / 2050; transition: opacity .45s var(--ease); }
+.pouch-3d { width: 100%; height: 100%; opacity: 0; transition: opacity .45s var(--ease); touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.pouch-3d:active { cursor: grabbing; }
+.stage.live .pouch-3d { opacity: 1; }
+.stage.live .pouch-img { opacity: 0; }
+.hint { position: absolute; left: 0; right: 0; bottom: -2px; text-align: center; font-size: 13px; color: var(--mute); opacity: 0; transition: opacity .6s var(--ease); pointer-events: none; }
+.stage.live.hinting .hint { opacity: 1; }
 
-/* ---------- the pouch ---------- */
-.pack { padding: 56px 20px 64px; }
-.pack-in { max-width: 1040px; margin: 0 auto; display: grid; gap: 32px; }
-.pack-img { width: min(68vw, 340px); margin: 0 auto; }
-.pack h2 {
-  font: 400 clamp(36px, 10.5vw, 60px)/.88 "BG Display", "Barlow", sans-serif;
-  letter-spacing: -.01em; text-transform: uppercase; color: var(--burgundy);
-}
-.flavour { margin-top: 12px; font-size: 17px; color: #5c3a40; }
-.facts { margin-top: 24px; }
-.facts div { display: grid; grid-template-columns: 4.2rem 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-top: 2px solid rgba(114, 0, 25, .14); }
-.facts dt { font: 400 30px/1 "BG Display", "Barlow", sans-serif; color: var(--burgundy); white-space: nowrap; }
-.facts dd { font-size: 16px; }
-.small { margin-top: 8px; padding-top: 14px; border-top: 2px solid rgba(114, 0, 25, .14); font-size: 14px; color: #5c3a40; }
-.again { margin-top: 28px; background: var(--burgundy); color: var(--cream); }
-.again:hover { background: #8a0a27; }
+.copy { position: relative; z-index: 1; padding: 14px 0 0; }
+h1 { font: 400 clamp(40px, 12.4vw, 78px)/.98 var(--display); letter-spacing: -.01em; max-width: 9.5em; text-wrap: balance; }
+.lead { margin-top: 12px; max-width: 38ch; color: var(--mute); font-size: 17px; line-height: 1.4; }
 
-.foot {
-  display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center;
-  padding: 24px 20px max(28px, env(safe-area-inset-bottom)); background: var(--burgundy); color: rgba(253, 238, 238, .82); font-size: 14px;
-}
-.foot img { height: 20px; width: auto; }
+/* form: one pill holding the field and the button */
+.join { margin-top: 20px; max-width: 460px; }
+.join label { display: block; margin: 0 0 6px 2px; font-weight: 600; font-size: 14px; color: var(--cream); }
+.row { display: flex; align-items: center; gap: 4px; height: 56px; padding: 4px; border-radius: 999px; background: var(--field); box-shadow: inset 0 0 0 1px rgba(253, 238, 238, .26); }
+.row:focus-within { box-shadow: inset 0 0 0 2px var(--pink); }
+.row input { flex: 1; min-width: 0; height: 100%; padding: 0 8px 0 18px; border: 0; border-radius: 999px; background: none; font-size: 17px; color: var(--cream); }
+.row input::placeholder { color: #a98690; opacity: 1; }
+.row input:focus { outline: none; }
+.row input[aria-invalid="true"] { color: #ffd2df; }
+.btn { flex: none; height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--pink); color: var(--night); font-weight: 600; font-size: 17px; line-height: 1; white-space: nowrap; transition: background-color .15s; }
+.btn:hover { background: #ff86b3; }
+.btn:active { background: var(--pink-press); }
+.btn:focus-visible { outline-color: var(--cream); }
+.btn[disabled] { opacity: .65; cursor: progress; }
+.msg { min-height: 0; margin-top: 8px; font-size: 15px; color: var(--cream); }
+.msg:empty { margin: 0; }
+.note { margin-top: 10px; font-size: 14px; color: var(--mute); }
 
-/* one load moment: the poster type is pasted up, line by line */
-@media (prefers-reduced-motion: no-preference) {
-  .drop .in { animation: paste .62s var(--ease) both; }
-  .drop .l2 .in { animation-delay: .09s; }
-  @keyframes paste { from { transform: translateY(102%); } to { transform: none; } }
-}
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+.done { display: none; }
+.join.is-done form, .join.is-done .note { display: none; }
+.join.is-done .done { display: block; }
+.done h2 { font: 600 24px/1.2 "Barlow", sans-serif; }
+.done h2:focus { outline: none; }
+.done p { margin-top: 4px; color: var(--mute); }
+.ghost { display: inline-flex; align-items: center; justify-content: center; height: 48px; margin-top: 16px; padding: 0 22px; border: 0; border-radius: 999px; background: none; box-shadow: inset 0 0 0 1.5px var(--cream); color: var(--cream); font-weight: 600; font-size: 16px; text-decoration: none; }
+.ghost:hover { background: rgba(253, 238, 238, .08); }
 
-/* ---------- desktop: the wall keeps going, the photo stands on the right ---------- */
-@media (min-width: 900px) {
-  .poster { height: 100vh; height: 100svh; min-height: 680px; }
-  .shot { inset: 0 auto 0 46vw; width: calc(max(100svh, 680px) * .667); }
-  .shot img { object-position: 50% 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 82%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 82%, transparent 100%); }
-  .poster::before { height: 40%; background: linear-gradient(180deg, rgba(60, 0, 16, .35), rgba(60, 0, 16, 0)); }
-  .bar { padding: 28px 48px 0 56px; }
-  .logo img { height: 28px; }
-  .drop { margin: clamp(24px, 6vh, 72px) 56px 0; font-size: clamp(120px, 15vw, 240px); }
-  .ticket { margin: auto 0 48px 56px; padding: 20px; max-width: 460px; border-radius: 20px; }
-  .lead { font-size: 18px; }
-  .form { grid-template-columns: 1fr auto; }
-  .pack { padding: 112px 56px 104px; }
-  .pack-in { grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-  .pack-img { width: min(100%, 420px); }
-  .foot { padding: 28px 56px; }
+/* ---------- below the fold: facts, quiet ---------- */
+.facts { max-width: 1200px; margin: 0 auto; padding: 72px var(--gut) 0; }
+.facts-in { max-width: 560px; }
+.facts h2 { font: 600 20px/1.2 "Barlow", sans-serif; }
+.facts dl { margin-top: 16px; border-top: 1px solid var(--line); }
+.facts .f { display: grid; grid-template-columns: 5.4rem 1fr; gap: 12px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.facts dt { font: 600 24px/1.1 "Barlow", sans-serif; }
+.facts dd { color: var(--mute); font-size: 16px; line-height: 1.4; }
+.facts .ghost { margin-top: 28px; }
+
+footer { max-width: 1200px; margin: 0 auto; padding: 56px var(--gut) calc(32px + env(safe-area-inset-bottom)); font-size: 14px; color: var(--mute); }
+
+/* ---------- small phones ---------- */
+@media (max-width: 359px) {
+  :root { --gut: 16px; }
+  .btn { padding: 0 16px; font-size: 16px; }
+  .row input { padding-left: 14px; font-size: 16px; }
+}
+
+/* ---------- desktop: pouch left, words right ---------- */
+@media (min-width: 960px) {
+  :root { --gut: 40px; --sh: min(74vh, 700px); }
+  .bar { height: 72px; }
+  .bar .logo { width: 128px; }
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 24px; min-height: calc(100vh - 72px); padding-bottom: 40px; }
+  .stage { margin: 0; }
+  .copy { padding: 0; }
+  h1 { font-size: clamp(52px, 5.4vw, 68px); }
+  .lead { font-size: 19px; margin-top: 18px; }
+  .join { margin-top: 32px; }
+  .hint { bottom: 0; }
+  .facts { padding-top: 40px; }
+  .facts-in { margin-left: calc(.55 * (100% - 24px) + 24px); }
+}
+@media (min-width: 960px) and (max-height: 640px) { :root { --sh: 78vh; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pouch-img, .pouch-3d, .hint { transition: none; }
 }
 </style>
 </head>
 <body>
+
+<header class="bar">
+  <img class="logo" src="/assets/img/logo-cream.webp" width="300" height="74" alt="Bites &amp; Gains">
+  <div class="lang" role="group" aria-label="Kalba / Language">
+    <button type="button" data-lang="lt" lang="lt" aria-pressed="true">LT</button>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
 <main>
-<section class="poster" id="join" aria-labelledby="drop">
-  <div class="shot">
-    <img src="/assets/img/poster-780.webp" srcset="/assets/img/poster-780.webp 780w, /assets/img/poster-960.webp 960w" sizes="(min-width: 900px) 600px, 100vw" width="780" height="1170" alt="Mergina laiko rožinį baltyminį guminuką prie lūpų" data-t-alt="alt" fetchpriority="high">
-  </div>
-  <header class="bar">
-    <span class="logo"><img src="/assets/img/logo-cream.webp" alt="Bites &amp; Gains" width="356" height="88"></span>
-    <div class="lang" role="group" aria-label="Kalba" data-t-aria="lang">
-      <button type="button" data-l="lt" lang="lt" aria-pressed="true"><span>LT</span></button>
-      <button type="button" data-l="en" lang="en" aria-pressed="false"><span>EN</span></button>
+  <section class="hero" aria-labelledby="title">
+    <div class="stage" id="stage">
+      <div class="floor"></div>
+      <img class="pouch-img" src="/assets/img/pouch-520.webp" srcset="/assets/img/pouch-520.webp 520w, /assets/img/pouch-860.webp 860w" sizes="(min-width: 960px) 420px, 230px" width="520" height="751" fetchpriority="high" decoding="async"
+           alt="Bites &amp; Gains pakelis: baltyminiai guminukai aviečių pieno kokteilio skonio, 25,0 g baltymų 80 g pakelyje" data-i18n-alt="pouchAlt">
+      <p class="hint" aria-hidden="true" data-i18n="hint">Patempk pirštu ir pasuk pakelį</p>
     </div>
-  </header>
 
-  <h1 class="drop" id="drop">
-    <span class="sr" data-t="h1sr">Bites &amp; Gains baltyminiai guminukai:</span>
-    <span class="l l1"><span class="in" data-t="l1">Partija</span></span>
-    <span class="l l2"><span class="in" data-t="l2">Nr. 1</span></span>
-  </h1>
+    <div class="copy">
+      <h1 id="title" data-i18n="h1">Pirmoji partija&nbsp;– sąrašui.</h1>
+      <p class="lead" data-i18n="lead">Minkšti baltyminiai guminukai aviečių pieno kokteilio skonio. 25 g baltymų pakelyje.</p>
 
-  <div class="ticket">
-    <p class="lead"><span data-t="lead1">Baltyminiai guminukai, 25 g baltymų pakelyje.</span> <b data-t="lead2">Pirmoji partija keliaus tiems, kas sąraše.</b></p>
-    <form class="form" action="/api/subscribe" method="post" novalidate>
-      <label class="sr" for="email" data-t="email">El. pašto adresas</label>
-      <input id="email" type="email" name="email" placeholder="Tavo el. paštas" data-t-ph="ph" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>
-      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" type="submit" data-t="cta">Užimti vietą</button>
-    </form>
-    <p class="note" data-t="note">Vienas laiškas, kai pradėsim. Jokio šlamšto.</p>
-    <div class="done">
-      <p class="done-title" tabindex="-1" data-t="done">Tu sąraše</p>
-      <p data-t="done2">Parašysim, kai pirmoji partija bus paruošta. Žinai, kas irgi norėtų?</p>
-      <button class="btn share" type="button" data-t="share">Nusiųsti draugui</button>
+      <div class="join" id="join">
+        <form id="form" novalidate>
+          <label for="email" data-i18n="label">Tavo el. paštas</label>
+          <div class="row">
+            <input type="email" id="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="vardas@pastas.lt" data-i18n-ph="ph" aria-describedby="msg note">
+            <button class="btn" type="submit" id="submit" data-i18n="btn">Užsirašyti</button>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+        </form>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        <p class="note" id="note" data-i18n="note">Vienas laiškas, kai startuosime. Daugiau nieko.</p>
+        <div class="done">
+          <h2 id="done-title" tabindex="-1" data-i18n="doneH">Tu sąraše.</h2>
+          <p data-i18n="doneP">Parašysime vieną kartą, kai pirmoji partija bus paruošta.</p>
+          <button type="button" class="ghost" id="share" data-i18n="share">Nusiųsti draugui</button>
+        </div>
+      </div>
     </div>
-    <p class="msg" role="status" aria-live="polite"></p>
-  </div>
-</section>
+  </section>
 
-<section class="pack" aria-labelledby="pack-title">
-  <div class="pack-in">
-    <img class="pack-img" src="/assets/img/pouch.webp" width="480" height="612" loading="lazy" decoding="async" alt="Bites &amp; Gains aviečių pieno kokteilio skonio pakelis, 80 g" data-t-alt="alt2">
-    <div>
-      <h2 id="pack-title" data-t="h2">Maži kubeliai. Daug baltymų.</h2>
-      <p class="flavour" data-t="flavour">Aviečių pieno kokteilio skonio baltyminiai guminukai.</p>
-      <dl class="facts">
-        <div><dt>25 g</dt><dd data-t="f1">baltymų pakelyje. Tai pusė ES paros normos (50 g).</dd></div>
-        <div><dt>&lt;1 g</dt><dd data-t="f2">cukraus visame 80 g pakelyje. Mažai angliavandenių.</dd></div>
-        <div><dt>~20</dt><dd data-t="f3">minkštų kubelių po maždaug 4 g. Pakelis užsisega.</dd></div>
+  <section class="facts" aria-labelledby="facts-title">
+    <div class="facts-in">
+      <h2 id="facts-title" data-i18n="factsH">Kas pakelyje</h2>
+      <dl>
+        <div class="f"><dt>25 g</dt><dd data-i18n="f1">baltymų viename pakelyje. Tai pusė ES orientacinės dienos normos (50 g).</dd></div>
+        <div class="f"><dt>&lt;1 g</dt><dd data-i18n="f2">cukraus visame pakelyje. Mažai angliavandenių.</dd></div>
+        <div class="f"><dt>~20</dt><dd data-i18n="f3">minkštų kubelių, po maždaug 4 g. Užsegamas 80 g pakelis.</dd></div>
+        <div class="f"><dt data-i18n="f4k">Išrūgų</dt><dd data-i18n="f4">baltymai. Sudėtyje yra pieno.</dd></div>
+        <div class="f"><dt data-i18n="f5k">Vėliau</dt><dd data-i18n="f5">mango ir mėlynių skoniai.</dd></div>
       </dl>
-      <p class="small" data-t="small">Išrūgų baltymai, sudėtyje yra pieno. Mango ir mėlynių skoniai bus vėliau.</p>
-      <a class="btn again" href="#join" data-t="cta2">Užimti vietą</a>
+      <a class="ghost" href="#email" id="again" data-i18n="again">Užsirašyti į sąrašą</a>
     </div>
-  </div>
-</section>
+  </section>
 </main>
 
-<footer class="foot">
-  <img src="/assets/img/logo-cream.webp" alt="Bites &amp; Gains" width="356" height="88" loading="lazy">
-  <span data-t="foot">© 2026 Bites &amp; Gains. Iš Lietuvos.</span>
+<footer>
+  <p data-i18n="foot">Bites &amp; Gains. Iš Lietuvos.</p>
 </footer>
 
 <script>
 (function () {
   "use strict";
   var T = {
-    en: {
-      title: "Bites & Gains | Batch No. 1", lang: "Language",
-      alt: "Woman holding a pink protein gummy to her lips", alt2: "Bites & Gains Raspberry Milkshake pouch, 80 g",
-      h1sr: "Bites & Gains protein gummies:", l1: "Batch", l2: "No. 1",
-      lead1: "Protein gummies, 25 g protein per pouch.", lead2: "The first batch goes to the people on the list.",
-      email: "Email address", ph: "Your email", cta: "Save my spot", sending: "Saving",
-      note: "One email when we launch. No spam.",
-      bad: "Check your email address.", err: "That didn't save. Try again.",
-      done: "You're on the list", done2: "We'll email you when the first batch is ready. Know someone who'd want some?",
-      share: "Send to a friend", copied: "Link copied",
-      sharetext: "Bites & Gains protein gummies. Get on the list for the first batch:",
-      h2: "Small squares. Big protein.", flavour: "Raspberry milkshake protein gummies.",
-      f1: "protein per pouch. Half the EU daily reference intake (50 g).",
-      f2: "sugar in the whole 80 g pouch. Low carb.",
-      f3: "soft squares, about 4 g each. Resealable pouch.",
-      small: "Made with whey protein, contains milk. Mango and blueberry come later.",
-      cta2: "Save my spot", foot: "© 2026 Bites & Gains. From Lithuania."
-    },
     lt: {
-      title: "Bites & Gains | Partija Nr. 1", lang: "Kalba", sending: "Siunčiama",
-      bad: "Patikrink el. pašto adresą.", err: "Nepavyko išsaugoti. Bandyk dar kartą.",
-      copied: "Nuoroda nukopijuota",
-      sharetext: "Bites & Gains baltyminiai guminukai. Užsirašyk į sąrašą pirmajai partijai:"
+      title: "Bites & Gains – pirmoji partija sąrašui",
+      desc: "Minkšti baltyminiai guminukai aviečių pieno kokteilio skonio. 25 g baltymų ir mažiau nei 1 g cukraus 80 g pakelyje. Pirmoji partija – žmonėms iš sąrašo.",
+      pouchAlt: "Bites & Gains pakelis: baltyminiai guminukai aviečių pieno kokteilio skonio, 25,0 g baltymų 80 g pakelyje",
+      hint: "Patempk pirštu ir pasuk pakelį",
+      h1: "Pirmoji partija\u00a0– sąrašui.",
+      lead: "Minkšti baltyminiai guminukai aviečių pieno kokteilio skonio. 25 g baltymų pakelyje.",
+      label: "Tavo el. paštas",
+      ph: "vardas@pastas.lt",
+      btn: "Užsirašyti",
+      note: "Vienas laiškas, kai startuosime. Daugiau nieko.",
+      sending: "Siunčiama…",
+      bad: "Patikrink el. pašto adresą.",
+      fail: "Neišsisaugojo. Pabandyk dar kartą.",
+      doneH: "Tu sąraše.",
+      doneP: "Parašysime vieną kartą, kai pirmoji partija bus paruošta.",
+      share: "Nusiųsti draugui",
+      shareText: "Bites & Gains baltyminiai guminukai. Pirmoji partija – žmonėms iš sąrašo.",
+      copied: "Nuoroda nukopijuota.",
+      factsH: "Kas pakelyje",
+      f1: "baltymų viename pakelyje. Tai pusė ES orientacinės dienos normos (50 g).",
+      f2: "cukraus visame pakelyje. Mažai angliavandenių.",
+      f3: "minkštų kubelių, po maždaug 4 g. Užsegamas 80 g pakelis.",
+      f4k: "Išrūgų", f4: "baltymai. Sudėtyje yra pieno.",
+      f5k: "Vėliau", f5: "mango ir mėlynių skoniai.",
+      again: "Užsirašyti į sąrašą",
+      foot: "Bites & Gains. Iš Lietuvos."
+    },
+    en: {
+      title: "Bites & Gains – first batch goes to the list",
+      desc: "Soft protein gummies in raspberry milkshake flavour. 25 g of protein and under 1 g of sugar in an 80 g pouch. The first batch goes to people on the list.",
+      pouchAlt: "Bites & Gains pouch: raspberry milkshake protein gummies, 25.0 g of protein per 80 g pouch",
+      hint: "Drag the pouch to turn it",
+      h1: "First batch goes to the list.",
+      lead: "Soft protein gummies in raspberry milkshake flavour. 25 g of protein in one pouch.",
+      label: "Your email",
+      ph: "name@email.com",
+      btn: "Join the list",
+      note: "One email when we launch. Nothing else.",
+      sending: "Sending…",
+      bad: "Check your email address.",
+      fail: "That didn't save. Try again.",
+      doneH: "You're on the list.",
+      doneP: "We'll email you once, when the first batch is ready.",
+      share: "Send to a friend",
+      shareText: "Bites & Gains protein gummies. The first batch goes to people on the list.",
+      copied: "Link copied.",
+      factsH: "What's in the pouch",
+      f1: "protein in one pouch. Half the EU daily reference intake of 50 g.",
+      f2: "sugar in the whole pouch. Low carb.",
+      f3: "soft squares, about 4 g each, in an 80 g resealable pouch.",
+      f4k: "Whey", f4: "protein. Contains milk.",
+      f5k: "Later", f5: "mango and blueberry flavours.",
+      again: "Join the list",
+      foot: "Bites & Gains. From Lithuania."
     }
   };
   var root = document.documentElement;
-  // Lithuanian is written in the page; keep a copy so switching back restores it
-  function grab(attr, kind) {
-    document.querySelectorAll("[" + attr + "]").forEach(function (el) {
-      var k = el.getAttribute(attr);
-      if (!(k in T.lt)) T.lt[k] = kind === "text" ? el.textContent : el.getAttribute(kind);
-    });
-  }
-  grab("data-t", "text"); grab("data-t-ph", "placeholder"); grab("data-t-alt", "alt"); grab("data-t-aria", "aria-label");
-  function t(k) { return (T[root.lang] && T[root.lang][k]) || T.lt[k]; }
+  var lang = root.lang === "en" ? "en" : "lt";
+  var $ = function (s) { return document.querySelector(s); };
+  var msg = $("#msg"), form = $("#form"), email = $("#email"), btn = $("#submit"), join = $("#join");
+  var lastMsg = null; // key of the message on screen, so it follows a language switch
+
   function apply(l) {
-    root.lang = l; document.title = t("title");
-    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.dataset.t); });
-    document.querySelectorAll("[data-t-ph]").forEach(function (el) { el.placeholder = t(el.dataset.tPh); });
-    document.querySelectorAll("[data-t-alt]").forEach(function (el) { el.alt = t(el.dataset.tAlt); });
-    document.querySelectorAll("[data-t-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.dataset.tAria)); });
-    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l ? "true" : "false"); });
+    lang = l; root.lang = l;
+    var t = T[l];
+    document.title = t.title;
+    $('meta[name="description"]').setAttribute("content", t.desc);
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t[el.getAttribute("data-i18n")]; });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) { el.alt = t[el.getAttribute("data-i18n-alt")]; });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.placeholder = t[el.getAttribute("data-i18n-ph")]; });
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l)); });
+    if (btn.disabled) btn.textContent = t.sending;
+    if (lastMsg) msg.textContent = t[lastMsg];
   }
   document.querySelectorAll(".lang button").forEach(function (b) {
-    b.addEventListener("click", function () { try { localStorage.setItem("bg-lang", b.dataset.l); } catch (e) {} apply(b.dataset.l); });
+    b.addEventListener("click", function () {
+      var l = b.getAttribute("data-lang");
+      try { localStorage.setItem("bg-lang", l); } catch (e) {}
+      try {
+        var u = new URL(location.href);
+        if (u.searchParams.has("lang")) { u.searchParams.set("lang", l); history.replaceState(null, "", u); }
+      } catch (e) {}
+      apply(l);
+    });
   });
-  var q = (location.search.match(/[?&]lang=(lt|en)\b/) || [])[1], saved = null;
-  try { saved = localStorage.getItem("bg-lang"); } catch (e) {}
-  if ((q || saved) === "en") apply("en");
+  apply(lang);
 
-  // sign-up: posts to /api/subscribe (Cloudflare Pages Function that saves to KV)
-  var form = document.querySelector(".form"), ticket = document.querySelector(".ticket"), msg = document.querySelector(".msg");
-  var input = document.getElementById("email"), btn = form.querySelector("button");
-  function say(text, isErr) { msg.className = isErr ? "msg err" : "msg"; msg.textContent = text || ""; }
+  function say(key) { lastMsg = key; msg.textContent = key ? T[lang][key] : ""; }
+
+  /* ---------- sign-up ---------- */
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    say("");
-    if (!input.value.trim() || !input.checkValidity()) { say(t("bad"), true); input.focus(); return; }
-    var body = new FormData(form);
-    body.append("lang", root.lang); body.append("page", location.pathname);
-    btn.disabled = true; btn.textContent = t("sending");
-    fetch("/api/subscribe", { method: "POST", body: body, headers: { Accept: "application/json" } })
+    email.value = email.value.trim();
+    if (!email.checkValidity()) { email.setAttribute("aria-invalid", "true"); say("bad"); email.focus(); return; }
+    email.removeAttribute("aria-invalid");
+    var fd = new FormData();
+    fd.append("email", email.value);
+    fd.append("website", form.elements.website.value);
+    fd.append("lang", lang);
+    fd.append("page", location.pathname);
+    btn.disabled = true; btn.textContent = T[lang].sending; say(null);
+    fetch("/api/subscribe", { method: "POST", body: fd, headers: { Accept: "application/json" } })
       .then(function (r) {
-        if (r.ok) { ticket.classList.add("is-done"); form.reset(); ticket.querySelector(".done-title").focus({ preventScroll: true }); return; }
-        say(r.status === 400 ? t("bad") : t("err"), true);
+        if (r.ok) {
+          join.classList.add("is-done");
+          $("#again").hidden = true;
+          say(null);
+          $("#done-title").focus();
+        } else if (r.status === 400) {
+          email.setAttribute("aria-invalid", "true"); say("bad"); email.focus();
+        } else say("fail");
       })
-      .catch(function () { say(t("err"), true); })
-      .then(function () { btn.disabled = false; btn.textContent = t("cta"); });
+      .catch(function () { say("fail"); })
+      .then(function () { btn.disabled = false; btn.textContent = T[lang].btn; });
   });
+  email.addEventListener("input", function () { if (email.hasAttribute("aria-invalid")) { email.removeAttribute("aria-invalid"); say(null); } });
 
-  // share: the phone's own share sheet, or copy the link
-  document.querySelector(".share").addEventListener("click", function () {
+  $("#share").addEventListener("click", function () {
     var url = location.origin + "/";
-    if (navigator.share) { navigator.share({ title: "Bites & Gains", text: t("sharetext"), url: url }).catch(function () {}); return; }
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say(t("copied")); }, function () { say(url); });
-    else say(url);
+    if (navigator.share) {
+      navigator.share({ title: "Bites & Gains", text: T[lang].shareText, url: url }).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { say("copied"); }, function () {});
+    }
   });
 
-  // the second "save my spot" goes back up to the ticket and puts you in the email field
-  document.querySelector(".again").addEventListener("click", function (e) {
+  $("#again").addEventListener("click", function (e) {
     e.preventDefault();
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    if (!ticket.classList.contains("is-done")) setTimeout(function () { input.focus({ preventScroll: true }); }, reduce ? 0 : 450);
+    email.focus({ preventScroll: true });
+    email.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
+})();
+
+/* ---------- the live pouch: three.js loads only after the page is up ---------- */
+(function () {
+  "use strict";
+  var stage = document.getElementById("stage");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduce.matches) return;                                   // keep the still pouch, no turning
+  var conn = navigator.connection;
+  if (conn && conn.saveData) return;                            // data saver: the still pouch is enough
+  try {
+    var probe = document.createElement("canvas");
+    if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) return;
+  } catch (e) { return; }
+
+  function load(src) {
+    return new Promise(function (ok, no) {
+      var s = document.createElement("script");
+      s.src = src; s.onload = ok; s.onerror = no;
+      document.head.appendChild(s);
+    });
+  }
+  function later(fn) { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(fn, { timeout: 1500 }); }
+  function start() {
+    load("/assets/js/three.min.js").then(function () { return load("/assets/js/pouch3d.js"); }).then(init).catch(function () {});
+  }
+  if (document.readyState === "complete") later(start);
+  else addEventListener("load", function () { later(start); });
+
+  function init() {
+    var canvas = document.createElement("canvas"), world;
+    canvas.className = "pouch-3d";
+    canvas.setAttribute("aria-hidden", "true");
+    try { world = window.BGPouch.createWorld(canvas, { base: "/assets/img/" }); }
+    catch (e) { return; }                                       // no WebGL after all: the still pouch stays
+    stage.appendChild(canvas);
+    var THREE = world.THREE, cam = world.camera, pouch = world.makePouch();
+
+    // night stage: two back lights so the edges catch light as it turns
+    var rimL = new THREE.DirectionalLight(0xffffff, 0.9); rimL.position.set(-6, 2.5, -3); world.scene.add(rimL);
+    var rimR = new THREE.DirectionalLight(0xff9ec0, 0.8); rimR.position.set(6, 1, -2.5); world.scene.add(rimR);
+
+    var FILL = 0.88; // the pouch takes 88% of the stage height, same as the still image
+    function fit() {
+      var w = stage.clientWidth, h = stage.clientHeight;
+      if (!w || !h) return;
+      world.size(w, h);
+      var t = Math.tan(cam.fov * Math.PI / 360);
+      cam.position.set(0, 0, world.POUCH_H / (FILL * 2 * t));
+      cam.lookAt(0, 0, 0);
+      if (ready && !running) world.render();
+    }
+
+    var TAU = Math.PI * 2, ang = 0, vel = 0, ready = false;
+    var intro = 0, INTRO = 1900, swayT = 0, dragging = false, lastX = 0, lastT = 0, touched = false;
+    var visible = true, running = false, prev = 0, dead = false;
+
+    function sway(t) { return 0.42 * Math.sin(t / 9000 * TAU); }
+
+    function step(now) {
+      if (dead) return;
+      if (reduce.matches) { stop(); return; }
+      var dt = Math.min(50, now - (prev || now)); prev = now;
+      if (intro < INTRO) {
+        // the one load moment: a single full turn that slows into place
+        intro += dt;
+        var k = Math.min(1, intro / INTRO);
+        ang = TAU * (1 - Math.pow(1 - k, 3));
+        if (k >= 1) {
+          ang = 0;
+          if (!touched) { stage.classList.add("hinting"); setTimeout(function () { stage.classList.remove("hinting"); }, 7000); }
+        }
+      } else if (!dragging) {
+        swayT += dt;
+        // spring back toward the front (nearest full turn) plus a slow sway
+        var home = Math.round(ang / TAU) * TAU + sway(swayT);
+        vel += (home - ang) * 0.000012 * dt;
+        vel *= Math.exp(-dt / 320);
+        ang += vel * dt;
+      }
+      pouch.rotation.y = ang;
+      world.render();
+      if (visible && !document.hidden) requestAnimationFrame(step); else running = false;
+    }
+    function run() { if (ready && !running && visible && !document.hidden && !dead) { running = true; prev = 0; requestAnimationFrame(step); } }
+    function stop() {
+      dead = true;
+      stage.classList.remove("live", "hinting");
+      setTimeout(function () { canvas.remove(); }, 500);
+    }
+
+    // drag to spin (horizontal only; vertical swipes still scroll the page)
+    canvas.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      if (intro < INTRO) intro = INTRO;                         // a touch during the first turn takes over
+      dragging = true; vel = 0; lastX = e.clientX; lastT = e.timeStamp;
+      try { canvas.setPointerCapture(e.pointerId); } catch (x) {}
+      if (!touched) { touched = true; stage.classList.remove("hinting"); }
+    });
+    canvas.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - lastX, dt = Math.max(1, e.timeStamp - lastT);
+      var d = dx * 0.0115;
+      ang += d;
+      vel = vel * 0.6 + (d / dt) * 0.4;
+      lastX = e.clientX; lastT = e.timeStamp;
+    });
+    function release() { if (!dragging) return; dragging = false; vel = Math.max(-0.02, Math.min(0.02, vel)); }
+    canvas.addEventListener("pointerup", release);
+    canvas.addEventListener("pointercancel", release);
+    canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); stop(); });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; run(); }).observe(stage);
+    }
+    document.addEventListener("visibilitychange", run);
+    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(stage);
+    else addEventListener("resize", fit);
+    fit();
+
+    world.ready(function () {
+      pouch.rotation.y = 0;
+      world.render();
+      // swap: the still pouch and the live one are the same size and angle, so it reads as the same object
+      requestAnimationFrame(function () {
+        stage.classList.add("live");
+        setTimeout(function () { ready = true; run(); }, 450);
+      });
+    });
+  }
 })();
 </script>
 </body>
