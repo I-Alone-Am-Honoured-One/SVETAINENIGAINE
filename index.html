@@ -119,7 +119,7 @@ h2 { font: 400 clamp(30px, 8vw, 52px)/1 "BG Display", sans-serif; color: var(--b
 .end .btn { background: var(--cream); color: var(--burgundy); }
 .end .btn:hover { background: #fff; }
 
-footer { padding: 40px 0 120px; text-align: center; font-size: 13px; color: var(--muted); display: grid; gap: 6px; justify-items: center; }
+footer.wrap { padding-top: 40px; padding-bottom: 120px; text-align: center; font-size: 13px; color: var(--muted); display: grid; gap: 6px; justify-items: center; }
 footer img { width: 104px; opacity: .9; }
 
 /* sticky join (phones) */
@@ -161,7 +161,7 @@ footer img { width: 104px; opacity: .9; }
   .facts { gap: 20px; } .tile { border-radius: 32px; } .card .ph { border-radius: 32px; aspect-ratio: 5 / 4; }
   .end { margin-top: 112px; padding: 64px 32px; border-radius: 40px; }
   .sticky { display: none; }
-  footer { padding-bottom: 56px; }
+  footer.wrap { padding-bottom: 56px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
