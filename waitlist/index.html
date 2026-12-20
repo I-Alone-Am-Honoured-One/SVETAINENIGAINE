@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bites &amp; Gains · Join the waitlist</title>
-<meta name="description" content="Raspberry milkshake protein gummies. 25 g protein and under 1 g sugar per 80 g pouch. Join the waitlist.">
-<meta name="theme-color" content="#FAD8D5">
+<meta name="description" content="Raspberry milkshake protein gummies. 25.0g protein and under 1g sugar per 80g pouch. Join the waitlist.">
+<meta name="theme-color" content="#FBDDD9">
 <meta property="og:title" content="Bites &amp; Gains · Small squares. Big protein.">
 <meta property="og:description" content="Raspberry milkshake protein gummies. Join the waitlist.">
 <meta property="og:image" content="img/hero-600.webp?v=2">
@@ -18,7 +18,7 @@
 @font-face{font-family:Barlow;src:url(../assets/fonts/Barlow-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
 
 :root{
-  --blush:#FAD8D5;      /* sampled from the hero photo backdrop */
+  --blush:#FBDDD9;      /* sampled from the hero photo backdrop */
   --cream:#FDEEEE;
   --wine:#720019;
   --wine-2:#8E0A28;
@@ -44,11 +44,11 @@ body{display:flex;flex-direction:column;height:100svh;overflow:hidden}
 
 /* bar */
 .bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 clamp(20px,5vw,80px);
-  background:rgba(253,238,238,.55);border-bottom:.5px solid rgba(114,0,25,.12);
+  background:rgba(251,221,217,.72);border-bottom:.5px solid rgba(114,0,25,.1);
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar{background:rgba(253,238,238,.94)}}
 .bar img{width:148px;height:auto}
-.pill{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--wine);color:var(--cream);font:600 15px/1 Barlow,sans-serif;text-decoration:none;transition:background-color .2s var(--ease),transform .1s var(--ease);user-select:none}
+.pill{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:10px;background:var(--wine);color:var(--cream);font:600 15px/1 Barlow,sans-serif;text-decoration:none;transition:background-color .2s var(--ease),transform .1s var(--ease);user-select:none}
 .pill:hover{background:var(--wine-2)}
 
 /* ticker */
@@ -63,16 +63,15 @@ body{display:flex;flex-direction:column;height:100svh;overflow:hidden}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;flex:1;min-height:0;background:var(--blush)}
 .hero-text{display:flex;flex-direction:column;padding:64px clamp(24px,5vw,80px) 0}
 .hero-body{margin:auto 0;max-width:560px;padding:32px 0}
-.eyebrow{margin-bottom:16px;font:600 15px/1.2 Barlow,sans-serif;letter-spacing:.02em;color:var(--wine)}
-h1{font-size:clamp(44px,4.8vw,80px);line-height:.95}
-.lead{margin-top:24px;font-size:20px;color:var(--ink-2);max-width:34ch}
+h1{font-size:clamp(44px,5.6vw,96px);line-height:.95}
+.lead{margin-top:24px;font-size:20px;color:var(--ink-2);max-width:36ch;text-wrap:pretty}
 .hero-photo{position:relative;overflow:hidden;height:100%;aspect-ratio:1122/1402}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 96px);mask-image:linear-gradient(90deg,transparent,#000 96px)}
 
 /* entrance: soft fade, no wipes */
 .hero-photo img{animation:settle 1.6s var(--soft) both}
 h1 .ln{display:block}
-h1 .ln span,.eyebrow,.lead,.join{display:block;animation:up 1s var(--soft) both}
+h1 .ln span,.lead,.join{display:block;animation:up 1s var(--soft) both}
 h1 .ln:nth-child(1) span{animation-delay:.25s}
 h1 .ln:nth-child(2) span{animation-delay:.38s}
 .lead{animation-delay:.52s}.join{animation-delay:.64s}
@@ -99,11 +98,11 @@ html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hi
 
 /* form */
 .join{margin-top:40px;max-width:480px}
-.field{display:flex;gap:8px;padding:6px;background:#fff;border-radius:999px;box-shadow:0 1px 2px rgba(114,0,25,.08)}
+.field{display:flex;gap:8px;padding:6px;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(114,0,25,.08)}
 .field:focus-within{box-shadow:0 0 0 2px var(--wine)}
 .field input{flex:1;min-width:0;border:0;background:none;padding:0 16px;font:inherit;font-size:17px;color:var(--ink);outline:none}
 .field input::placeholder{color:#9C8487}
-.field button{flex:none;border:0;border-radius:999px;padding:14px 24px;background:var(--wine);color:var(--cream);font:600 17px/1 Barlow,sans-serif;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),transform .1s var(--ease)}
+.field button{flex:none;border:0;border-radius:10px;padding:0 24px;height:48px;background:var(--wine);color:var(--cream);font:600 17px/1 Barlow,sans-serif;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),transform .1s var(--ease)}
 .field button:hover{background:var(--wine-2)}
 .field button:active,.pill:active{transform:scale(.97);background:#5A0014}
 .field button:disabled{opacity:.7;cursor:default}
@@ -125,15 +124,14 @@ html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hi
   .hero{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
   .hero-text{display:contents}
   .hero-photo{grid-row:1;min-height:0;height:auto;aspect-ratio:auto}
-  .eyebrow{margin-bottom:6px;font-size:13px}
-  .hero-photo img{object-position:50% 0}
+  .hero-photo img{object-position:50% 0;-webkit-mask-image:none;mask-image:none}
   .hero-body{grid-row:2;position:relative;z-index:1;margin:0;padding:20px 20px 16px;max-width:none}
   h1{font-size:clamp(34px,9.6vw,44px)}
-  .lead{margin-top:8px;font-size:16px}
+  .lead{margin-top:8px;font-size:16px;max-width:none}
   .join{margin-top:16px}
   .field{flex-direction:column;gap:8px;padding:0;background:none;box-shadow:none}
   .field:focus-within{box-shadow:none}
-  .field input{flex:none;height:52px;padding:0 20px;background:#fff;border-radius:999px;font-size:16px}
+  .field input{flex:none;height:52px;padding:0 20px;background:#fff;border-radius:12px;font-size:16px}
   .field input:focus{box-shadow:0 0 0 2px var(--wine)}
   .field button{height:52px;width:100%;font-size:16px}
   .note{display:none}
@@ -153,21 +151,20 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
 
 <div class="intro" aria-hidden="true"><div class="sq"></div><p class="q d"><span>Small square.</span><span>Big protein.</span></p></div>
 
-<nav class="bar"><img src="../assets/img/logo.webp" alt="Bites &amp; Gains" width="760" height="188"><a class="pill" href="#">Join</a></nav>
+<nav class="bar"><img src="../assets/img/logo.webp" alt="Bites &amp; Gains" width="760" height="188"><a class="pill" href="#email">Join</a></nav>
 
 <header class="hero">
   <div class="hero-text">
     <div class="hero-body">
-      <p class="eyebrow">Raspberry milkshake protein gummies</p>
       <h1 class="d"><span class="ln"><span>Small squares.</span></span><span class="ln"><span>Big protein.</span></span></h1>
-      <p class="lead">A sweet you’d eat anyway. With 25 g protein in it.</p>
+      <p class="lead">Raspberry milkshake gummies with 25.0g protein and under 1g sugar per pouch.</p>
       <form class="join" novalidate>
         <div class="field">
-          <input type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email" required>
+          <input id="email" type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email" required>
           <button type="submit">Join the waitlist</button>
         </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="note" aria-live="polite">We only email you at launch.</p>
+        <p class="note" aria-live="polite">One email, when we launch</p>
       </form>
     </div>
   </div>
@@ -176,7 +173,7 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
   </div>
 </header>
 
-<div class="tick" aria-hidden="true"><div><span>25.0g protein<i></i>Under 1 g sugar<i></i>Raspberry milkshake<i></i>20 squares a pack<i></i></span><span>25.0g protein<i></i>Under 1 g sugar<i></i>Raspberry milkshake<i></i>20 squares a pack<i></i></span><span>25.0g protein<i></i>Under 1 g sugar<i></i>Raspberry milkshake<i></i>20 squares a pack<i></i></span><span>25.0g protein<i></i>Under 1 g sugar<i></i>Raspberry milkshake<i></i>20 squares a pack<i></i></span></div></div>
+<div class="tick" aria-hidden="true"><div><span>25.0g protein<i></i>Under 1g sugar<i></i>Raspberry milkshake<i></i>20 squares a pouch<i></i></span><span>25.0g protein<i></i>Under 1g sugar<i></i>Raspberry milkshake<i></i>20 squares a pouch<i></i></span><span>25.0g protein<i></i>Under 1g sugar<i></i>Raspberry milkshake<i></i>20 squares a pouch<i></i></span><span>25.0g protein<i></i>Under 1g sugar<i></i>Raspberry milkshake<i></i>20 squares a pouch<i></i></span></div></div>
 
 <script>
 (function () {
@@ -203,6 +200,8 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
 })();
 </script>
 <script>
+// The bar's Join just puts you in the email field.
+document.querySelector('.bar .pill').addEventListener('click', function (e) { e.preventDefault(); document.getElementById('email').focus(); });
 // Posts to the Cloudflare Pages Function at /api/subscribe (saves to KV).
 document.querySelectorAll('form.join').forEach(function (f) {
   var note = f.querySelector('.note'), btn = f.querySelector('button'), base = note.textContent;
