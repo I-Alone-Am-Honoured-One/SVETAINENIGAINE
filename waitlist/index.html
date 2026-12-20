@@ -10,10 +10,13 @@
 <meta property="og:description" content="Raspberry milkshake protein gummies. Join the waitlist.">
 <meta property="og:image" content="img/hero-600.webp?v=2">
 <link rel="icon" href="../assets/img/icon-64.png">
-<link rel="preload" href="../assets/fonts/BitesGainsDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Gabarito-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Barlow-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/hero.webp?v=2" as="image">
 <style>
-@font-face{font-family:"BG Display";src:url(../assets/fonts/BitesGainsDisplay-Regular.woff2) format("woff2");font-display:swap}
+/* Gabarito Black: the base of the pack lettering, with proper spacing and Lithuanian accents */
+@font-face{font-family:Gabarito;src:url(../assets/fonts/Gabarito-Black.woff2) format("woff2");font-weight:900;font-display:block}
 @font-face{font-family:Barlow;src:url(../assets/fonts/Barlow-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Barlow;src:url(../assets/fonts/Barlow-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
 
@@ -62,7 +65,7 @@ img{display:block;max-width:100%}
 /* the pack boxes, as on the banner */
 .boxes{display:grid;gap:0}
 .side{container-type:inline-size}
-.box{font:400 min(84px,13.2cqi)/.92 "BG Display",Barlow,sans-serif;text-transform:uppercase;white-space:nowrap;color:var(--t1);letter-spacing:-.01em}
+.box{font:900 min(84px,12.6cqi)/.95 Gabarito,Barlow,sans-serif;text-transform:uppercase;white-space:nowrap;color:var(--t1);letter-spacing:-.01em}
 .box+.box{color:var(--t2)}
 
 /* form */
@@ -77,10 +80,10 @@ img{display:block;max-width:100%}
 .field button:disabled{opacity:.7;cursor:default}
 .note{margin-top:12px;font-size:15px;color:var(--note)}
 .join.done .field{display:none}
-.join.done .note{margin-top:0;font:400 32px/1.1 "BG Display",sans-serif;color:var(--t1)}
+.join.done .note{margin-top:0;font:900 32px/1.1 Gabarito,sans-serif;color:var(--t1)}
 .join.err .note{color:#C4002F}
 
-.band{flex:none;display:flex;align-items:center;height:56px;background:var(--side);border-top:1px solid rgba(114,0,25,.1);color:var(--k);font:400 20px/1 "BG Display",sans-serif;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
+.band{flex:none;display:flex;align-items:center;height:56px;background:var(--side);border-top:1px solid rgba(114,0,25,.1);color:var(--k);font:900 19px/1 Gabarito,sans-serif;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden}
 .band i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--k)}
 .band .track{display:flex;width:max-content;animation:band 40s linear infinite}
 .band .grp{display:flex;align-items:center;gap:24px;padding-right:24px}
@@ -102,7 +105,7 @@ html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hi
   body{font-size:16px}
   .bar{height:56px;padding:0 16px}
   .bar img{width:120px}
-  .lang button{height:30px;min-width:40px;padding:0 10px;font-size:13px}
+  .lang button{height:34px;min-width:44px;padding:0 10px;font-size:14px}
   .page{display:flex;flex-direction:column;padding-top:56px}
   .photo{flex:1;min-height:0;height:auto;aspect-ratio:auto}
   .photo img{object-position:50% 0;-webkit-mask-image:none;mask-image:none}
@@ -169,9 +172,9 @@ var STR = {
     bad: 'That email doesn’t look right', ok: 'You’re on the list', err: 'Something went wrong. Try again in a minute',
     alt: 'Woman biting a red Bites & Gains gummy', lang: 'Language' },
   lt: { title: 'Bites & Gains · Laukiančiųjų sąrašas', h1: 'Bites & Gains baltyminių guminukų laukiančiųjų sąrašas',
-    b1: 'Maži kubeliai.', b2: 'Daug baltymų.', s1: 'Baltyminiai guminukai', s2: 'Aviečių pieno kokteilis', s3: 'Iš Lietuvos',
-    ph: 'Jūsų el. paštas', btn: 'Noriu būti sąraše', note: 'Pirmieji pakeliai keliaus sąraše esantiems',
-    bad: 'Patikrinkite el. pašto adresą', ok: 'Jūs sąraše', err: 'Nepavyko. Pabandykite po minutės',
+    b1: 'Maži kubeliai.', b2: 'Daug baltymų.', s1: 'Baltyminiai guminukai', s2: 'Aviečių pieno kokteilio skonio', s3: 'Iš Lietuvos',
+    ph: 'El. pašto adresas', btn: 'Užsiregistruoti', note: 'Pirmuosius pakelius gaus užsiregistravę',
+    bad: 'Patikrinkite el. pašto adresą', ok: 'Jūs jau sąraše', err: 'Nepavyko. Pabandykite po minutės',
     alt: 'Moteris kanda raudoną Bites & Gains guminuką', lang: 'Kalba' }
 };
 var LANG = 'en';
