@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bites &amp; Gains · Join the waitlist</title>
-<meta name="description" content="Raspberry milkshake protein gummies. 19.2 g protein and under 1 g sugar per 80 g pack. Join the waitlist.">
+<meta name="description" content="Raspberry milkshake protein gummies. 25 g protein and under 1 g sugar per 80 g pouch. Join the waitlist.">
 <meta name="theme-color" content="#FAD8D5">
 <meta property="og:title" content="Bites &amp; Gains · Small squares. Big protein.">
 <meta property="og:description" content="Raspberry milkshake protein gummies. Join the waitlist.">
@@ -84,27 +84,25 @@ html.intro-on .hero *,html.intro-on .bar,html.intro-on .tick{animation-play-stat
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
 
 
-/* intro: one small gummy grows into the whole screen, the protein counts up,
-   then the screen breaks into the 20 squares of a pack and falls away */
+/* intro (~4 s): opens tight on the red gummy, pulls back to the face, then fades into the page.
+   One line of display text per beat, in a burgundy band like the pack's top band. */
 .intro{display:none}
-html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;background:var(--cream);cursor:pointer;user-select:none;-webkit-user-select:none}
-.intro .tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr)}
-@media (min-aspect-ratio:1/1){.intro .tiles{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr)}}
-.intro .tiles i{background:transparent}
-.intro.dark{background:var(--wine)!important}
-.intro .gum{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:16px;
-  background:linear-gradient(150deg,#E8264A 0%,#C0122F 55%,#9A0F26 100%);
-  box-shadow:inset 4px 5px 8px rgba(255,255,255,.38),inset -5px -7px 12px rgba(70,0,12,.4),0 10px 24px rgba(114,0,25,.22);opacity:0}
-.intro .cap{position:absolute;left:0;right:0;top:calc(50% + 64px);text-align:center;font:400 28px/1 "BG Display",sans-serif;color:var(--wine);opacity:0}
-.intro .big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--cream);opacity:0;pointer-events:none}
-.intro .big small{font:400 clamp(26px,6vw,44px)/1 "BG Display",sans-serif;color:var(--pink)}
-.intro .big b{font:400 clamp(110px,34vw,300px)/.9 "BG Display",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.intro .big b em{font-style:normal;font-size:.42em}
-.intro .big .sg{margin-top:12px;font:400 clamp(22px,5vw,36px)/1 "BG Display",sans-serif;color:var(--pink);opacity:0}
-.intro .skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;border:0;border-radius:999px;padding:10px 16px;
-  background:rgba(20,20,20,.08);color:var(--ink);font:600 14px/1 Barlow,sans-serif;cursor:pointer;
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background-color .4s,color .4s}
-.intro.dark .skip{background:rgba(253,238,238,.14);color:var(--cream)}
+html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--blush);cursor:pointer;user-select:none;-webkit-user-select:none}
+.intro .ph{position:absolute;inset:0 0 var(--band,34%) 0;overflow:hidden}
+.intro .ph img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}
+.intro .band{position:absolute;left:0;right:0;bottom:0;height:var(--band,34%);background:var(--wine);display:flex;flex-direction:column;justify-content:center;padding:0 24px calc(env(safe-area-inset-bottom));overflow:hidden}
+.intro .ln{position:absolute;left:24px;right:24px;font:400 clamp(44px,15vw,120px)/.92 "BG Display",sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:var(--cream);opacity:0}
+.intro .ln.pk{color:var(--pink)}
+.intro .ln.num{text-transform:none}
+.intro .ln.num small{text-transform:uppercase}
+.intro .ln small{display:block;font-size:.4em;line-height:1;color:var(--pink);margin-top:.15em}
+.intro .skip{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top));z-index:2;border:0;border-radius:999px;padding:9px 14px;font:600 13px/1 Barlow,sans-serif;cursor:pointer;
+  color:var(--wine);background:rgba(253,238,238,.55);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+@media (min-aspect-ratio:1/1){
+  .intro .ph{inset:0 0 0 40%}
+  .intro .band{top:0;right:auto;width:40%;height:auto;padding:0 clamp(24px,5vw,80px)}
+  .intro .ln{left:clamp(24px,5vw,80px);right:24px;font-size:clamp(56px,6.4vw,120px)}
+}
 
 /* form */
 .join{margin-top:40px;max-width:480px}
@@ -161,10 +159,12 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
 <body>
 
 <div class="intro" aria-hidden="true">
-  <div class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="gum"></div>
-  <p class="cap">Small square.</p>
-  <div class="big"><small>Big protein.</small><b><span class="n">0.0</span><em>g</em></b><span class="sg">Under 1 g sugar</span></div>
+  <div class="ph"><img src="img/hero.webp?v=2" alt="" width="1122" height="1402"></div>
+  <div class="band">
+    <p class="ln">Small<br>squares.</p>
+    <p class="ln pk">Big<br>protein.</p>
+    <p class="ln num">25.0g<small>protein per pouch</small></p>
+  </div>
   <button class="skip" type="button" tabindex="-1">Skip</button>
 </div>
 
@@ -175,7 +175,7 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
     <div class="hero-body">
       <p class="eyebrow">Raspberry milkshake protein gummies</p>
       <h1 class="d"><span class="ln"><span>Small squares.</span></span><span class="ln"><span>Big protein.</span></span></h1>
-      <p class="lead">Tastes like a milkshake. 19.2 g protein a pack. Be first to try them.</p>
+      <p class="lead">A sweet you’d eat anyway. With 25 g protein in it.</p>
       <form class="join" novalidate>
         <div class="field">
           <input type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email" required>
@@ -191,83 +191,56 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
   </div>
 </header>
 
-<div class="tick" aria-hidden="true"><div><span>19.2 g protein<i></i>Under 1 g sugar<i></i>Raspberry milkshake<i></i>20 squares a pack<i></i></span><span>19.2 g protein<i></i>Under 1 g sugar<i></i>Raspberry milkshake<i></i>20 squares a pack<i></i></span><span>19.2 g protein<i></i>Under 1 g sugar<i></i>Raspberry milkshake<i></i>20 squares a pack<i></i></span><span>19.2 g protein<i></i>Under 1 g sugar<i></i>Raspberry milkshake<i></i>20 squares a pack<i></i></span></div></div>
+<div class="tick" aria-hidden="true"><div><span>25.0g protein<i></i>Under 1 g sugar<i></i>Raspberry milkshake<i></i>20 squares a pack<i></i></span><span>25.0g protein<i></i>Under 1 g sugar<i></i>Raspberry milkshake<i></i>20 squares a pack<i></i></span><span>25.0g protein<i></i>Under 1 g sugar<i></i>Raspberry milkshake<i></i>20 squares a pack<i></i></span><span>25.0g protein<i></i>Under 1 g sugar<i></i>Raspberry milkshake<i></i>20 squares a pack<i></i></span></div></div>
 
 <script>
 (function () {
   var root = document.documentElement;
   if (!root.classList.contains('intro-on')) return;
-  var box = document.querySelector('.intro'), gum = box.querySelector('.gum'), cap = box.querySelector('.cap'),
-      big = box.querySelector('.big'), num = box.querySelector('.n'), sugar = box.querySelector(".sg"),
-      tiles = [].slice.call(box.querySelectorAll('.tiles i')), anims = [], timers = [], done = false;
-  var OUT = 'cubic-bezier(.22,1,.36,1)', IN = 'cubic-bezier(.7,0,.84,0)';
-  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
-  function a(el, k, o) { var x = el.animate(k, Object.assign({ fill: 'forwards' }, o)); anims.push(x); return x; }
-  if (!box.animate) { end(); return; }
+  var box = document.querySelector('.intro'), ph = box.querySelector('.ph'), img = ph.querySelector('img'),
+      lines = [].slice.call(box.querySelectorAll('.ln')), timers = [], done = false;
+  if (!box.animate) return end();
+  var EASE = 'cubic-bezier(.22,1,.36,1)';
+  var GX = .447, GY = .627;              // the red gummy, as a fraction of the photo
 
-  // 1. a single gummy drops in and lands (0 - 0.9 s)
-  a(gum, [
-    { opacity: 0, transform: 'translateY(-46vh) scale(.9,1.1)' },
-    { opacity: 1, transform: 'translateY(0) scale(1.18,.82)', offset: .62 },
-    { transform: 'translateY(-10px) scale(.95,1.05)', offset: .8 },
-    { opacity: 1, transform: 'none' }
-  ], { duration: 820, easing: 'cubic-bezier(.5,0,.75,0)' });
-  at(520, function () { a(cap, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: OUT }); });
-
-  // 2. it grows until it is the whole screen (1.5 - 2.2 s)
-  at(1500, function () {
-    a(cap, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
-    var s = Math.ceil(Math.hypot(innerWidth, innerHeight) / 64 * 1.2);
-    a(gum, [{ transform: 'none', borderRadius: '16px' }, { transform: 'scale(' + s + ')', borderRadius: '2px', background: '#720019' }], { duration: 700, easing: IN });
-    at(560, function () { box.classList.add('dark'); });
-  });
-
-  // 3. the number (2.2 - 3.9 s)
-  at(2150, function () {
-    a(big, [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: OUT });
-    gum.style.visibility = 'hidden';
-    var t0 = performance.now(), D = 1100;
-    (function tick(t) {
-      if (done) return;
-      var p = Math.min(1, (t - t0) / D); p = 1 - Math.pow(1 - p, 3);
-      num.textContent = (19.2 * p).toFixed(1);
-      if (p < 1) requestAnimationFrame(tick);
-    })(t0);
-  });
-  at(3150, function () { a(sugar, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: OUT }); });
-
-  // 4. the screen breaks into 20 squares that fall away (4.1 - 5 s)
-  at(4100, reveal);
-
-  function reveal() {
+  // Photo fills its area (cover). Tight = gummy centred and ~3x; wide = face and gummy in frame.
+  function frames() {
+    var w = ph.clientWidth, h = ph.clientHeight, c = Math.max(w / 1122, h / 1402), W = 1122 * c, H = 1402 * c;
+    img.style.width = W + 'px'; img.style.height = H + 'px';
+    var k = 3, tight = 'translate(' + (w / 2 - k * GX * W) + 'px,' + (h / 2 - k * GY * H) + 'px) scale(' + k + ')';
+    var ty = Math.min(0, Math.max(h - H, h * .55 - GY * H));
+    var wide = 'translate(' + (w - W) / 2 + 'px,' + ty + 'px) scale(1)';
+    return [tight, wide];
+  }
+  function show(i) {
+    lines.forEach(function (l, j) {
+      if (j === i) l.animate([{ opacity: 0, transform: 'translateY(40%)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: EASE, fill: 'forwards' });
+      else if (getComputedStyle(l).opacity > 0) l.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-30%)' }], { duration: 350, easing: 'ease-in', fill: 'forwards' });
+    });
+  }
+  function go() {
+    var f = frames();
+    img.animate([{ transform: f[0] }, { transform: f[0], offset: .3 }, { transform: f[1] }], { duration: 3000, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    box.querySelector('.band').animate([{ transform: 'translateY(30px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, easing: EASE });
+    timers.push(setTimeout(function () { show(0); }, 150));
+    timers.push(setTimeout(function () { show(1); }, 1350));
+    timers.push(setTimeout(function () { show(2); }, 2500));
+    timers.push(setTimeout(out, 3700));
+  }
+  function out() {
     if (done) return; done = true;
     timers.forEach(clearTimeout);
-    num.textContent = '19.2';
-    box.style.pointerEvents = 'none';
-    var col = box.classList.contains('dark') ? 'var(--wine)' : 'var(--cream)';
-    root.classList.remove('intro-on'); box.style.display = 'block'; box.style.position = 'fixed'; box.style.inset = '0'; box.style.zIndex = '20'; box.classList.remove('dark'); box.style.background = 'transparent';
     try { sessionStorage.setItem('bgIntro', '1'); } catch (e) {}
-    gum.style.visibility = 'hidden';
-    a(big, [{ opacity: getComputedStyle(big).opacity, transform: 'none' }, { opacity: 0, transform: 'scale(1.06)' }], { duration: 260, easing: 'ease-out' });
-    a(box.querySelector('.skip'), [{ opacity: 1 }, { opacity: 0 }], { duration: 150 });
-    a(cap, [{ opacity: getComputedStyle(cap).opacity }, { opacity: 0 }], { duration: 200 });
-    var r = box.getBoundingClientRect(), cx = r.width / 2, cy = r.height / 2, last;
-    tiles.forEach(function (t) {
-      t.style.background = col;
-      var b = t.getBoundingClientRect(), dx = b.left + b.width / 2 - cx, dy = b.top + b.height / 2 - cy,
-          d = Math.hypot(dx, dy) / Math.hypot(cx, cy), rot = (dx > 0 ? 1 : -1) * (8 + 10 * Math.random());
-      last = a(t, [
-        { transform: 'none', borderRadius: '0' },
-        { transform: 'scale(.82)', borderRadius: '22%', opacity: 1, offset: .35 },
-        { transform: 'translate(' + dx * .15 + 'px,' + (40 + 30 * Math.random()) + 'vh) rotate(' + rot + 'deg) scale(.6)', borderRadius: '24%', opacity: 0 }
-      ], { duration: 760, delay: 140 + d * 260, easing: 'cubic-bezier(.45,0,.7,.3)' });
-    });
-    last.finished.then(function () { box.remove(); });
+    box.style.cssText = 'display:block;position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--blush);pointer-events:none';
+    root.classList.remove('intro-on');
+    box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease', fill: 'forwards' }).finished.then(function () { box.remove(); });
   }
-  function end() { root.classList.remove('intro-on'); try { sessionStorage.setItem('bgIntro', '1'); } catch (e) {} box.remove(); }
+  function end() { done = true; img.onload = null; root.classList.remove('intro-on'); box.remove(); }
 
-  box.addEventListener('click', reveal);
-  addEventListener('keydown', function k(e) { removeEventListener('keydown', k); reveal(); });
+  if (img.complete) go(); else { img.onload = go; img.onerror = end; }
+  setTimeout(function () { if (!img.complete) end(); }, 2500);   // slow connection: just show the page
+  box.addEventListener('click', out);
+  addEventListener('keydown', function k() { removeEventListener('keydown', k); out(); });
 })();
 </script>
 <script>
