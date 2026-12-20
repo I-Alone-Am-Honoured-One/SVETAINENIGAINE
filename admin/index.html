@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Waitlist sign-ups</title>
+<style>
+@font-face{font-family:Gabarito;src:url(../assets/fonts/Gabarito-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Barlow;src:url(../assets/fonts/Barlow-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(../assets/fonts/Barlow-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--wine:#720019;--ink:#141414;--side:#FFF8F6;--line:#ecd9d6;--muted:#6b5a5c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--side);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font:900 clamp(26px,6vw,40px)/1.05 Gabarito,system-ui,sans-serif;color:var(--wine);margin:0 0 6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 14px}
+.count{font:900 22px/1 Gabarito,system-ui,sans-serif;color:var(--wine);margin-right:auto}
+button,.btn{font:600 15px Barlow,system-ui,sans-serif;border:1.5px solid var(--wine);background:#fff;color:var(--wine);border-radius:999px;padding:8px 16px;cursor:pointer;text-decoration:none}
+button.primary{background:var(--wine);color:#fff}
+input[type=search]{width:100%;font:16px Barlow,system-ui,sans-serif;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px}
+.msg{color:var(--muted);margin:10px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#fffdfc}
+tr:last-child td{border-bottom:0}
+td.email{font-weight:600;word-break:break-all}
+td.when{white-space:nowrap;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:#fbe7e4;color:var(--wine);margin-right:4px}
+@media (max-width:560px){
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  td{padding:2px 0;border:0}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Waitlist sign-ups</h1>
+  <div class="bar">
+    <span class="count" id="count">…</span>
+    <button id="refresh" class="primary" type="button">Refresh</button>
+    <button id="csv" type="button">Download CSV</button>
+  </div>
+  <input type="search" id="q" placeholder="Search emails" aria-label="Search emails">
+  <p class="msg" id="msg">Loading…</p>
+  <table id="table" hidden>
+    <thead><tr><th>Email</th><th>Signed up (Vilnius time)</th><th>Details</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<script>
+(function () {
+  // The key lives only in the link's #fragment, which browsers never send to the server.
+  var key = decodeURIComponent((location.hash || '').slice(1));
+  var rows = [], $ = function (id) { return document.getElementById(id); };
+  var fmt = new Intl.DateTimeFormat('lt-LT', { timeZone: 'Europe/Vilnius', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function when(at) { var d = new Date(at); return isNaN(d) ? '' : fmt.format(d); }
+  function render() {
+    var q = $('q').value.trim().toLowerCase();
+    var list = q ? rows.filter(function (r) { return String(r.email).indexOf(q) !== -1; }) : rows;
+    $('count').textContent = rows.length + (rows.length === 1 ? ' sign-up' : ' sign-ups');
+    $('rows').innerHTML = list.map(function (r) {
+      var tags = [r.lang ? r.lang.toUpperCase() : '', r.country || '', r.page || ''].filter(Boolean).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+      return '<tr><td class="email">' + esc(r.email) + '</td><td class="when">' + esc(when(r.at)) + '</td><td>' + tags + '</td></tr>';
+    }).join('');
+    $('table').hidden = list.length === 0;
+    $('msg').textContent = rows.length === 0 ? 'No sign-ups yet.' : (list.length === 0 ? 'No email matches that search.' : '');
+  }
+  function load() {
+    if (!key) { $('msg').textContent = 'This page needs its private link.'; $('count').textContent = ''; return; }
+    $('msg').textContent = 'Loading…';
+    fetch('/api/signups', { headers: { authorization: 'Bearer ' + key }, cache: 'no-store' })
+      .then(function (r) { if (r.status === 404) throw 'key'; if (!r.ok) throw 'err'; return r.json(); })
+      .then(function (d) { rows = d.signups || []; render(); })
+      .catch(function (e) { $('count').textContent = ''; $('table').hidden = true; $('msg').textContent = e === 'key' ? 'This link is not valid.' : 'Could not load the list. Try Refresh.'; });
+  }
+  function cell(v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
+  $('csv').onclick = function () {
+    var csv = '\ufeffemail,signed_up_utc,language,country,page\r\n' + rows.map(function (r) { return [r.email, r.at, r.lang, r.country, r.page].map(cell).join(','); }).join('\r\n') + '\r\n';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'bites-gains-waitlist-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  $('refresh').onclick = load;
+  $('q').oninput = render;
+  load();
+})();
+</script>
+</body>
+</html>
