@@ -1,0 +1,3 @@
+# Main page goes to the waitlist for now (302 = temporary; delete this file to undo)
+/            /waitlist/  302
+/index.html  /waitlist/  302
