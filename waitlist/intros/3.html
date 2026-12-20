@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro 3 · 20 squares</title><meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/img/icon-64.png">
+<link rel="stylesheet" href="common.css?v=2">
+<style>
+body{background:var(--wine)}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:6px;padding:6px;animation:close .7s var(--snap) 2.1s forwards}
+@media (min-aspect-ratio:1/1){.grid{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr)}}
+.grid i{border-radius:14px;background-image:url(../img/hero.webp?v=2);background-repeat:no-repeat;animation:in .5s var(--soft) var(--d) both,flat .7s var(--snap) 2.1s forwards}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:28px 24px calc(28px + env(safe-area-inset-bottom));background:var(--wine);color:var(--cream);font-size:clamp(40px,11vw,96px);animation:up .7s var(--soft) 2.9s both}
+.cap span{color:var(--pink)}
+@keyframes in{from{transform:scale(0);opacity:0}}
+@keyframes close{to{gap:0;padding:0}}
+@keyframes flat{to{border-radius:0}}
+@keyframes up{from{transform:translateY(100%)}}
+</style></head>
+<body data-n="3" data-len="4600">
+<div class="stage">
+<div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="d cap">Small squares.<br><span>Big protein.</span></p>
+</div>
+<script>window.intro=function(){var g=document.querySelector('.grid'),t=[].slice.call(g.children),o=[];for(var i=0;i<20;i++)o.push(i);o.sort(function(){return Math.random()-.5});
+function place(){var W=innerWidth,H=innerHeight,c=Math.max(W/1122,H/1402),w=1122*c,h=1402*c,ox=(W-w)/2,oy=Math.min(0,(H-h)*.35);t.forEach(function(e){var r=e.getBoundingClientRect();e.style.backgroundSize=w+'px '+h+'px';e.style.backgroundPosition=(ox-r.left)+'px '+(oy-r.top)+'px'})}
+t.forEach(function(e,i){e.style.setProperty('--d',(o[i]*0.07)+'s')});place();var f=function(){place();requestAnimationFrame(f)};requestAnimationFrame(f)}</script>
+<script src="common.js?v=2"></script>
+</body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro 4 · Pack</title><meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/img/icon-64.png">
+<link rel="stylesheet" href="common.css?v=2">
+<style>
+body{background:var(--pink)}
+.big{position:absolute;left:0;right:0;top:50%;transform:translateY(-60%);text-align:center;font-size:clamp(120px,40vw,420px);color:var(--wine);text-transform:none;opacity:.14;white-space:nowrap;animation:slide 4s linear both}
+.pk{position:absolute;left:50%;top:50%;width:min(78vw,440px);translate:-50% -55%;animation:rise 1.1s var(--soft) .2s both}
+.pk img{filter:drop-shadow(0 30px 40px rgba(114,0,25,.35))}
+.t{position:absolute;left:0;right:0;bottom:calc(9vh + env(safe-area-inset-bottom));text-align:center;font-size:clamp(34px,9vw,72px);color:var(--wine)}
+.t span{display:block;animation:up .6s var(--soft) both}
+.t span:nth-child(1){animation-delay:1.3s}.t span:nth-child(2){animation-delay:1.45s;color:var(--cream)}
+@keyframes slide{from{translate:12% 0}to{translate:-12% 0}}
+@keyframes rise{from{transform:translateY(70vh) rotate(-8deg)}}
+@keyframes up{from{opacity:0;transform:translateY(60%)}}
+</style></head>
+<body data-n="4" data-len="4200">
+<div class="stage">
+<p class="d big">25.0g</p><div class="pk"><img src="../../assets/img/p-pouch.webp" alt=""></div><p class="d t"><span>Small squares.</span><span>Big protein.</span></p>
+</div>
+
+<script src="common.js?v=2"></script>
+</body></html>

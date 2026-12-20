@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro 2 · Small to big</title><meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/img/icon-64.png">
+<link rel="stylesheet" href="common.css?v=2">
+<style>
+body{background:var(--cream)}
+.sq{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:7px;background:var(--wine);
+  animation:pop .6s var(--soft) .1s both,grow 1s var(--snap) 1.5s forwards}
+.l1{position:absolute;left:0;right:0;top:calc(50% + 34px);text-align:center;font-size:clamp(22px,6vw,34px);color:var(--wine);animation:fade .5s var(--soft) .5s both,out .2s ease 1.5s forwards}
+.l2{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 7vw;font-size:clamp(70px,21vw,240px);color:var(--cream)}
+.l2 span{display:block;animation:rise .7s var(--soft) both}
+.l2 span:nth-child(1){animation-delay:2.4s}.l2 span:nth-child(2){animation-delay:2.55s;color:var(--pink)}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes grow{to{transform:scale(90);border-radius:0}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}@keyframes out{to{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(40%)}}
+</style></head>
+<body data-n="2" data-len="4300">
+<div class="stage">
+<div class="sq"></div><p class="d l1">Small square.</p><p class="d l2"><span>Big</span><span>protein.</span></p>
+</div>
+
+<script src="common.js?v=2"></script>
+</body></html>

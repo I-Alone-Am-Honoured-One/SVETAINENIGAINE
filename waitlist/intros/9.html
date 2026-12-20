@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro 9 · Wall of type</title><meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/img/icon-64.png">
+<link rel="stylesheet" href="common.css?v=2">
+<style>
+body{background:var(--wine)}
+.wall{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:2px;transform:rotate(-6deg) scale(1.15)}
+.r{display:flex;width:max-content;font:400 clamp(44px,12vw,130px)/1 "BG Display",sans-serif;text-transform:uppercase;color:var(--c);white-space:nowrap;animation:mq 7s linear var(--dir) both,dim .5s ease 2.4s forwards}
+.r span{display:flex;align-items:center;gap:.3em;padding-right:.3em}
+.r i{width:.32em;height:.32em;border-radius:.08em;background:currentColor;flex:none}
+.r.hi{animation:mq 7s linear var(--dir) both}
+.f{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:clamp(60px,17vw,200px);color:var(--cream);background:var(--wine);clip-path:inset(50% 0 50% 0);animation:wipe .8s var(--snap) 2.7s forwards}
+.f span{color:var(--pink)}
+@keyframes mq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes dim{to{opacity:.12}}
+@keyframes wipe{to{clip-path:inset(0)}}
+</style></head>
+<body data-n="9" data-len="4400">
+<div class="stage">
+<div class="wall"><div class="r" style="--dir:normal;--c:var(--cream)"><span>Small squares <i></i> Small squares <i></i> Small squares <i></i> Small squares <i></i> Small squares <i></i> Small squares <i></i> </span><span>Small squares <i></i> Small squares <i></i> Small squares <i></i> Small squares <i></i> Small squares <i></i> Small squares <i></i> </span></div><div class="r" style="--dir:reverse;--c:var(--pink)"><span>Big protein <i></i> Big protein <i></i> Big protein <i></i> Big protein <i></i> Big protein <i></i> Big protein <i></i> </span><span>Big protein <i></i> Big protein <i></i> Big protein <i></i> Big protein <i></i> Big protein <i></i> Big protein <i></i> </span></div><div class="r" style="--dir:normal;--c:var(--cream)"><span><span class=lo>25.0g</span>protein <i></i> <span class=lo>25.0g</span>protein <i></i> <span class=lo>25.0g</span>protein <i></i> <span class=lo>25.0g</span>protein <i></i> <span class=lo>25.0g</span>protein <i></i> <span class=lo>25.0g</span>protein <i></i> </span><span><span class=lo>25.0g</span>protein <i></i> <span class=lo>25.0g</span>protein <i></i> <span class=lo>25.0g</span>protein <i></i> <span class=lo>25.0g</span>protein <i></i> <span class=lo>25.0g</span>protein <i></i> <span class=lo>25.0g</span>protein <i></i> </span></div><div class="r hi" style="--dir:reverse;--c:var(--pink)"><span>Raspberry milkshake <i></i> Raspberry milkshake <i></i> Raspberry milkshake <i></i> Raspberry milkshake <i></i> Raspberry milkshake <i></i> Raspberry milkshake <i></i> </span><span>Raspberry milkshake <i></i> Raspberry milkshake <i></i> Raspberry milkshake <i></i> Raspberry milkshake <i></i> Raspberry milkshake <i></i> Raspberry milkshake <i></i> </span></div><div class="r" style="--dir:normal;--c:var(--cream)"><span>Small squares <i></i> Small squares <i></i> Small squares <i></i> Small squares <i></i> Small squares <i></i> Small squares <i></i> </span><span>Small squares <i></i> Small squares <i></i> Small squares <i></i> Small squares <i></i> Small squares <i></i> Small squares <i></i> </span></div><div class="r" style="--dir:reverse;--c:var(--pink)"><span>Big protein <i></i> Big protein <i></i> Big protein <i></i> Big protein <i></i> Big protein <i></i> Big protein <i></i> </span><span>Big protein <i></i> Big protein <i></i> Big protein <i></i> Big protein <i></i> Big protein <i></i> Big protein <i></i> </span></div><div class="r" style="--dir:normal;--c:var(--cream)"><span><span class=lo>&lt;1g</span>sugar <i></i> <span class=lo>&lt;1g</span>sugar <i></i> <span class=lo>&lt;1g</span>sugar <i></i> <span class=lo>&lt;1g</span>sugar <i></i> <span class=lo>&lt;1g</span>sugar <i></i> <span class=lo>&lt;1g</span>sugar <i></i> </span><span><span class=lo>&lt;1g</span>sugar <i></i> <span class=lo>&lt;1g</span>sugar <i></i> <span class=lo>&lt;1g</span>sugar <i></i> <span class=lo>&lt;1g</span>sugar <i></i> <span class=lo>&lt;1g</span>sugar <i></i> <span class=lo>&lt;1g</span>sugar <i></i> </span></div></div><p class="d f"><b style="font-weight:400">Small squares.<br><span>Big protein.</span></b></p>
+</div>
+
+<script src="common.js?v=2"></script>
+</body></html>
