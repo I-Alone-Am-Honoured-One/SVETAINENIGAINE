@@ -84,25 +84,18 @@ html.intro-on .hero *,html.intro-on .bar,html.intro-on .tick{animation-play-stat
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
 
 
-/* intro (~4 s): opens tight on the red gummy, pulls back to the face, then fades into the page.
-   One line of display text per beat, in a burgundy band like the pack's top band. */
+/* intro (~3.5 s): a small burgundy square on cream zooms until it is the whole screen,
+   then "Small square. Big protein." Fades into the page. Tap to skip. */
 .intro{display:none}
-html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--blush);cursor:pointer;user-select:none;-webkit-user-select:none}
-.intro .ph{position:absolute;inset:0 0 var(--band,34%) 0;overflow:hidden}
-.intro .ph img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}
-.intro .band{position:absolute;left:0;right:0;bottom:0;height:var(--band,34%);background:var(--wine);display:flex;flex-direction:column;justify-content:center;padding:0 24px calc(env(safe-area-inset-bottom));overflow:hidden}
-.intro .ln{position:absolute;left:24px;right:24px;font:400 clamp(44px,15vw,120px)/.92 "BG Display",sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:var(--cream);opacity:0}
-.intro .ln.pk{color:var(--pink)}
-.intro .ln.num{text-transform:none}
-.intro .ln.num small{text-transform:uppercase}
-.intro .ln small{display:block;font-size:.4em;line-height:1;color:var(--pink);margin-top:.15em}
-.intro .skip{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top));z-index:2;border:0;border-radius:999px;padding:9px 14px;font:600 13px/1 Barlow,sans-serif;cursor:pointer;
-  color:var(--wine);background:rgba(253,238,238,.55);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
-@media (min-aspect-ratio:1/1){
-  .intro .ph{inset:0 0 0 40%}
-  .intro .band{top:0;right:auto;width:40%;height:auto;padding:0 clamp(24px,5vw,80px)}
-  .intro .ln{left:clamp(24px,5vw,80px);right:24px;font-size:clamp(56px,6.4vw,120px)}
-}
+html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--cream);cursor:pointer;user-select:none;-webkit-user-select:none}
+.intro .sq{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:7px;background:var(--wine);
+  animation:i-pop .6s var(--soft) .15s both,i-zoom 1.1s cubic-bezier(.7,0,.3,1) 1s forwards}
+.intro .q{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,7vw,120px);font-size:clamp(64px,19vw,200px);line-height:.9;text-transform:uppercase}
+.intro .q span{display:block;color:var(--cream);animation:i-rise .7s var(--soft) 1.95s both}
+.intro .q span+span{color:var(--pink);animation-delay:2.1s}
+@keyframes i-pop{from{transform:scale(0)}}
+@keyframes i-zoom{to{transform:scale(90);border-radius:0}}
+@keyframes i-rise{from{opacity:0;transform:translateY(40%)}}
 
 /* form */
 .join{margin-top:40px;max-width:480px}
@@ -158,15 +151,7 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
 </head>
 <body>
 
-<div class="intro" aria-hidden="true">
-  <div class="ph"><img src="img/hero.webp?v=2" alt="" width="1122" height="1402"></div>
-  <div class="band">
-    <p class="ln">Small<br>squares.</p>
-    <p class="ln pk">Big<br>protein.</p>
-    <p class="ln num">25.0g<small>protein per pouch</small></p>
-  </div>
-  <button class="skip" type="button" tabindex="-1">Skip</button>
-</div>
+<div class="intro" aria-hidden="true"><div class="sq"></div><p class="q d"><span>Small square.</span><span>Big protein.</span></p></div>
 
 <nav class="bar"><img src="../assets/img/logo.webp" alt="Bites &amp; Gains" width="760" height="188"><a class="pill" href="#">Join</a></nav>
 
@@ -197,48 +182,22 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
 (function () {
   var root = document.documentElement;
   if (!root.classList.contains('intro-on')) return;
-  var box = document.querySelector('.intro'), ph = box.querySelector('.ph'), img = ph.querySelector('img'),
-      lines = [].slice.call(box.querySelectorAll('.ln')), timers = [], done = false;
-  if (!box.animate) return end();
-  var EASE = 'cubic-bezier(.22,1,.36,1)';
-  var GX = .447, GY = .627;              // the red gummy, as a fraction of the photo
-
-  // Photo fills its area (cover). Tight = gummy centred and ~3x; wide = face and gummy in frame.
-  function frames() {
-    var w = ph.clientWidth, h = ph.clientHeight, c = Math.max(w / 1122, h / 1402), W = 1122 * c, H = 1402 * c;
-    img.style.width = W + 'px'; img.style.height = H + 'px';
-    var k = 3, tight = 'translate(' + (w / 2 - k * GX * W) + 'px,' + (h / 2 - k * GY * H) + 'px) scale(' + k + ')';
-    var ty = Math.min(0, Math.max(h - H, h * .55 - GY * H));
-    var wide = 'translate(' + (w - W) / 2 + 'px,' + ty + 'px) scale(1)';
-    return [tight, wide];
-  }
-  function show(i) {
-    lines.forEach(function (l, j) {
-      if (j === i) l.animate([{ opacity: 0, transform: 'translateY(40%)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: EASE, fill: 'forwards' });
-      else if (getComputedStyle(l).opacity > 0) l.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-30%)' }], { duration: 350, easing: 'ease-in', fill: 'forwards' });
-    });
-  }
-  function go() {
-    var f = frames();
-    img.animate([{ transform: f[0] }, { transform: f[0], offset: .3 }, { transform: f[1] }], { duration: 3000, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
-    box.querySelector('.band').animate([{ transform: 'translateY(30px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, easing: EASE });
-    timers.push(setTimeout(function () { show(0); }, 150));
-    timers.push(setTimeout(function () { show(1); }, 1350));
-    timers.push(setTimeout(function () { show(2); }, 2500));
-    timers.push(setTimeout(out, 3700));
-  }
+  var box = document.querySelector('.intro'), done = false, t;
   function out() {
-    if (done) return; done = true;
-    timers.forEach(clearTimeout);
+    if (done) return; done = true; clearTimeout(t);
     try { sessionStorage.setItem('bgIntro', '1'); } catch (e) {}
-    box.style.cssText = 'display:block;position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--blush);pointer-events:none';
+    box.style.cssText = 'display:block;position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--wine);pointer-events:none';
     root.classList.remove('intro-on');
+    if (!box.animate) return box.remove();
     box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease', fill: 'forwards' }).finished.then(function () { box.remove(); });
   }
-  function end() { done = true; img.onload = null; root.classList.remove('intro-on'); box.remove(); }
-
-  if (img.complete) go(); else { img.onload = go; img.onerror = end; }
-  setTimeout(function () { if (!img.complete) end(); }, 2500);   // slow connection: just show the page
+  // hold the intro until the display font is in, so the words don't swap mid-animation
+  box.style.animationPlayState = 'paused';
+  [].forEach.call(box.querySelectorAll('*'), function (e) { e.style.animationPlayState = 'paused'; });
+  Promise.race([document.fonts ? document.fonts.load('400 1em "BG Display"') : 0, new Promise(function (r) { setTimeout(r, 1200); })]).then(function () {
+    [].forEach.call(box.querySelectorAll('*'), function (e) { e.style.animationPlayState = ''; });
+    t = setTimeout(out, 3400);
+  });
   box.addEventListener('click', out);
   addEventListener('keydown', function k() { removeEventListener('keydown', k); out(); });
 })();
