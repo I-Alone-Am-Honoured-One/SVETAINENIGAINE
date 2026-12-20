@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro 11 · Dot to photo</title><meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/img/icon-64.png">
+<link rel="stylesheet" href="common.css?v=2">
+<style>
+body{background:var(--cream)}
+.n{position:absolute;left:0;right:0;top:50%;transform:translateY(-55%);display:flex;justify-content:center;align-items:baseline;font:400 clamp(120px,36vw,380px)/1 "BG Display",sans-serif;color:var(--wine)}
+.dot{display:inline-block;width:.2em;height:.2em;margin:0 .04em;border-radius:.05em;background:var(--wine);transform-origin:50% 50%}
+.l2{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 7vw;font-size:clamp(70px,21vw,240px)}
+.l2 span{display:block}
+@keyframes out{to{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(40%)}}
+@keyframes zoom{to{transform:scale(80)}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.n{animation:fade .8s var(--soft) both}
+.n .x{animation:out .3s ease 1.45s forwards}
+.dot{animation:zoom 1s cubic-bezier(.7,0,.3,1) 1.3s forwards}
+.lb{position:absolute;left:0;right:0;top:50%;margin-top:clamp(40px,13vw,140px);text-align:center;font-size:clamp(30px,9vw,90px);color:var(--wine);animation:fade .6s var(--soft) .4s both,out .3s ease 1.3s forwards}
+.l2 span{animation:rise .6s var(--soft) both,out .3s ease 3.1s forwards}.l2 span:nth-child(1){animation-delay:2.1s,3.1s;color:var(--cream)}.l2 span:nth-child(2){animation-delay:2.25s,3.1s;color:var(--pink)}
+.ph{position:absolute;inset:0;background:url(../img/hero.webp?v=2) 50% 30%/cover;clip-path:inset(calc(50% - 20px) calc(50% - 20px) round 8px);opacity:0;animation:show .01s 3.2s forwards,win 1s cubic-bezier(.7,0,.2,1) 3.2s forwards}
+@keyframes show{to{opacity:1}}
+@keyframes win{to{clip-path:inset(0 0 round 0)}}
+</style></head>
+<body data-n="11" data-len="4700">
+<div class="stage">
+<div class="n"><span class="x">25</span><span class="dot"></span><span class="x">0g</span></div><p class="d lb">Protein</p><p class="d l2"><span>Small square.</span><span>Big protein.</span></p><div class="ph"></div>
+</div>
+
+<script src="common.js?v=2"></script>
+</body></html>

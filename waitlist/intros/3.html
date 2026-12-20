@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intro 3 · 20 squares</title><meta name="robots" content="noindex">
 <link rel="icon" href="../../assets/img/icon-64.png">
-<link rel="stylesheet" href="common.css?v=1">
+<link rel="stylesheet" href="common.css?v=2">
 <style>
 body{background:var(--wine)}
 .grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:6px;padding:6px;animation:close .7s var(--snap) 2.1s forwards}
@@ -22,5 +22,5 @@ body{background:var(--wine)}
 <script>window.intro=function(){var g=document.querySelector('.grid'),t=[].slice.call(g.children),o=[];for(var i=0;i<20;i++)o.push(i);o.sort(function(){return Math.random()-.5});
 function place(){var W=innerWidth,H=innerHeight,c=Math.max(W/1122,H/1402),w=1122*c,h=1402*c,ox=(W-w)/2,oy=Math.min(0,(H-h)*.35);t.forEach(function(e){var r=e.getBoundingClientRect();e.style.backgroundSize=w+'px '+h+'px';e.style.backgroundPosition=(ox-r.left)+'px '+(oy-r.top)+'px'})}
 t.forEach(function(e,i){e.style.setProperty('--d',(o[i]*0.07)+'s')});place();var f=function(){place();requestAnimationFrame(f)};requestAnimationFrame(f)}</script>
-<script src="common.js?v=1"></script>
+<script src="common.js?v=2"></script>
 </body></html>

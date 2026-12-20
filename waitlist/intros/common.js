@@ -5,7 +5,7 @@
   ui.innerHTML = '<span class="num">' + n + '</span><div class="btns">' +
     (n > 1 ? '<a href="' + (n - 1) + '.html">‹</a>' : '') +
     '<button type="button" class="rp">Replay</button>' +
-    '<a href="./">All</a>' + (n < 10 ? '<a href="' + (n + 1) + '.html">Next ›</a>' : '') + '</div>';
+    '<a href="./">All</a>' + (n < 15 ? '<a href="' + (n + 1) + '.html">Next ›</a>' : '') + '</div>';
   b.appendChild(ui);
   var end = document.createElement('div'); end.className = 'end';
   end.innerHTML = '<img src="../../assets/img/logo.webp" alt="Bites &amp; Gains"><p>Small squares.<br><span>Big protein.</span></p><small>Raspberry milkshake protein gummies</small><a href="../">Join the waitlist</a>';

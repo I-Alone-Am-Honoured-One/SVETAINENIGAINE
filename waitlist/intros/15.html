@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro 15 · Squares in squares</title><meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/img/icon-64.png">
+<link rel="stylesheet" href="common.css?v=2">
+<style>
+body{background:var(--cream)}
+.ly{position:absolute;inset:0;display:grid;place-items:center}
+.ly i{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:7px;background:var(--bg);transform:scale(0);animation:g .7s cubic-bezier(.7,0,.2,1) var(--d) forwards}
+.ly p{position:relative;font-size:clamp(70px,22vw,260px);opacity:0;animation:w .5s var(--soft) calc(var(--d) + .4s) forwards}
+.ly:last-child p{font-size:clamp(110px,34vw,360px)}
+@keyframes g{0%{transform:scale(0)}25%{transform:scale(1)}100%{transform:scale(90);border-radius:0}}
+@keyframes w{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+</style></head>
+<body data-n="15" data-len="4300">
+<div class="stage">
+<div class="ly" style="--d:0.15s;--bg:var(--wine);color:var(--cream)"><i></i><p class="d">Small</p></div><div class="ly" style="--d:0.87s;--bg:var(--pink);color:var(--wine)"><i></i><p class="d">squares.</p></div><div class="ly" style="--d:1.59s;--bg:var(--cream);color:var(--wine)"><i></i><p class="d">Big</p></div><div class="ly" style="--d:2.31s;--bg:var(--wine);color:var(--pink)"><i></i><p class="d">protein.</p></div><div class="ly" style="--d:3.03s;--bg:var(--pink);color:var(--wine)"><i></i><p class="d">25.0<span class=lo>g</span></p></div>
+</div>
+
+<script src="common.js?v=2"></script>
+</body></html>

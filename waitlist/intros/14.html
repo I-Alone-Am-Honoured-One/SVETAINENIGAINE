@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro 14 · Gummy window</title><meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/img/icon-64.png">
+<link rel="stylesheet" href="common.css?v=2">
+<style>
+body{background:var(--wine)}
+.ph{position:absolute;inset:0;background:url(../img/hero.webp?v=2) no-repeat}
+.t{position:absolute;left:0;right:0;top:12vh;text-align:center;font-size:clamp(40px,11vw,110px);color:var(--cream)}
+.t span{position:absolute;left:0;right:0}
+.t .a{animation:fade .5s var(--soft) .5s both,out .25s ease 1.5s forwards}
+.lab{position:absolute;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));padding:18px 20px;border-radius:20px;background:rgba(253,238,238,.6);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:var(--wine);font-size:clamp(34px,9vw,80px)}
+.lab>span{display:block;margin-top:4px;font-size:.55em;color:var(--red)}
+.lab{animation:up .7s var(--soft) 2.6s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}@keyframes out{to{opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+</style></head>
+<body data-n="14" data-len="4600">
+<div class="stage">
+<div class="ph"></div><p class="d t"><span class="a">Small square.</span></p><p class="d lab">Big protein.<br><span>25.0<span class=lo>g</span></span></p>
+</div>
+<script>window.intro=function(){var p=document.querySelector('.ph'),W=innerWidth,H=innerHeight,c=Math.max(W/1122,H/1402),w=1122*c,h=1402*c,ox=(W-w)/2,oy=Math.min(0,(H-h)*.35);
+p.style.backgroundSize=w+'px '+h+'px';p.style.backgroundPosition=ox+'px '+oy+'px';
+var gx=ox+.447*w,gy=oy+.627*h,s=Math.max(36,w*.075),T=gy-s,L=gx-s,R=W-gx-s,B=H-gy-s;
+var a='inset('+T+'px '+R+'px '+B+'px '+L+'px round 14px)';p.style.clipPath=a;
+p.animate([{clipPath:a,transform:'scale(1.6)',transformOrigin:gx+'px '+gy+'px'},{clipPath:a,transform:'scale(1.6)',transformOrigin:gx+'px '+gy+'px',offset:.45},{clipPath:'inset(0px 0px 0px 0px round 0px)',transform:'scale(1)',transformOrigin:gx+'px '+gy+'px'}],{duration:2600,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'})}</script>
+<script src="common.js?v=2"></script>
+</body></html>
