@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bites &amp; Gains · Join the waitlist</title>
 <meta name="description" content="Raspberry milkshake protein gummies from Lithuania. Join the waitlist.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFF8F6">
 <meta property="og:title" content="Bites &amp; Gains · Protein gummies">
 <meta property="og:description" content="Raspberry milkshake protein gummies. Join the waitlist.">
 <meta property="og:image" content="img/hero-600.webp?v=2">
@@ -31,8 +31,7 @@
 }
 /* Brite's logic: a white page and black type stay quiet, the colour comes from the photo
    and from one saturated band. No tinted backgrounds, no colour-on-colour text. */
-html{--side:#fff;--k:var(--wine);--t1:var(--k);--t2:var(--k);--btn:var(--k);--btn-t:#fff;--note:#7A7A7A}
-html[data-c="black"]{--k:var(--ink)}
+html{--side:#FFF8F6;--k:var(--wine);--t1:var(--k);--t2:var(--k);--btn:var(--k);--btn-t:#fff;--note:rgba(114,0,25,.62)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 :focus{outline:none}
 :focus-visible{outline:2px solid var(--btn);outline-offset:3px}
@@ -47,11 +46,11 @@ img{display:block;max-width:100%}
 
 /* bar */
 .bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 32px;
-  background:#fff;border-bottom:1px solid #EAEAEA}
+  background:var(--side);border-bottom:1px solid rgba(114,0,25,.1)}
 .bar img{width:148px;height:auto}
-.lang{display:flex;gap:2px;padding:3px;border-radius:12px;background:#F2F2F2}
+.lang{display:flex;gap:2px;padding:3px;border-radius:12px;background:rgba(114,0,25,.06)}
 .lang button{height:34px;min-width:44px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--k);font-weight:600;font-size:14px;letter-spacing:.02em;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
-.lang button:hover{background:#E6E6E6}
+.lang button:hover{background:rgba(114,0,25,.08)}
 .lang button[aria-pressed="true"]{background:var(--k);color:#fff;cursor:default}
 
 /* layout: photo | poster column */
@@ -69,8 +68,8 @@ img{display:block;max-width:100%}
 /* form */
 .join{margin-top:40px}
 .field{display:flex;gap:8px}
-.field input{flex:1;min-width:0;height:56px;padding:0 20px;border:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #C7C7C7;color:var(--ink);font-size:17px}
-.field input::placeholder{color:#7A7A7A}
+.field input{flex:1;min-width:0;height:56px;padding:0 20px;border:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgba(114,0,25,.28);color:var(--ink);font-size:17px}
+.field input::placeholder{color:rgba(114,0,25,.45)}
 .field input:focus{box-shadow:inset 0 0 0 2px var(--k)}
 .field button{flex:none;height:56px;padding:0 28px;border:0;border-radius:6px;background:var(--btn);color:var(--btn-t);font-weight:600;font-size:17px;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),transform .1s var(--ease)}
 .field button:hover{filter:brightness(1.08)}
@@ -81,15 +80,15 @@ img{display:block;max-width:100%}
 .join.done .note{margin-top:0;font:400 32px/1.1 "BG Display",sans-serif;color:var(--t1)}
 .join.err .note{color:#C4002F}
 
-.band{flex:none;display:flex;justify-content:center;align-items:center;gap:20px;height:56px;padding:0 16px;background:var(--pink);color:var(--k);font:400 20px/1 "BG Display",sans-serif;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
+.band{flex:none;display:flex;justify-content:center;align-items:center;gap:20px;height:56px;padding:0 16px;background:var(--side);border-top:1px solid rgba(114,0,25,.1);color:var(--k);font:400 20px/1 "BG Display",sans-serif;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
 .band i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--k)}
 
 /* intro (~2 s, once per visit, tap or key to skip): a gummy-sized burgundy square sits
    still, grows until it covers the screen, then the burgundy lifts away like a lid and the
    page is already there underneath. No text, no fades, no blur. */
 .intro{display:none}
-html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hidden;background:#fff;cursor:pointer;user-select:none;-webkit-user-select:none}
-.intro .sq{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:7px;background:var(--pink);will-change:transform}
+html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--side);cursor:pointer;user-select:none;-webkit-user-select:none}
+.intro .sq{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:7px;background:var(--wine);will-change:transform}
 
 @media (max-width:1100px) and (min-width:861px){
   .side{padding:96px 40px 40px}
@@ -207,7 +206,7 @@ function setLang(l) {
     if (leaving) return; leaving = true;
     if (grow) grow.cancel();
     try { sessionStorage.setItem('bgIntro', '1'); } catch (e) {}
-    box.style.cssText = 'display:block;position:fixed;inset:0;z-index:20;background:var(--pink);pointer-events:none';
+    box.style.cssText = 'display:block;position:fixed;inset:0;z-index:20;background:var(--wine);pointer-events:none';
     sq.remove();
     root.classList.remove('intro-on');
     box.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }],
