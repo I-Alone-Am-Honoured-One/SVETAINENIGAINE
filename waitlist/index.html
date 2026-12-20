@@ -48,8 +48,10 @@ body{display:flex;flex-direction:column;height:100svh;overflow:hidden}
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar{background:rgba(253,238,238,.94)}}
 .bar img{width:148px;height:auto}
-.pill{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:10px;background:var(--wine);color:var(--cream);font:600 15px/1 Barlow,sans-serif;text-decoration:none;transition:background-color .2s var(--ease),transform .1s var(--ease);user-select:none}
-.pill:hover{background:var(--wine-2)}
+.lang{display:flex;gap:2px;padding:3px;border-radius:12px;background:rgba(114,0,25,.08)}
+.lang button{height:34px;min-width:44px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--wine);font:600 14px/1 Barlow,sans-serif;letter-spacing:.02em;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.lang button:hover{background:rgba(114,0,25,.08)}
+.lang button[aria-pressed="true"]{background:var(--wine);color:var(--cream);cursor:default}
 
 /* ticker */
 .tick{overflow:hidden;background:var(--wine);color:var(--cream);padding:14px 0}
@@ -87,7 +89,7 @@ h1 .ln{display:block}
 .field input::placeholder{color:#9C8487}
 .field button{flex:none;border:0;border-radius:10px;padding:0 24px;height:48px;background:var(--wine);color:var(--cream);font:600 17px/1 Barlow,sans-serif;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),transform .1s var(--ease)}
 .field button:hover{background:var(--wine-2)}
-.field button:active,.pill:active{transform:scale(.97);background:#5A0014}
+.field button:active{transform:scale(.97);background:#5A0014}
 .field button:disabled{opacity:.7;cursor:default}
 .field button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .note{margin-top:12px;font-size:15px;color:var(--ink-2)}
@@ -100,7 +102,7 @@ h1 .ln{display:block}
   body{font-size:16px}
   .bar{height:56px;padding:0 16px}
   .bar img{width:120px}
-  .pill{height:36px;padding:0 16px;font-size:14px}
+  .lang button{height:30px;min-width:40px;padding:0 10px;font-size:13px}
   .tick{padding:10px 0}
   .tick span{font-size:15px;gap:14px;padding-right:14px}
   .tick i{width:8px;height:8px;border-radius:2px}
@@ -134,29 +136,72 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
 
 <div class="intro" aria-hidden="true"><div class="sq"></div></div>
 
-<nav class="bar"><img src="../assets/img/logo.webp" alt="Bites &amp; Gains" width="760" height="188"><a class="pill" href="#email">Join</a></nav>
+<nav class="bar"><img src="../assets/img/logo.webp" alt="Bites &amp; Gains" width="760" height="188"><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button><button type="button" data-l="lt" lang="lt" aria-pressed="false">LT</button></div></nav>
 
 <header class="hero">
   <div class="hero-text">
     <div class="hero-body">
-      <h1 class="d"><span class="ln"><span>Small squares.</span></span><span class="ln"><span>Big protein.</span></span></h1>
-      <p class="lead">Raspberry milkshake gummies with 25.0g protein and under 1g sugar per pouch.</p>
+      <h1 class="d"><span class="ln"><span data-t="h1a">Small squares.</span></span><span class="ln"><span data-t="h1b">Big protein.</span></span></h1>
+      <p class="lead" data-t="lead">Raspberry milkshake gummies with 25.0g protein and under 1g sugar per pouch.</p>
       <form class="join" novalidate>
         <div class="field">
-          <input id="email" type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email" required>
-          <button type="submit">Join the waitlist</button>
+          <input id="email" type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email" data-t-ph="ph" required>
+          <button type="submit" data-t="btn">Join the waitlist</button>
         </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="note" aria-live="polite">One email, when we launch</p>
+        <p class="note" aria-live="polite" data-t="note">One email, when we launch</p>
       </form>
     </div>
   </div>
   <div class="hero-photo">
-    <img src="img/hero.webp?v=2" srcset="img/hero-600.webp?v=2 600w, img/hero.webp?v=2 1122w" sizes="(max-width:860px) 100vw, 50vw" alt="Woman biting a red Bites &amp; Gains gummy" width="1122" height="1402">
+    <img src="img/hero.webp?v=2" srcset="img/hero-600.webp?v=2 600w, img/hero.webp?v=2 1122w" sizes="(max-width:860px) 100vw, 50vw" alt="Woman biting a red Bites &amp; Gains gummy" data-t-alt="alt" width="1122" height="1402">
   </div>
 </header>
 
-<div class="tick" aria-hidden="true"><div><span>25.0g protein<i></i>Under 1g sugar<i></i>Raspberry milkshake<i></i>20 squares a pouch<i></i></span><span>25.0g protein<i></i>Under 1g sugar<i></i>Raspberry milkshake<i></i>20 squares a pouch<i></i></span><span>25.0g protein<i></i>Under 1g sugar<i></i>Raspberry milkshake<i></i>20 squares a pouch<i></i></span><span>25.0g protein<i></i>Under 1g sugar<i></i>Raspberry milkshake<i></i>20 squares a pouch<i></i></span></div></div>
+<div class="tick" aria-hidden="true"><div></div></div>
+
+<script>
+// EN / LT. Same saved choice as the main site (bg-lang); first visit follows the browser.
+var STR = {
+  en: { title: 'Bites & Gains · Join the waitlist', h1a: 'Small squares.', h1b: 'Big protein.',
+    lead: 'Raspberry milkshake gummies with 25.0g protein and under 1g sugar per pouch.',
+    ph: 'Your email', btn: 'Join the waitlist', note: 'One email, when we launch',
+    bad: 'That email doesn’t look right', ok: 'You’re on the list', err: 'Something went wrong. Try again in a minute',
+    alt: 'Woman biting a red Bites & Gains gummy', lang: 'Language',
+    tick: ['25.0g protein', 'Under 1g sugar', 'Raspberry milkshake', '20 squares a pouch'] },
+  lt: { title: 'Bites & Gains · Laukiančiųjų sąrašas', h1a: 'Maži kubeliai.', h1b: 'Daug baltymų.',
+    lead: 'Aviečių pieno kokteilio skonio guminukai. Pakelyje 25.0g baltymų ir mažiau nei 1g cukraus.',
+    ph: 'Jūsų el. paštas', btn: 'Noriu būti sąraše', note: 'Parašysime vieną kartą, kai pradėsime prekybą',
+    bad: 'Patikrinkite el. pašto adresą', ok: 'Jūs sąraše', err: 'Nepavyko. Pabandykite po minutės',
+    alt: 'Moteris kanda raudoną Bites & Gains guminuką', lang: 'Kalba',
+    tick: ['25.0g baltymų', 'Mažiau nei 1g cukraus', 'Aviečių pieno kokteilis', '20 kubelių pakelyje'] }
+};
+var LANG = 'en';
+function T(k) { return STR[LANG][k]; }
+function setLang(l) {
+  LANG = STR[l] ? l : 'en';
+  var d = STR[LANG], q = function (sel) { return document.querySelectorAll(sel); };
+  document.documentElement.lang = LANG;
+  document.title = d.title;
+  q('[data-t]').forEach(function (e) { e.textContent = d[e.dataset.t]; });
+  q('[data-t-ph]').forEach(function (e) { e.placeholder = d[e.dataset.tPh]; e.setAttribute('aria-label', d.ph); });
+  q('[data-t-alt]').forEach(function (e) { e.alt = d[e.dataset.tAlt]; });
+  q('.lang').forEach(function (e) { e.setAttribute('aria-label', d.lang); });
+  q('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === LANG); });
+  var row = '<span>' + d.tick.map(function (t) { return t + '<i></i>'; }).join('') + '</span>';
+  document.querySelector('.tick div').innerHTML = row + row + row + row;
+  q('form.join').forEach(function (f) { f.classList.remove('err'); if (!f.classList.contains('done')) f.querySelector('.note').textContent = d.note; else f.querySelector('.note').textContent = d.ok; });
+}
+(function () {
+  var l = null;
+  try { l = localStorage.getItem('bg-lang'); } catch (e) {}
+  if (!l) l = (navigator.language || '').slice(0, 2).toLowerCase() === 'lt' ? 'lt' : 'en';
+  setLang(l);
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.l); try { localStorage.setItem('bg-lang', LANG); } catch (e) {} });
+  });
+})();
+</script>
 
 <script>
 (function () {
@@ -187,23 +232,22 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
 </script>
 <script>
 // The bar's Join just puts you in the email field.
-document.querySelector('.bar .pill').addEventListener('click', function (e) { e.preventDefault(); document.getElementById('email').focus(); });
 // Posts to the Cloudflare Pages Function at /api/subscribe (saves to KV).
 document.querySelectorAll('form.join').forEach(function (f) {
-  var note = f.querySelector('.note'), btn = f.querySelector('button'), base = note.textContent;
+  var note = f.querySelector('.note'), btn = f.querySelector('button');
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var email = f.email.value.trim();
     f.classList.remove('err');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { f.classList.add('err'); note.textContent = 'That email doesn’t look right'; f.email.focus(); return; }
-    var data = new FormData(f); data.set('email', email); data.set('lang', 'en'); data.set('page', 'waitlist');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { f.classList.add('err'); note.textContent = T('bad'); f.email.focus(); return; }
+    var data = new FormData(f); data.set('email', email); data.set('lang', document.documentElement.lang); data.set('page', 'waitlist');
     btn.disabled = true;
     fetch('/api/subscribe', { method: 'POST', body: data })
-      .then(function (r) { if (!r.ok) throw 0; f.classList.add('done'); note.textContent = 'You’re on the list'; })
-      .catch(function () { f.classList.add('err'); note.textContent = 'Something went wrong. Try again in a minute'; })
+      .then(function (r) { if (!r.ok) throw 0; f.classList.add('done'); note.textContent = T('ok'); })
+      .catch(function () { f.classList.add('err'); note.textContent = T('err'); })
       .finally(function () { btn.disabled = false; });
   });
-  f.email.addEventListener('input', function () { if (f.classList.contains('err')) { f.classList.remove('err'); note.textContent = base; } });
+  f.email.addEventListener('input', function () { if (f.classList.contains('err')) { f.classList.remove('err'); note.textContent = T('note'); } });
 });
 </script>
 </body>
