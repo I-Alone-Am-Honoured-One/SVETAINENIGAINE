@@ -27,12 +27,17 @@ th{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em;
 tr:last-child td{border-bottom:0}
 td.email{font-weight:600;word-break:break-all}
 td.when{white-space:nowrap;color:var(--muted)}
+td.act{text-align:right;white-space:nowrap}
+.del{font-size:13px;padding:5px 12px;border-color:#c9a7a3;color:var(--muted)}
+.del.yes{background:var(--wine);border-color:var(--wine);color:#fff}
+.ask{font-size:13px;color:var(--wine);font-weight:600;margin-right:6px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:#fbe7e4;color:var(--wine);margin-right:4px}
 @media (max-width:560px){
   thead{display:none}
   table,tbody,tr,td{display:block;width:100%}
   tr{padding:10px 12px;border-bottom:1px solid var(--line)}
   td{padding:2px 0;border:0}
+  td.act{text-align:left;padding-top:8px}
 }
 </style>
 </head>
@@ -47,7 +52,7 @@ td.when{white-space:nowrap;color:var(--muted)}
   <input type="search" id="q" placeholder="Search emails" aria-label="Search emails">
   <p class="msg" id="msg">Loading…</p>
   <table id="table" hidden>
-    <thead><tr><th>Email</th><th>Signed up (Vilnius time)</th><th>Details</th></tr></thead>
+    <thead><tr><th>Email</th><th>Signed up (Vilnius time)</th><th>Details</th><th></th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
 </main>
@@ -55,7 +60,7 @@ td.when{white-space:nowrap;color:var(--muted)}
 (function () {
   // The key lives only in the link's #fragment, which browsers never send to the server.
   var key = decodeURIComponent((location.hash || '').slice(1));
-  var rows = [], $ = function (id) { return document.getElementById(id); };
+  var rows = [], asking = null, $ = function (id) { return document.getElementById(id); };
   var fmt = new Intl.DateTimeFormat('lt-LT', { timeZone: 'Europe/Vilnius', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function when(at) { var d = new Date(at); return isNaN(d) ? '' : fmt.format(d); }
@@ -65,7 +70,10 @@ td.when{white-space:nowrap;color:var(--muted)}
     $('count').textContent = rows.length + (rows.length === 1 ? ' sign-up' : ' sign-ups');
     $('rows').innerHTML = list.map(function (r) {
       var tags = [r.lang ? r.lang.toUpperCase() : '', r.country || '', r.page || ''].filter(Boolean).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
-      return '<tr><td class="email">' + esc(r.email) + '</td><td class="when">' + esc(when(r.at)) + '</td><td>' + tags + '</td></tr>';
+      var act = asking === r.email
+        ? '<span class="ask">Delete this email?</span><button type="button" class="del yes" data-yes="' + esc(r.email) + '">Yes, delete</button> <button type="button" class="del" data-no="1">Cancel</button>'
+        : '<button type="button" class="del" data-ask="' + esc(r.email) + '">Delete</button>';
+      return '<tr><td class="email">' + esc(r.email) + '</td><td class="when">' + esc(when(r.at)) + '</td><td>' + tags + '</td><td class="act">' + act + '</td></tr>';
     }).join('');
     $('table').hidden = list.length === 0;
     $('msg').textContent = rows.length === 0 ? 'No sign-ups yet.' : (list.length === 0 ? 'No email matches that search.' : '');
@@ -86,7 +94,19 @@ td.when{white-space:nowrap;color:var(--muted)}
     a.download = 'bites-gains-waitlist-' + new Date().toISOString().slice(0, 10) + '.csv';
     document.body.appendChild(a); a.click(); a.remove();
   };
-  $('refresh').onclick = load;
+  // Delete: first press asks, second press ("Yes, delete") removes it for good.
+  $('rows').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ask) { asking = b.dataset.ask; render(); return; }
+    if (b.dataset.no) { asking = null; render(); return; }
+    if (b.dataset.yes) {
+      var email = b.dataset.yes; b.disabled = true; b.textContent = 'Deleting…';
+      fetch('/api/signups?email=' + encodeURIComponent(email), { method: 'DELETE', headers: { authorization: 'Bearer ' + key } })
+        .then(function (r) { if (!r.ok) throw 0; rows = rows.filter(function (x) { return x.email !== email; }); asking = null; render(); })
+        .catch(function () { asking = null; render(); $('msg').textContent = 'Could not delete that one. Try again.'; });
+    }
+  };
+  $('refresh').onclick = function () { asking = null; load(); };
   $('q').oninput = render;
   load();
 })();
