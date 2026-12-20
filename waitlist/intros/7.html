@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro 7 · Blinds</title><meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/img/icon-64.png">
+<link rel="stylesheet" href="common.css?v=1">
+<style>
+body{background:var(--blush)}
+.ph{position:absolute;inset:0;background:url(../img/hero.webp?v=2) 50% 30%/cover}
+.bl{position:absolute;inset:0;display:flex;flex-direction:column}
+.bl i{flex:1;margin:-1px 0;animation:open .8s var(--snap) calc(1.4s + var(--d)) forwards}
+.t{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:clamp(44px,13vw,140px);color:var(--wine);animation:out .3s ease 1.35s forwards}
+.lab{position:absolute;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));padding:16px 18px;border-radius:18px;background:rgba(253,238,238,.6);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:var(--wine);font-size:clamp(26px,7vw,52px);animation:up .7s var(--soft) 2.4s both}
+.lab span{display:block;margin-top:6px;font:600 15px/1.2 Barlow,sans-serif;text-transform:none;letter-spacing:0;color:var(--ink)}
+@keyframes open{to{transform:translateX(var(--x))}}
+@keyframes out{to{opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+</style></head>
+<body data-n="7" data-len="4300">
+<div class="stage">
+<div class="ph"></div><div class="bl"><i style="--d:0.00s;background:var(--wine);--x:101%"></i><i style="--d:0.05s;background:var(--pink);--x:-101%"></i><i style="--d:0.10s;background:var(--red);--x:101%"></i><i style="--d:0.15s;background:var(--cream);--x:-101%"></i><i style="--d:0.20s;background:var(--wine);--x:101%"></i><i style="--d:0.25s;background:var(--pink);--x:-101%"></i><i style="--d:0.30s;background:var(--red);--x:101%"></i><i style="--d:0.35s;background:var(--cream);--x:-101%"></i></div><p class="d t"><b style="font-weight:400;background:var(--cream);padding:.12em .2em .02em;border-radius:.12em">Raspberry<br>milkshake.</b></p><p class="d lab">25.0<span class=lo>g</span> protein<span>Raspberry milkshake protein gummies</span></p>
+</div>
+
+<script src="common.js?v=1"></script>
+</body></html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro 6 · Split</title><meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/img/icon-64.png">
+<link rel="stylesheet" href="common.css?v=1">
+<style>
+body{background:var(--blush)}
+.ph{position:absolute;inset:0;background:url(../img/hero.webp?v=2) 50% 30%/cover;animation:zoom 4.2s ease-out both}
+.door{position:absolute;left:0;right:0;height:50.5%;display:flex;align-items:center;padding:0 7vw;font-size:clamp(52px,15vw,170px)}
+.a{top:0;background:var(--wine);color:var(--cream);animation:inL .6s var(--snap) both,upA .9s var(--snap) 2.3s forwards}
+.b{bottom:0;background:var(--pink);color:var(--wine);justify-content:flex-end;text-align:right;animation:inR .6s var(--snap) .35s both,downB .9s var(--snap) 2.3s forwards}
+@keyframes inL{from{transform:translateX(-100%)}}@keyframes inR{from{transform:translateX(100%)}}
+@keyframes upA{to{transform:translateY(-101%)}}@keyframes downB{to{transform:translateY(101%)}}
+@keyframes zoom{from{transform:scale(1.25)}to{transform:scale(1)}}
+</style></head>
+<body data-n="6" data-len="4300">
+<div class="stage">
+<div class="ph"></div><div class="door a d">Small<br>squares.</div><div class="door b d">Big<br>protein.</div>
+</div>
+
+<script src="common.js?v=1"></script>
+</body></html>

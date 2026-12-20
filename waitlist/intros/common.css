@@ -1,0 +1,29 @@
+@font-face{font-family:"BG Display";src:url(../../assets/fonts/BitesGainsDisplay-Regular.woff2) format("woff2");font-display:block}
+@font-face{font-family:Barlow;src:url(../../assets/fonts/Barlow-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Barlow;src:url(../../assets/fonts/Barlow-SemiBold.woff2) format("woff2");font-weight:600}
+:root{--cream:#FDEEEE;--blush:#FAD8D5;--wine:#720019;--pink:#F874A5;--red:#FF004E;--ink:#141414;--soft:cubic-bezier(.22,1,.36,1);--snap:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{height:100svh;overflow:hidden;font:400 16px/1.4 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+img{display:block;max-width:100%}
+.d{font-family:"BG Display",sans-serif;font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
+.stage{position:fixed;inset:0;overflow:hidden;cursor:pointer}
+/* end card: where every intro lands */
+.end{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center;background:var(--cream);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+.end img{width:min(64vw,300px)}
+.end p{font:400 clamp(30px,9vw,56px)/.95 "BG Display",sans-serif;text-transform:uppercase;color:var(--wine)}
+.end p span{color:var(--pink)}
+.end small{font-size:15px;color:#5E3B40}
+.end a{margin-top:8px;display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;background:var(--wine);color:var(--cream);font:600 16px/1 Barlow,sans-serif;text-decoration:none}
+body.done .end{opacity:1;visibility:visible;transition:opacity .5s ease}
+/* rating UI */
+.ui{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px;pointer-events:none}
+.ui>*{pointer-events:auto}
+.num{display:flex;align-items:center;justify-content:center;min-width:56px;height:40px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font:400 22px/1 "BG Display",sans-serif}
+.btns{display:flex;gap:6px}
+.btns a,.btns button{display:flex;align-items:center;height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(20,20,20,.72);color:#fff;font:600 14px/1 Barlow,sans-serif;text-decoration:none;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+body:not(.go) .stage *{animation-play-state:paused!important}
+.lo{text-transform:none}
+.lab span.lo,.t .lo{display:inline!important;font:inherit!important;margin:0!important;color:inherit!important}
+.r span.lo{display:inline;padding:0}
