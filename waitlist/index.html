@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bites &amp; Gains · Join the waitlist</title>
 <meta name="description" content="Raspberry milkshake protein gummies from Lithuania. Join the waitlist.">
-<meta name="theme-color" content="#FDEEEE">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:title" content="Bites &amp; Gains · Protein gummies">
 <meta property="og:description" content="Raspberry milkshake protein gummies. Join the waitlist.">
 <meta property="og:image" content="img/hero-600.webp?v=2">
@@ -29,31 +29,32 @@
   --ink-2:#5E3B40;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
+/* Brite's logic: a white page and black type stay quiet, the colour comes from the photo
+   and from one saturated band. No tinted backgrounds, no colour-on-colour text. */
+html{--side:#fff;--t1:var(--ink);--t2:var(--ink);--btn:var(--ink);--btn-t:#fff;--note:#7A7A7A}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 :focus{outline:none}
-:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
-.bar :focus-visible{outline-color:var(--wine)}
+:focus-visible{outline:2px solid var(--btn);outline-offset:3px}
+.bar :focus-visible{outline-color:var(--ink)}
 button,input{-webkit-appearance:none;appearance:none;font:inherit}
 input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fff inset;-webkit-text-fill-color:var(--ink)}
 html{-webkit-text-size-adjust:100%}
-body{font:400 17px/1.45 Barlow,system-ui,sans-serif;color:var(--cream);background:var(--wine);-webkit-font-smoothing:antialiased;height:100svh;overflow:hidden}
+body{font:400 17px/1.45 Barlow,system-ui,sans-serif;color:var(--t1);background:var(--side);-webkit-font-smoothing:antialiased;height:100svh;overflow:hidden;display:flex;flex-direction:column}
 img{display:block;max-width:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hp{position:absolute;left:-9999px}
 
 /* bar */
 .bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 32px;
-  background:rgba(253,238,238,.8);border-bottom:.5px solid rgba(114,0,25,.12);
-  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar{background:rgba(253,238,238,.96)}}
+  background:#fff;border-bottom:1px solid #EAEAEA}
 .bar img{width:148px;height:auto}
-.lang{display:flex;gap:2px;padding:3px;border-radius:12px;background:rgba(114,0,25,.08)}
-.lang button{height:34px;min-width:44px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--wine);font-weight:600;font-size:14px;letter-spacing:.02em;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
-.lang button:hover{background:rgba(114,0,25,.08)}
-.lang button[aria-pressed="true"]{background:var(--wine);color:var(--cream);cursor:default}
+.lang{display:flex;gap:2px;padding:3px;border-radius:12px;background:#F2F2F2}
+.lang button{height:34px;min-width:44px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--ink);font-weight:600;font-size:14px;letter-spacing:.02em;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.lang button:hover{background:#E6E6E6}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff;cursor:default}
 
 /* layout: photo | poster column */
-.page{display:grid;grid-template-columns:auto minmax(0,1fr);height:100%}
+.page{display:grid;grid-template-columns:auto minmax(0,1fr);flex:1;min-height:0;padding-top:64px}
 .photo{position:relative;height:100%;aspect-ratio:1122/1402;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .side{display:flex;flex-direction:column;justify-content:center;padding:96px 64px 48px;max-width:720px}
@@ -61,32 +62,33 @@ img{display:block;max-width:100%}
 /* the pack boxes, as on the banner */
 .boxes{display:grid;gap:0}
 .side{container-type:inline-size}
-.box{font:400 min(84px,13.2cqi)/.92 "BG Display",Barlow,sans-serif;text-transform:uppercase;white-space:nowrap;color:var(--cream);letter-spacing:-.01em}
-.box+.box{color:var(--pink)}
+.box{font:400 min(84px,13.2cqi)/.92 "BG Display",Barlow,sans-serif;text-transform:uppercase;white-space:nowrap;color:var(--t1);letter-spacing:-.01em}
+.box+.box{color:var(--t2)}
 
 /* form */
 .join{margin-top:40px}
 .field{display:flex;gap:8px}
-.field input{flex:1;min-width:0;height:56px;padding:0 20px;border:0;border-radius:6px;background:var(--cream);color:var(--ink);font-size:17px}
-.field input::placeholder{color:#9C8487}
-.field input:focus{box-shadow:0 0 0 2px var(--pink)}
-.field button{flex:none;height:56px;padding:0 28px;border:0;border-radius:6px;background:var(--pink);color:var(--wine);font-weight:600;font-size:17px;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),transform .1s var(--ease)}
-.field button:hover{background:#FA8DB5}
-.field button:active{transform:scale(.98);background:#E9669A}
+.field input{flex:1;min-width:0;height:56px;padding:0 20px;border:0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #C7C7C7;color:var(--ink);font-size:17px}
+.field input::placeholder{color:#7A7A7A}
+.field input:focus{box-shadow:inset 0 0 0 2px var(--ink)}
+.field button{flex:none;height:56px;padding:0 28px;border:0;border-radius:6px;background:var(--btn);color:var(--btn-t);font-weight:600;font-size:17px;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),transform .1s var(--ease)}
+.field button:hover{filter:brightness(1.08)}
+.field button:active{transform:scale(.98);filter:brightness(.92)}
 .field button:disabled{opacity:.7;cursor:default}
-.note{margin-top:12px;font-size:15px;color:rgba(253,238,238,.72)}
+.note{margin-top:12px;font-size:15px;color:var(--note)}
 .join.done .field{display:none}
-.join.done .note{margin-top:0;font:400 32px/1.1 "BG Display",sans-serif;color:var(--cream)}
-.join.err .note{color:var(--pink)}
+.join.done .note{margin-top:0;font:400 32px/1.1 "BG Display",sans-serif;color:var(--t1)}
+.join.err .note{color:#C4002F}
 
-.sign{margin-top:32px;font:400 18px/1 "BG Display",sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--pink)}
+.band{flex:none;display:flex;justify-content:center;align-items:center;gap:20px;height:56px;padding:0 16px;background:var(--pink);color:var(--ink);font:400 20px/1 "BG Display",sans-serif;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
+.band i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--ink)}
 
 /* intro (~2 s, once per visit, tap or key to skip): a gummy-sized burgundy square sits
    still, grows until it covers the screen, then the burgundy lifts away like a lid and the
    page is already there underneath. No text, no fades, no blur. */
 .intro{display:none}
-html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--cream);cursor:pointer;user-select:none;-webkit-user-select:none}
-.intro .sq{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:7px;background:var(--wine);will-change:transform}
+html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hidden;background:#fff;cursor:pointer;user-select:none;-webkit-user-select:none}
+.intro .sq{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:7px;background:var(--pink);will-change:transform}
 
 @media (max-width:1100px) and (min-width:861px){
   .side{padding:96px 40px 40px}
@@ -97,16 +99,18 @@ html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hi
   .bar{height:56px;padding:0 16px}
   .bar img{width:120px}
   .lang button{height:30px;min-width:40px;padding:0 10px;font-size:13px}
-  .page{display:flex;flex-direction:column}
+  .page{display:flex;flex-direction:column;padding-top:56px}
   .photo{flex:1;min-height:0;height:auto;aspect-ratio:auto}
-  .photo img{object-position:50% 0}
+  .photo img{object-position:50% 0;-webkit-mask-image:none;mask-image:none}
   .side{flex:none;padding:20px 16px 16px;max-width:none}
   .join{margin-top:16px}
   .join{margin-top:12px}
   .field{flex-direction:column}
   .field input,.field button{flex:none;height:52px;width:100%;font-size:16px}
   .note{text-align:center;font-size:14px;margin-top:10px}
-  .sign{display:none}
+  .band{height:44px;gap:10px;font-size:min(15px,3.6vw)}
+  .band i{width:7px;height:7px;border-radius:2px}
+  .band .b3,.band .i3{display:none}
   .intro .sq{width:24px;height:24px;margin:-12px;border-radius:6px}
 }
 @media (max-width:860px) and (max-height:720px){
@@ -118,6 +122,7 @@ html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hi
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>
+try{var c=new URLSearchParams(location.search).get('c');if(c)document.documentElement.dataset.c=c}catch(e){}
 // Intro plays once per visit; never with reduced motion.
 try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('bgIntro'))document.documentElement.classList.add('intro-on')}catch(e){}
 </script>
@@ -146,20 +151,21 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="note" aria-live="polite" data-t="note">The first pouches go to the list</p>
     </form>
-    <p class="sign" data-t="sign">Protein gummies</p>
   </section>
 </main>
+
+<p class="band"><span data-t="s1">Protein gummies</span><i></i><span data-t="s2">Raspberry milkshake</span><i class="i3"></i><span class="b3" data-t="s3">From Lithuania</span></p>
 
 <script>
 // EN / LT. Same saved choice as the main site (bg-lang); first visit follows the browser.
 var STR = {
   en: { title: 'Bites & Gains · Join the waitlist', h1: 'Bites & Gains protein gummies waitlist',
-    b1: 'Small squares.', b2: 'Big protein.', sign: 'Protein gummies',
+    b1: 'Small squares.', b2: 'Big protein.', s1: 'Protein gummies', s2: 'Raspberry milkshake', s3: 'From Lithuania',
     ph: 'Your email', btn: 'Join the waitlist', note: 'The first pouches go to the list',
     bad: 'That email doesn’t look right', ok: 'You’re on the list', err: 'Something went wrong. Try again in a minute',
     alt: 'Woman biting a red Bites & Gains gummy', lang: 'Language' },
   lt: { title: 'Bites & Gains · Laukiančiųjų sąrašas', h1: 'Bites & Gains baltyminių guminukų laukiančiųjų sąrašas',
-    b1: 'Maži kubeliai.', b2: 'Daug baltymų.', sign: 'Baltyminiai guminukai',
+    b1: 'Maži kubeliai.', b2: 'Daug baltymų.', s1: 'Baltyminiai guminukai', s2: 'Aviečių pieno kokteilis', s3: 'Iš Lietuvos',
     ph: 'Jūsų el. paštas', btn: 'Noriu būti sąraše', note: 'Pirmieji pakeliai keliaus sąraše esantiems',
     bad: 'Patikrinkite el. pašto adresą', ok: 'Jūs sąraše', err: 'Nepavyko. Pabandykite po minutės',
     alt: 'Moteris kanda raudoną Bites & Gains guminuką', lang: 'Kalba' }
@@ -200,7 +206,7 @@ function setLang(l) {
     if (leaving) return; leaving = true;
     if (grow) grow.cancel();
     try { sessionStorage.setItem('bgIntro', '1'); } catch (e) {}
-    box.style.cssText = 'display:block;position:fixed;inset:0;z-index:20;background:var(--wine);pointer-events:none';
+    box.style.cssText = 'display:block;position:fixed;inset:0;z-index:20;background:var(--pink);pointer-events:none';
     sq.remove();
     root.classList.remove('intro-on');
     box.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }],
