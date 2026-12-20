@@ -79,8 +79,17 @@ img{display:block;max-width:100%}
 .field button:active{transform:scale(.98);filter:brightness(.92)}
 .field button:disabled{opacity:.7;cursor:default}
 .note{margin-top:12px;max-width:52ch;font-size:14px;line-height:1.4;color:var(--note);text-wrap:pretty}
-.join.done .field{display:none}
-.join.done .note{margin-top:0;font:900 32px/1.1 Gabarito,sans-serif;color:var(--t1)}
+/* sign-up done: the button folds into a burgundy square, a tick draws in, the thanks slides in */
+.field{position:relative}
+.field button.busy{color:transparent;position:relative}
+.field button.busy::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:2px;background:var(--btn-t);animation:busy .9s var(--ease) infinite alternate}
+@keyframes busy{from{opacity:.25}}
+.done-row{position:absolute;inset:0;display:none;align-items:center;pointer-events:none}
+.join.done .done-row{display:flex}
+.done-row .sq{position:absolute;display:grid;place-items:center;border-radius:6px;background:var(--btn)}
+.done-row svg{width:44%;height:44%;fill:none;stroke:var(--btn-t);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.done-row path{stroke-dasharray:24;stroke-dashoffset:24}
+.done-row b{position:absolute;top:0;display:flex;align-items:center;white-space:nowrap;font:900 24px/1.1 Gabarito,sans-serif;color:var(--t1);opacity:0}
 .join.err .note{color:#C4002F}
 
 .band{flex:none;display:flex;align-items:center;height:56px;background:var(--side);border-top:1px solid rgba(114,0,25,.1);color:var(--k);font:900 19px/1 Gabarito,sans-serif;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden}
@@ -153,6 +162,7 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
       <div class="field">
         <input id="email" type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email" data-t-ph="ph" required>
         <button type="submit" data-t="btn">Join the waitlist</button>
+        <div class="done-row" aria-hidden="true"><span class="sq"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18.5 8"/></svg></span><b></b></div>
       </div>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="note" aria-live="polite" data-t="note">The first pouches go to the list</p>
@@ -168,12 +178,12 @@ var STR = {
   en: { title: 'Bites & Gains · Join the waitlist', h1: 'Bites & Gains protein gummies waitlist',
     b1: 'Small squares.', b2: 'Big protein.', s1: 'Protein gummies', s2: 'Raspberry milkshake', s3: 'From Lithuania',
     ph: 'Your email', btn: 'Join the waitlist', note: 'We only use your email to tell you when the first pouches are ready. Reply to any email to unsubscribe.', many: 'Too many tries. Wait a minute and try again',
-    bad: 'That email doesn’t look right', ok: 'You’re on the list', err: 'Something went wrong. Try again in a minute',
+    bad: 'That email doesn’t look right', ok: 'Thanks, you’re on the list', err: 'Something went wrong. Try again in a minute',
     alt: 'Woman biting a red Bites & Gains gummy', lang: 'Language' },
   lt: { title: 'Bites & Gains · Laukiančiųjų sąrašas', h1: 'Bites & Gains baltyminių guminukų laukiančiųjų sąrašas',
     b1: 'Maži kubeliai.', b2: 'Daug baltymų.', s1: 'Baltyminiai guminukai', s2: 'Aviečių pieno kokteilio skonio', s3: 'Iš Lietuvos',
     ph: 'El. pašto adresas', btn: 'Užsiregistruoti', note: 'El. paštą naudosime tik tam, kad praneštume, kai bus pirmieji pakeliai. Norėdami atsisakyti, atsakykite į bet kurį laišką.', many: 'Per daug bandymų. Palaukite minutę ir bandykite dar kartą',
-    bad: 'Patikrinkite el. pašto adresą', ok: 'Jūs jau sąraše', err: 'Nepavyko. Pabandykite po minutės',
+    bad: 'Patikrinkite el. pašto adresą', ok: 'Ačiū, jūs sąraše', err: 'Nepavyko. Pabandykite po minutės',
     alt: 'Moteris kanda raudoną Bites & Gains guminuką', lang: 'Kalba' }
 };
 var LANG = 'en';
@@ -190,7 +200,7 @@ function setLang(l) {
   q('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === LANG); });
   var g = '<span class="grp">' + [d.s1, d.s2, d.s3].map(function (t) { return '<span>' + t + '</span><i></i>'; }).join('') + '</span>';
   document.querySelector('.band .track').innerHTML = g + g + g + g;
-  q('form.join').forEach(function (f) { f.classList.remove('err'); f.querySelector('.note').textContent = f.classList.contains('done') ? d.ok : d.note; });
+  q('form.join').forEach(function (f) { f.classList.remove('err'); f.querySelector('.note').textContent = d.note; var b = f.querySelector('.done-row b'); if (b) b.textContent = d.ok; });
 }
 (function () {
   var l = null;
@@ -233,20 +243,54 @@ function setLang(l) {
 // The bar's Join just puts you in the email field.
 // Posts to the Cloudflare Pages Function at /api/subscribe (saves to KV).
 document.querySelectorAll('form.join').forEach(function (f) {
-  var note = f.querySelector('.note'), btn = f.querySelector('button');
+  var note = f.querySelector('.note'), btn = f.querySelector('button'), field = f.querySelector('.field');
+  var row = f.querySelector('.done-row'), sq = row.querySelector('.sq'), tick = row.querySelector('path'), thanks = row.querySelector('b');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var E = 'cubic-bezier(.65,0,.35,1)', OUT = 'cubic-bezier(.2,.7,.2,1)';
+  function anim(el, kf, o) {
+    if (calm || !el.animate) { var last = kf[kf.length - 1]; for (var k in last) el.style[k] = last[k]; return; }
+    o.fill = 'both'; el.animate(kf, o);
+  }
+  // message under the form: old text out, new text rises in
+  function say(text) {
+    if (note.textContent === text) return;
+    if (calm || !note.animate) { note.textContent = text; return; }
+    note.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: 'ease-out', fill: 'forwards' }).finished.then(function () {
+      note.textContent = text;
+      note.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: OUT, fill: 'forwards' });
+    });
+  }
+  function done() {
+    var fr = field.getBoundingClientRect(), br = btn.getBoundingClientRect(), h = br.height;
+    var from = 'translate(' + (br.left - fr.left) + 'px,' + (br.top - fr.top) + 'px)';
+    thanks.textContent = T('ok');
+    // the square starts exactly over the button, so the swap can't be seen
+    sq.style.cssText = 'left:0;top:0;width:' + br.width + 'px;height:' + h + 'px;transform:' + from;
+    thanks.style.left = (h + 16) + 'px'; thanks.style.height = h + 'px';
+    f.classList.add('done');
+    anim(f.email, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' });
+    anim(btn, [{ opacity: 1 }, { opacity: 0 }], { duration: 1, delay: 20 });
+    anim(sq, [{ width: br.width + 'px', transform: from }, { width: h + 'px', transform: 'translate(0px,0px)' }], { duration: 520, delay: 100, easing: E });
+    if (fr.height > h + 4) anim(field, [{ height: fr.height + 'px' }, { height: h + 'px' }], { duration: 520, delay: 100, easing: E });
+    anim(tick, [{ strokeDashoffset: 24 }, { strokeDashoffset: 0 }], { duration: 300, delay: 560, easing: OUT });
+    anim(thanks, [{ opacity: 0, transform: 'translateX(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 620, easing: OUT });
+    f.email.disabled = true; btn.disabled = true; btn.tabIndex = -1;
+    var live = document.createElement('p'); live.className = 'sr'; live.setAttribute('role', 'status'); f.appendChild(live);
+    setTimeout(function () { live.textContent = T('ok'); }, 50);
+  }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (f.classList.contains('done') || btn.classList.contains('busy')) return;
     var email = f.email.value.trim();
     f.classList.remove('err');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { f.classList.add('err'); note.textContent = T('bad'); f.email.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { f.classList.add('err'); say(T('bad')); f.email.focus(); return; }
     var data = new FormData(f); data.set('email', email); data.set('lang', document.documentElement.lang); data.set('page', 'waitlist');
-    btn.disabled = true;
+    btn.classList.add('busy');
     fetch('/api/subscribe', { method: 'POST', body: data })
-      .then(function (r) { if (r.status === 429) throw 'many'; if (r.status === 400) throw 'bad'; if (!r.ok) throw 0; f.classList.add('done'); note.textContent = T('ok'); })
-      .catch(function (k) { f.classList.add('err'); note.textContent = T(k === 'many' ? 'many' : k === 'bad' ? 'bad' : 'err'); })
-      .finally(function () { btn.disabled = false; });
+      .then(function (r) { if (r.status === 429) throw 'many'; if (r.status === 400) throw 'bad'; if (!r.ok) throw 0; btn.classList.remove('busy'); done(); })
+      .catch(function (k) { btn.classList.remove('busy'); f.classList.add('err'); say(T(k === 'many' ? 'many' : k === 'bad' ? 'bad' : 'err')); });
   });
-  f.email.addEventListener('input', function () { if (f.classList.contains('err')) { f.classList.remove('err'); note.textContent = T('note'); } });
+  f.email.addEventListener('input', function () { if (f.classList.contains('err')) { f.classList.remove('err'); say(T('note')); } });
 });
 </script>
 </body>
