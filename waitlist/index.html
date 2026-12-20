@@ -78,7 +78,7 @@ img{display:block;max-width:100%}
 .field button:hover{filter:brightness(1.08)}
 .field button:active{transform:scale(.98);filter:brightness(.92)}
 .field button:disabled{opacity:.7;cursor:default}
-.note{margin-top:12px;font-size:15px;color:var(--note)}
+.note{margin-top:12px;max-width:52ch;font-size:14px;line-height:1.4;color:var(--note);text-wrap:pretty}
 .join.done .field{display:none}
 .join.done .note{margin-top:0;font:900 32px/1.1 Gabarito,sans-serif;color:var(--t1)}
 .join.err .note{color:#C4002F}
@@ -114,7 +114,7 @@ html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hi
   .join{margin-top:12px}
   .field{flex-direction:column}
   .field input,.field button{flex:none;height:52px;width:100%;font-size:16px}
-  .note{text-align:center;font-size:14px;margin-top:10px}
+  .note{text-align:center;font-size:13px;margin:10px auto 0}
   .band{height:44px;font-size:15px}
   .band .grp{gap:14px;padding-right:14px}
   .band i{width:7px;height:7px;border-radius:2px}
@@ -123,8 +123,7 @@ html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hi
 @media (max-width:860px) and (max-height:720px){
   .box{font-size:min(44px,11.4cqi)}
   .field input,.field button{height:48px}
-  .note{display:none}
-  .join.done .note,.join.err .note{display:block}
+  .note{font-size:12px;margin-top:8px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -168,12 +167,12 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
 var STR = {
   en: { title: 'Bites & Gains · Join the waitlist', h1: 'Bites & Gains protein gummies waitlist',
     b1: 'Small squares.', b2: 'Big protein.', s1: 'Protein gummies', s2: 'Raspberry milkshake', s3: 'From Lithuania',
-    ph: 'Your email', btn: 'Join the waitlist', note: 'The first pouches go to the list',
+    ph: 'Your email', btn: 'Join the waitlist', note: 'We only use your email to tell you when the first pouches are ready. Reply to any email to unsubscribe.', many: 'Too many tries. Wait a minute and try again',
     bad: 'That email doesn’t look right', ok: 'You’re on the list', err: 'Something went wrong. Try again in a minute',
     alt: 'Woman biting a red Bites & Gains gummy', lang: 'Language' },
   lt: { title: 'Bites & Gains · Laukiančiųjų sąrašas', h1: 'Bites & Gains baltyminių guminukų laukiančiųjų sąrašas',
     b1: 'Maži kubeliai.', b2: 'Daug baltymų.', s1: 'Baltyminiai guminukai', s2: 'Aviečių pieno kokteilio skonio', s3: 'Iš Lietuvos',
-    ph: 'El. pašto adresas', btn: 'Užsiregistruoti', note: 'Pirmuosius pakelius gaus užsiregistravę',
+    ph: 'El. pašto adresas', btn: 'Užsiregistruoti', note: 'El. paštą naudosime tik tam, kad praneštume, kai bus pirmieji pakeliai. Norėdami atsisakyti, atsakykite į bet kurį laišką.', many: 'Per daug bandymų. Palaukite minutę ir bandykite dar kartą',
     bad: 'Patikrinkite el. pašto adresą', ok: 'Jūs jau sąraše', err: 'Nepavyko. Pabandykite po minutės',
     alt: 'Moteris kanda raudoną Bites & Gains guminuką', lang: 'Kalba' }
 };
@@ -243,8 +242,8 @@ document.querySelectorAll('form.join').forEach(function (f) {
     var data = new FormData(f); data.set('email', email); data.set('lang', document.documentElement.lang); data.set('page', 'waitlist');
     btn.disabled = true;
     fetch('/api/subscribe', { method: 'POST', body: data })
-      .then(function (r) { if (!r.ok) throw 0; f.classList.add('done'); note.textContent = T('ok'); })
-      .catch(function () { f.classList.add('err'); note.textContent = T('err'); })
+      .then(function (r) { if (r.status === 429) throw 'many'; if (r.status === 400) throw 'bad'; if (!r.ok) throw 0; f.classList.add('done'); note.textContent = T('ok'); })
+      .catch(function (k) { f.classList.add('err'); note.textContent = T(k === 'many' ? 'many' : k === 'bad' ? 'bad' : 'err'); })
       .finally(function () { btn.disabled = false; });
   });
   f.email.addEventListener('input', function () { if (f.classList.contains('err')) { f.classList.remove('err'); note.textContent = T('note'); } });

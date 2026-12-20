@@ -3,7 +3,7 @@
 // Each key is the email address, so the list in the Cloudflare dashboard
 // (Workers & Pages > KV > the namespace) reads as the sign-up list.
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[a-z]{2,}$/i;
 
 function json(body, status) {
   return new Response(JSON.stringify(body), {
@@ -30,6 +30,15 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: "bad request" }, 400);
   }
 
+  // simple rate limit: at most 10 sign-ups a minute from one address (KV keeps it about 2 minutes)
+  const ip = request.headers.get("cf-connecting-ip") || "";
+  if (ip) {
+    const rl = "rl:" + ip + ":" + Math.floor(Date.now() / 60000);
+    const n = parseInt((await env.SIGNUPS.get(rl)) || "0", 10);
+    if (n >= 10) return json({ ok: false, error: "too many" }, 429);
+    await env.SIGNUPS.put(rl, String(n + 1), { expirationTtl: 120 });
+  }
+
   email = String(email || "").trim().toLowerCase();
   if (email.length > 254 || !EMAIL.test(email)) return json({ ok: false, error: "invalid email" }, 400);
 
@@ -38,7 +47,7 @@ export async function onRequestPost({ request, env }) {
   if (!existing) {
     await env.SIGNUPS.put(key, JSON.stringify({
       email: email,
-      lang: String(lang || "").slice(0, 5),
+      lang: lang === "lt" ? "lt" : "en",
       page: String(page || "").slice(0, 100),
       country: (request.cf && request.cf.country) || "",
       at: new Date().toISOString(),
