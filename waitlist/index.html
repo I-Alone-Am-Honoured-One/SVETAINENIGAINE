@@ -6,7 +6,7 @@
 <title>Bites &amp; Gains · Join the waitlist</title>
 <meta name="description" content="Raspberry milkshake protein gummies. 25.0g protein and under 1g sugar per 80g pouch. Join the waitlist.">
 <meta name="theme-color" content="#FBDDD9">
-<meta property="og:title" content="Bites &amp; Gains · Small squares. Big protein.">
+<meta property="og:title" content="Bites &amp; Gains · Protein gummies">
 <meta property="og:description" content="Raspberry milkshake protein gummies. Join the waitlist.">
 <meta property="og:image" content="img/hero-600.webp?v=2">
 <link rel="icon" href="../assets/img/icon-64.png">
@@ -17,59 +17,68 @@
 @font-face{font-family:Barlow;src:url(../assets/fonts/Barlow-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Barlow;src:url(../assets/fonts/Barlow-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
 
+/* The page is the roll-up banner, made for a screen: the photo, two pink pack boxes, one form.
+   Background = the photo's own backdrop, so photo and page are one surface. */
 :root{
-  --blush:#FBDDD9;      /* sampled from the hero photo backdrop */
+  --blush:#FBDDD9;
   --cream:#FDEEEE;
   --wine:#720019;
   --wine-2:#8E0A28;
   --pink:#F874A5;
   --ink:#141414;
   --ink-2:#5E3B40;
-  --line:rgba(114,0,25,.14);
   --ease:cubic-bezier(.2,.7,.2,1);
-  --soft:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 :focus{outline:none}
 :focus-visible{outline:2px solid var(--wine);outline-offset:3px}
-a{color:inherit}
-button,input{-webkit-appearance:none;appearance:none}
+button,input{-webkit-appearance:none;appearance:none;font:inherit}
 input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fff inset;-webkit-text-fill-color:var(--ink)}
 html{-webkit-text-size-adjust:100%}
-body{font:400 18px/1.5 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+body{font:400 17px/1.45 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--blush);-webkit-font-smoothing:antialiased;height:100svh;overflow:hidden}
 img{display:block;max-width:100%}
-body{display:flex;flex-direction:column;height:100svh;overflow:hidden}
-.bar,.tick{flex:none}
-.d{font-family:"BG Display",Barlow,sans-serif;font-weight:400;color:var(--wine);letter-spacing:-.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hp{position:absolute;left:-9999px}
 
 /* bar */
-.bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 clamp(20px,5vw,80px);
+.bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 32px;
   background:rgba(251,221,217,.72);border-bottom:.5px solid rgba(114,0,25,.1);
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar{background:rgba(253,238,238,.94)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar{background:rgba(251,221,217,.94)}}
 .bar img{width:148px;height:auto}
 .lang{display:flex;gap:2px;padding:3px;border-radius:12px;background:rgba(114,0,25,.08)}
-.lang button{height:34px;min-width:44px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--wine);font:600 14px/1 Barlow,sans-serif;letter-spacing:.02em;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.lang button{height:34px;min-width:44px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--wine);font-weight:600;font-size:14px;letter-spacing:.02em;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
 .lang button:hover{background:rgba(114,0,25,.08)}
 .lang button[aria-pressed="true"]{background:var(--wine);color:var(--cream);cursor:default}
 
-/* ticker */
-.tick{overflow:hidden;background:var(--wine);color:var(--cream);padding:14px 0}
-.tick div{display:flex;width:max-content;animation:tick 28s linear infinite}
-.tick span{display:flex;align-items:center;gap:24px;padding-right:24px;font:400 20px/1 "BG Display",sans-serif;white-space:nowrap}
-.tick i{width:10px;height:10px;border-radius:3px;background:var(--pink)}
-@keyframes tick{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.tick div{animation:none}}
+/* layout: photo | poster column */
+.page{display:grid;grid-template-columns:auto minmax(0,1fr);height:100%}
+.photo{position:relative;height:100%;aspect-ratio:1122/1402;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.side{display:flex;flex-direction:column;justify-content:center;padding:96px 64px 48px;max-width:720px}
 
+/* the pack boxes, as on the banner */
+.boxes{display:grid;gap:8px}
+.box{display:flex;align-items:center;justify-content:space-between;gap:16px;height:144px;padding:0 40px;border-radius:6px;background:var(--pink);color:#fff;font-family:"BG Display",Barlow,sans-serif}
+.box b{font-weight:400;font-size:112px;line-height:1;letter-spacing:-.01em}
+.box span{font-size:40px;line-height:1;text-transform:uppercase;letter-spacing:.04em}
 
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;flex:1;min-height:0;background:var(--blush)}
-.hero-text{display:flex;flex-direction:column;padding:64px clamp(24px,5vw,80px) 0}
-.hero-body{margin:auto 0;max-width:560px;padding:32px 0}
-h1{font-size:clamp(44px,5.6vw,96px);line-height:.95}
-.lead{margin-top:24px;font-size:20px;color:var(--ink-2);max-width:36ch;text-wrap:pretty}
-.hero-photo{position:relative;overflow:hidden;height:100%;aspect-ratio:1122/1402}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 96px);mask-image:linear-gradient(90deg,transparent,#000 96px)}
+/* form */
+.join{margin-top:16px}
+.field{display:flex;gap:8px}
+.field input{flex:1;min-width:0;height:56px;padding:0 20px;border:0;border-radius:6px;background:#fff;color:var(--ink);font-size:17px}
+.field input::placeholder{color:#9C8487}
+.field input:focus{box-shadow:0 0 0 2px var(--wine)}
+.field button{flex:none;height:56px;padding:0 28px;border:0;border-radius:6px;background:var(--wine);color:var(--cream);font-weight:600;font-size:17px;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),transform .1s var(--ease)}
+.field button:hover{background:var(--wine-2)}
+.field button:active{transform:scale(.98);background:#5A0014}
+.field button:disabled{opacity:.7;cursor:default}
+.note{margin-top:12px;font-size:15px;color:var(--ink-2)}
+.join.done .field{display:none}
+.join.done .note{margin-top:0;font:400 32px/1.1 "BG Display",sans-serif;color:var(--wine)}
+.join.err .note{color:#B0002E}
+
+.sign{margin-top:32px;font:400 18px/1 "BG Display",sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--pink)}
 
 /* intro (~2 s, once per visit, tap or key to skip): a gummy-sized burgundy square sits
    still, grows until it covers the screen, then the burgundy lifts away like a lid and the
@@ -77,55 +86,37 @@ h1{font-size:clamp(44px,5.6vw,96px);line-height:.95}
 .intro{display:none}
 html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--cream);cursor:pointer;user-select:none;-webkit-user-select:none}
 .intro .sq{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:7px;background:var(--wine);will-change:transform}
-@media (max-width:860px){.intro .sq{width:24px;height:24px;margin:-12px;border-radius:6px}}
 
-h1 .ln{display:block}
-
-/* form */
-.join{margin-top:40px;max-width:480px}
-.field{display:flex;gap:8px;padding:6px;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(114,0,25,.08)}
-.field:focus-within{box-shadow:0 0 0 2px var(--wine)}
-.field input{flex:1;min-width:0;border:0;background:none;padding:0 16px;font:inherit;font-size:17px;color:var(--ink);outline:none}
-.field input::placeholder{color:#9C8487}
-.field button{flex:none;border:0;border-radius:10px;padding:0 24px;height:48px;background:var(--wine);color:var(--cream);font:600 17px/1 Barlow,sans-serif;cursor:pointer;user-select:none;transition:background-color .2s var(--ease),transform .1s var(--ease)}
-.field button:hover{background:var(--wine-2)}
-.field button:active{transform:scale(.97);background:#5A0014}
-.field button:disabled{opacity:.7;cursor:default}
-.field button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
-.note{margin-top:12px;font-size:15px;color:var(--ink-2)}
-.join.done .field{display:none}
-.join.done .note{font:400 28px/1.1 "BG Display",sans-serif;color:var(--wine)}
-.join.err .note{color:#B0002E}
-.hp{position:absolute;left:-9999px}
-
+@media (max-width:1100px) and (min-width:861px){
+  .side{padding:96px 40px 40px}
+  .box{height:104px;padding:0 28px}.box b{font-size:76px}.box span{font-size:28px}
+}
 @media (max-width:860px){
   body{font-size:16px}
   .bar{height:56px;padding:0 16px}
   .bar img{width:120px}
   .lang button{height:30px;min-width:40px;padding:0 10px;font-size:13px}
-  .tick{padding:10px 0}
-  .tick span{font-size:15px;gap:14px;padding-right:14px}
-  .tick i{width:8px;height:8px;border-radius:2px}
-  .hero{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
-  .hero-text{display:contents}
-  .hero-photo{grid-row:1;min-height:0;height:auto;aspect-ratio:auto}
-  .hero-photo img{object-position:50% 0;-webkit-mask-image:none;mask-image:none}
-  .hero-body{grid-row:2;position:relative;z-index:1;margin:0;padding:20px 20px 16px;max-width:none}
-  h1{font-size:clamp(34px,9.6vw,44px)}
-  .lead{margin-top:8px;font-size:16px;max-width:none}
-  .join{margin-top:16px}
-  .field{flex-direction:column;gap:8px;padding:0;background:none;box-shadow:none}
-  .field:focus-within{box-shadow:none}
-  .field input{flex:none;height:52px;padding:0 20px;background:#fff;border-radius:12px;font-size:16px}
-  .field input:focus{box-shadow:0 0 0 2px var(--wine)}
-  .field button{height:52px;width:100%;font-size:16px}
-  .note{display:none}
-  .join.done .note,.join.err .note{display:block;margin-top:8px;font-size:15px;text-align:center}
+  .page{display:flex;flex-direction:column}
+  .photo{flex:1;min-height:0;height:auto;aspect-ratio:auto}
+  .photo img{object-position:50% 0}
+  .side{flex:none;padding:8px 12px 16px;max-width:none}
+  .box{height:64px;padding:0 20px}
+  .box b{font-size:44px}
+  .box span{font-size:20px}
+  .join{margin-top:12px}
+  .field{flex-direction:column}
+  .field input,.field button{flex:none;height:52px;width:100%;font-size:16px}
+  .note{text-align:center;font-size:14px;margin-top:10px}
+  .sign{display:none}
+  .intro .sq{width:24px;height:24px;margin:-12px;border-radius:6px}
 }
 @media (max-width:860px) and (max-height:720px){
-  .lead{display:none}
+  .box{height:52px}.box b{font-size:36px}.box span{font-size:17px}
   .field input,.field button{height:48px}
+  .note{display:none}
+  .join.done .note,.join.err .note{display:block}
 }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>
 // Intro plays once per visit; never with reduced motion.
@@ -138,43 +129,41 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
 
 <nav class="bar"><img src="../assets/img/logo.webp" alt="Bites &amp; Gains" width="760" height="188"><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button><button type="button" data-l="lt" lang="lt" aria-pressed="false">LT</button></div></nav>
 
-<header class="hero">
-  <div class="hero-text">
-    <div class="hero-body">
-      <h1 class="d"><span class="ln"><span data-t="h1a">Small squares.</span></span><span class="ln"><span data-t="h1b">Big protein.</span></span></h1>
-      <p class="lead" data-t="lead">Raspberry milkshake gummies with 25.0g protein and under 1g sugar per pouch.</p>
-      <form class="join" novalidate>
-        <div class="field">
-          <input id="email" type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email" data-t-ph="ph" required>
-          <button type="submit" data-t="btn">Join the waitlist</button>
-        </div>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="note" aria-live="polite" data-t="note">One email, when we launch</p>
-      </form>
+<main class="page">
+  <div class="photo">
+    <img src="img/hero.webp?v=2" srcset="img/hero-600.webp?v=2 600w, img/hero.webp?v=2 1122w" sizes="(max-width:860px) 100vw, 50vw" alt="Woman biting a red Bites &amp; Gains gummy" data-t-alt="alt" width="1122" height="1402" fetchpriority="high">
+  </div>
+  <section class="side">
+    <h1 class="sr" data-t="h1">Bites &amp; Gains protein gummies waitlist</h1>
+    <div class="boxes">
+      <p class="box"><b>25.0g</b><span data-t="protein">Protein</span></p>
+      <p class="box"><b>&lt;1g</b><span data-t="sugar">Sugar</span></p>
     </div>
-  </div>
-  <div class="hero-photo">
-    <img src="img/hero.webp?v=2" srcset="img/hero-600.webp?v=2 600w, img/hero.webp?v=2 1122w" sizes="(max-width:860px) 100vw, 50vw" alt="Woman biting a red Bites &amp; Gains gummy" data-t-alt="alt" width="1122" height="1402">
-  </div>
-</header>
-
-<div class="tick" aria-hidden="true"><div></div></div>
+    <form class="join" novalidate>
+      <div class="field">
+        <input id="email" type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Email" data-t-ph="ph" required>
+        <button type="submit" data-t="btn">Join the waitlist</button>
+      </div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="note" aria-live="polite" data-t="note">The first pouches go to the list</p>
+    </form>
+    <p class="sign" data-t="sign">Protein gummies</p>
+  </section>
+</main>
 
 <script>
 // EN / LT. Same saved choice as the main site (bg-lang); first visit follows the browser.
 var STR = {
-  en: { title: 'Bites & Gains · Join the waitlist', h1a: 'Small squares.', h1b: 'Big protein.',
-    lead: 'Raspberry milkshake gummies with 25.0g protein and under 1g sugar per pouch.',
-    ph: 'Your email', btn: 'Join the waitlist', note: 'One email, when we launch',
+  en: { title: 'Bites & Gains · Join the waitlist', h1: 'Bites & Gains protein gummies waitlist',
+    protein: 'Protein', sugar: 'Sugar', sign: 'Protein gummies',
+    ph: 'Your email', btn: 'Join the waitlist', note: 'The first pouches go to the list',
     bad: 'That email doesn’t look right', ok: 'You’re on the list', err: 'Something went wrong. Try again in a minute',
-    alt: 'Woman biting a red Bites & Gains gummy', lang: 'Language',
-    tick: ['25.0g protein', 'Under 1g sugar', 'Raspberry milkshake', '20 squares a pouch'] },
-  lt: { title: 'Bites & Gains · Laukiančiųjų sąrašas', h1a: 'Maži kubeliai.', h1b: 'Daug baltymų.',
-    lead: 'Aviečių pieno kokteilio skonio guminukai. Pakelyje 25.0g baltymų ir mažiau nei 1g cukraus.',
-    ph: 'Jūsų el. paštas', btn: 'Noriu būti sąraše', note: 'Parašysime vieną kartą, kai pradėsime prekybą',
+    alt: 'Woman biting a red Bites & Gains gummy', lang: 'Language' },
+  lt: { title: 'Bites & Gains · Laukiančiųjų sąrašas', h1: 'Bites & Gains baltyminių guminukų laukiančiųjų sąrašas',
+    protein: 'Baltymų', sugar: 'Cukraus', sign: 'Baltyminiai guminukai',
+    ph: 'Jūsų el. paštas', btn: 'Noriu būti sąraše', note: 'Pirmieji pakeliai keliaus sąraše esantiems',
     bad: 'Patikrinkite el. pašto adresą', ok: 'Jūs sąraše', err: 'Nepavyko. Pabandykite po minutės',
-    alt: 'Moteris kanda raudoną Bites & Gains guminuką', lang: 'Kalba',
-    tick: ['25.0g baltymų', 'Mažiau nei 1g cukraus', 'Aviečių pieno kokteilis', '20 kubelių pakelyje'] }
+    alt: 'Moteris kanda raudoną Bites & Gains guminuką', lang: 'Kalba' }
 };
 var LANG = 'en';
 function T(k) { return STR[LANG][k]; }
@@ -188,9 +177,7 @@ function setLang(l) {
   q('[data-t-alt]').forEach(function (e) { e.alt = d[e.dataset.tAlt]; });
   q('.lang').forEach(function (e) { e.setAttribute('aria-label', d.lang); });
   q('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === LANG); });
-  var row = '<span>' + d.tick.map(function (t) { return t + '<i></i>'; }).join('') + '</span>';
-  document.querySelector('.tick div').innerHTML = row + row + row + row;
-  q('form.join').forEach(function (f) { f.classList.remove('err'); if (!f.classList.contains('done')) f.querySelector('.note').textContent = d.note; else f.querySelector('.note').textContent = d.ok; });
+  q('form.join').forEach(function (f) { f.classList.remove('err'); f.querySelector('.note').textContent = f.classList.contains('done') ? d.ok : d.note; });
 }
 (function () {
   var l = null;
@@ -202,7 +189,6 @@ function setLang(l) {
   });
 })();
 </script>
-
 <script>
 (function () {
   var root = document.documentElement;
