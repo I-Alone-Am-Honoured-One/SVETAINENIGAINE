@@ -5,23 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bites &amp; Gains · Join the waitlist</title>
 <meta name="description" content="Raspberry milkshake protein gummies from Lithuania. Join the waitlist.">
-<meta name="theme-color" content="#FFF8F6">
+<meta name="theme-color" content="#FDEEEE">
 <meta property="og:title" content="Bites &amp; Gains · Protein gummies">
 <meta property="og:description" content="Raspberry milkshake protein gummies. Join the waitlist.">
-<meta property="og:image" content="img/hero-600.webp?v=2">
+<meta property="og:image" content="img/hero-wine-640.webp">
 <link rel="icon" href="../assets/img/icon-64.png">
 <link rel="preload" href="../assets/fonts/Gabarito-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/Barlow-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero.webp?v=2" as="image">
+<link rel="preload" href="img/hero-wine.webp" as="image">
 <style>
 /* Gabarito Black: the base of the pack lettering, with proper spacing and Lithuanian accents */
 @font-face{font-family:Gabarito;src:url(../assets/fonts/Gabarito-Black.woff2) format("woff2");font-weight:900;font-display:block}
 @font-face{font-family:Barlow;src:url(../assets/fonts/Barlow-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Barlow;src:url(../assets/fonts/Barlow-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
 
-/* The page is the roll-up banner, made for a screen: the photo, two pink pack boxes, one form.
-   Background = the photo's own backdrop, so photo and page are one surface. */
 :root{
   --blush:#FBDDD9;
   --cream:#FDEEEE;
@@ -32,9 +30,8 @@
   --ink-2:#5E3B40;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
-/* Brite's logic: a white page and black type stay quiet, the colour comes from the photo
-   and from one saturated band. No tinted backgrounds, no colour-on-colour text. */
-html{--side:#FFF8F6;--k:var(--wine);--t1:var(--k);--t2:var(--k);--btn:var(--k);--btn-t:#fff;--note:rgba(114,0,25,.62)}
+/* Brand cream page, burgundy type and one burgundy band. The photo backdrop is the same burgundy. */
+html{--side:var(--cream);--k:var(--wine);--t1:var(--k);--t2:var(--k);--btn:var(--k);--btn-t:#fff;--note:rgba(114,0,25,.74)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 :focus{outline:none}
 :focus-visible{outline:2px solid var(--btn);outline-offset:3px}
@@ -58,7 +55,7 @@ img{display:block;max-width:100%}
 
 /* layout: photo | poster column */
 .page{display:grid;grid-template-columns:auto minmax(0,1fr);flex:1;min-height:0;padding-top:64px}
-.photo{position:relative;height:100%;aspect-ratio:1122/1402;overflow:hidden}
+.photo{position:relative;height:100%;aspect-ratio:2/3;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .side{display:flex;flex-direction:column;justify-content:center;padding:96px 64px 48px;max-width:720px}
 
@@ -92,8 +89,8 @@ img{display:block;max-width:100%}
 .done-row b{position:absolute;top:0;display:flex;align-items:center;white-space:nowrap;font:900 24px/1.1 Gabarito,sans-serif;color:var(--t1);opacity:0}
 .join.err .note{color:#C4002F}
 
-.band{flex:none;display:flex;align-items:center;height:56px;background:var(--side);border-top:1px solid rgba(114,0,25,.1);color:var(--k);font:900 19px/1 Gabarito,sans-serif;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden}
-.band i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--k)}
+.band{flex:none;display:flex;align-items:center;height:56px;background:var(--wine);color:var(--cream);font:900 19px/1 Gabarito,sans-serif;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden}
+.band i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--cream)}
 .band .track{display:flex;width:max-content;animation:band 40s linear infinite}
 .band .grp{display:flex;align-items:center;gap:24px;padding-right:24px}
 @keyframes band{to{transform:translateX(-50%)}}
@@ -117,7 +114,8 @@ html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hi
   .lang button{height:34px;min-width:44px;padding:0 10px;font-size:14px}
   .page{display:flex;flex-direction:column;padding-top:56px}
   .photo{flex:1;min-height:0;height:auto;aspect-ratio:auto}
-  .photo img{object-position:50% 0;-webkit-mask-image:none;mask-image:none}
+  /* keeps eyes, smile and gummy in view however short the phone screen is */
+  .photo img{object-position:50% 38%}
   .side{flex:none;padding:20px 16px 16px;max-width:none}
   .join{margin-top:16px}
   .join{margin-top:12px}
@@ -150,7 +148,7 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
 
 <main class="page">
   <div class="photo">
-    <img src="img/hero.webp?v=2" srcset="img/hero-600.webp?v=2 600w, img/hero.webp?v=2 1122w" sizes="(max-width:860px) 100vw, 50vw" alt="Woman biting a red Bites &amp; Gains gummy" data-t-alt="alt" width="1122" height="1402" fetchpriority="high">
+    <img src="img/hero-wine.webp" srcset="img/hero-wine-640.webp 640w, img/hero-wine.webp 1024w" sizes="(max-width:860px) 100vw, 50vw" alt="Woman holding a red Bites &amp; Gains gummy to her lips" data-t-alt="alt" width="1024" height="1536" fetchpriority="high">
   </div>
   <section class="side">
     <h1 class="sr" data-t="h1">Bites &amp; Gains protein gummies waitlist</h1>
@@ -179,12 +177,12 @@ var STR = {
     b1: 'Small squares.', b2: 'Big protein.', s1: 'Protein gummies', s2: 'Raspberry milkshake', s3: 'From Lithuania',
     ph: 'Your email', btn: 'Join the waitlist', note: 'We only use your email to tell you when the first pouches are ready. Reply to any email to unsubscribe.', many: 'Too many tries. Wait a minute and try again',
     bad: 'That email doesn’t look right', ok: 'Thanks, you’re on the list', err: 'Something went wrong. Try again in a minute',
-    alt: 'Woman biting a red Bites & Gains gummy', lang: 'Language' },
+    alt: 'Woman holding a red Bites & Gains gummy to her lips', lang: 'Language' },
   lt: { title: 'Bites & Gains · Laukiančiųjų sąrašas', h1: 'Bites & Gains baltyminių guminukų laukiančiųjų sąrašas',
     b1: 'Maži kubeliai.', b2: 'Daug baltymų.', s1: 'Baltyminiai guminukai', s2: 'Aviečių pieno kokteilio skonio', s3: 'Iš Lietuvos',
     ph: 'El. pašto adresas', btn: 'Užsiregistruoti', note: 'El. paštą naudosime tik tam, kad praneštume, kai bus pirmieji pakeliai. Norėdami atsisakyti, atsakykite į bet kurį laišką.', many: 'Per daug bandymų. Palaukite minutę ir bandykite dar kartą',
     bad: 'Patikrinkite el. pašto adresą', ok: 'Ačiū, jūs sąraše', err: 'Nepavyko. Pabandykite po minutės',
-    alt: 'Moteris kanda raudoną Bites & Gains guminuką', lang: 'Kalba' }
+    alt: 'Moteris prie lūpų laiko raudoną Bites & Gains guminuką', lang: 'Kalba' }
 };
 var LANG = 'en';
 function T(k) { return STR[LANG][k]; }
