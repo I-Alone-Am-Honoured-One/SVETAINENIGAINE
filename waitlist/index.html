@@ -8,12 +8,12 @@
 <meta name="theme-color" content="#FDEEEE">
 <meta property="og:title" content="Bites &amp; Gains · Protein gummies">
 <meta property="og:description" content="Raspberry milkshake protein gummies. Join the waitlist.">
-<meta property="og:image" content="img/hero-pink-640.webp">
+<meta property="og:image" content="img/hero-wine-640.webp">
 <link rel="icon" href="../assets/img/icon-64.png">
 <link rel="preload" href="../assets/fonts/Gabarito-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/Barlow-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero-pink.webp" as="image">
+<link rel="preload" href="img/hero-wine.webp" as="image">
 <style>
 /* Gabarito Black: the base of the pack lettering, with proper spacing and Lithuanian accents */
 @font-face{font-family:Gabarito;src:url(../assets/fonts/Gabarito-Black.woff2) format("woff2");font-weight:900;font-display:block}
@@ -30,7 +30,7 @@
   --ink-2:#5E3B40;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
-/* Brand cream page, burgundy type and one burgundy band. The hot pink stays in the photo only. */
+/* Brand cream page, burgundy type and one burgundy band. The photo backdrop is the same burgundy. */
 html{--side:var(--cream);--k:var(--wine);--t1:var(--k);--t2:var(--k);--btn:var(--k);--btn-t:#fff;--note:rgba(114,0,25,.74)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 :focus{outline:none}
@@ -114,7 +114,8 @@ html.intro-on .intro{display:block;position:fixed;inset:0;z-index:20;overflow:hi
   .lang button{height:34px;min-width:44px;padding:0 10px;font-size:14px}
   .page{display:flex;flex-direction:column;padding-top:56px}
   .photo{flex:1;min-height:0;height:auto;aspect-ratio:auto}
-  .photo img{object-position:50% 0;-webkit-mask-image:none;mask-image:none}
+  /* keeps eyes, smile and gummy in view however short the phone screen is */
+  .photo img{object-position:50% 38%}
   .side{flex:none;padding:20px 16px 16px;max-width:none}
   .join{margin-top:16px}
   .join{margin-top:12px}
@@ -147,7 +148,7 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.
 
 <main class="page">
   <div class="photo">
-    <img src="img/hero-pink.webp" srcset="img/hero-pink-640.webp 640w, img/hero-pink.webp 1024w" sizes="(max-width:860px) 100vw, 50vw" alt="Woman holding a red Bites &amp; Gains gummy to her lips" data-t-alt="alt" width="1024" height="1536" fetchpriority="high">
+    <img src="img/hero-wine.webp" srcset="img/hero-wine-640.webp 640w, img/hero-wine.webp 1024w" sizes="(max-width:860px) 100vw, 50vw" alt="Woman holding a red Bites &amp; Gains gummy to her lips" data-t-alt="alt" width="1024" height="1536" fetchpriority="high">
   </div>
   <section class="side">
     <h1 class="sr" data-t="h1">Bites &amp; Gains protein gummies waitlist</h1>
